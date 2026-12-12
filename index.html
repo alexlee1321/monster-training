@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .purple i{background:linear-gradient(135deg,#8a74d6,#4a3d72)}
 
 /* ---------- 玻璃 ---------- */
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),rgba(18,18,52,.42);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 60px rgba(0,0,0,.33),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06);border-radius:28px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),rgba(18,18,52,.36);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 60px rgba(0,0,0,.33),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06);border-radius:28px}
 
 /* ---------- 顶栏 ---------- */
 .topbar{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:30;margin:max(12px,env(safe-area-inset-top)) auto 18px;max-width:1400px;width:calc(100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:22px}
@@ -293,10 +293,56 @@ legend{padding:0 6px;font-weight:900}
  .game-panel{top:12px;bottom:auto}
  .game-panel:not(.big){width:min(420px,60vw);left:auto;right:12px}
 }
+/* ===== iPad 横屏：整页放下，不用滑动 ===== */
+@media (orientation:landscape) and (min-width:901px) and (min-height:540px){
+ body{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ .topbar{position:relative;top:0;flex:none;margin:max(10px,env(safe-area-inset-top)) auto 10px;padding:6px 8px 6px 14px;border-radius:20px}
+ .brand small{display:none}
+ .icon-btn{width:40px;height:40px;border-radius:13px}
+ footer{display:none}
+ .layout{flex:1;min-height:0;width:100%;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;align-items:stretch;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .card{padding:14px 16px;min-height:0;border-radius:24px}
+ .card-h{font-size:16px;margin-bottom:8px}
+ .train{position:relative;top:auto;grid-row:1 / span 2;display:flex;flex-direction:column}
+ .tabs{margin-bottom:8px;flex:none}.tab{padding:8px 12px}.tab-name{margin:3px 0 6px}
+ .stage{flex:1;min-height:0;container-type:size;gap:10px}
+ .coach,.ring-wrap{width:min(47cqw,100cqh);max-width:none}
+ .bubble{font-size:14px;padding:6px 10px}
+ .next{margin:6px 0 0;flex:none}
+ .blocks{margin:6px auto 8px;gap:6px 8px;max-width:none;flex:none}
+ .blk{width:13px;height:13px;border-radius:3px}.blk-g{gap:3px}
+ .controls{flex:none}
+ .btn-go{padding:13px 30px;font-size:22px;min-width:190px}
+ .proj{margin-top:10px;flex:none}
+ .battle{display:flex;flex-direction:column}
+ .battle canvas{flex:1;min-height:60px;aspect-ratio:auto;height:auto}
+ .tip{display:none}
+ .hp{margin-top:8px}.hp-row{margin-bottom:4px;font-size:13px}.hp-bar{height:12px}
+ .checkin{overflow:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+ .checkin .card-h{margin:0}.checkin .card-h small{display:none}
+ .stats{margin:0;gap:6px;justify-content:flex-end}
+ .stat{flex:none;padding:4px 10px;border-radius:12px;display:flex;align-items:baseline;gap:4px}
+ .stat b{display:inline;font-size:16px}.stat span{font-size:11px}
+ .cal{grid-column:1/-1;gap:5px;margin-top:8px}
+ .wk{font-size:11px}
+ .day{aspect-ratio:auto;height:clamp(30px,5.4vh,50px);border-radius:10px;flex-direction:row;gap:4px}
+ .day .dn{font-size:14px}.day .st{font-size:13px}.day.done .st{font-size:17px}
+ .cal-hint{grid-column:1/-1;margin:8px 0 0;padding:6px 10px;font-size:13px}
+ .badges{grid-column:1/-1;margin-top:8px;gap:6px}
+ .badge{padding:5px 2px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:12px}
+ .badge span{display:inline;font-size:18px}.badge b{font-size:11px;margin:0}.badge small{display:none}
+ .reward{grid-column:1/-1;margin-top:8px;padding:6px;font-size:13px}
+ .game-panel{top:calc(max(10px,env(safe-area-inset-top)) + 62px)}
+}
+/* 方块世界背景 */
+#clouds{position:absolute;left:0;top:0;width:200vw;height:45vh;animation:drift 260s linear infinite;opacity:.9}
+@keyframes drift{to{transform:translateX(-100vw)}}
+#world{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){#clouds{animation:none}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><canvas id="clouds"></canvas><canvas id="world"></canvas></div>
 <div class="scene3d" id="scene3d"></div>
 
 <header class="topbar glass">
@@ -1191,6 +1237,66 @@ document.querySelectorAll('.tilt').forEach(el=>{
 /* 背景漂浮方块 */
 (()=>{const sc=$('#scene3d');const list=[['grass',60,'1%','22%',20,7],['gem',40,'95%','30%',16,8],['gold',34,'94%','82%',22,6],['purple',38,'2%','86%',24,8]];
   sc.innerHTML=list.map(([k,s,l,t,d,b])=>`<div class="float" style="left:${l};top:${t};--b:${b}s"><div class="cube ${k}" style="--s:${s}px;--d:${d}s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`).join('');})();
+
+/* 背景：方块世界（像素地形、树、矿石、火把、月亮、星星、飘动的云） */
+(()=>{
+  const wc=$('#world'),cc=$('#clouds');
+  const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const PAL={grass:['#5fae3b','#6cc24a','#55a035','#77cf52'],dirt:['#8b5a34','#7a4e2c','#9c6a40','#6f4627'],
+    stone:['#7d7f88','#6e7079','#8a8c95','#757780'],log:['#6b4a2b','#5a3d22','#7a5733'],leaf:['#2f8a3a','#3aa64a','#277a31','#45b555'],
+    moon:['#f4f0cf','#ebe6c0','#fbf8e0']};
+  const ORES=['#26262b','#f5c84a','#5fe8e2','#e0453a'];
+  const blockSize=()=>8*Math.max(3,Math.round(Math.min(innerWidth,innerHeight)/22/8));
+  function tex(ctx,x,y,B,pal,r){const p=B/8;for(let i=0;i<8;i++)for(let j=0;j<8;j++){ctx.fillStyle=pal[(r()*pal.length)|0];ctx.fillRect(x+i*p,y+j*p,p,p);}}
+  function block(ctx,x,y,B,type,r){
+    const p=B/8;
+    if(type==='grass'){tex(ctx,x,y,B,PAL.dirt,r);for(let i=0;i<8;i++){const d=2+(r()<.45?1:0)+(r()<.15?1:0);for(let j=0;j<d;j++){ctx.fillStyle=PAL.grass[(r()*4)|0];ctx.fillRect(x+i*p,y+j*p,p,p);}}}
+    else if(type==='ore'){tex(ctx,x,y,B,PAL.stone,r);ctx.fillStyle=ORES[(r()*ORES.length)|0];for(let n=0;n<5;n++){const i=(1+r()*6)|0,j=(1+r()*6)|0;ctx.fillRect(x+i*p,y+j*p,p,p);if(r()<.6)ctx.fillRect(x+(i+1)*p,y+j*p,p,p);}}
+    else if(type==='log'){for(let i=0;i<8;i++){const c=PAL.log[i%3===0?1:0];for(let j=0;j<8;j++){ctx.fillStyle=r()<.18?PAL.log[2]:c;ctx.fillRect(x+i*p,y+j*p,p,p);}}}
+    else if(type==='leaf'){tex(ctx,x,y,B,PAL.leaf,r);ctx.fillStyle='#1d5a25';for(let n=0;n<4;n++)ctx.fillRect(x+((r()*8)|0)*p,y+((r()*8)|0)*p,p,p);}
+    else tex(ctx,x,y,B,PAL[type],r);
+    ctx.fillStyle='rgba(0,0,0,.14)';ctx.fillRect(x,y+B-p/2,B,p/2);ctx.fillRect(x+B-p/2,y,p/2,B);
+  }
+  function drawWorld(){
+    const d=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight,B=blockSize(),p=B/8;
+    wc.width=Math.round(W*d);wc.height=Math.round(H*d);const ctx=wc.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+    const r=rng(20261213);
+    for(let n=0,N=Math.round(W*H/9000);n<N;n++){const s=r()<.15?3:2;ctx.fillStyle=`rgba(255,255,255,${(.25+r()*.5).toFixed(2)})`;ctx.fillRect((r()*W)|0,(r()*H*.6)|0,s,s);}
+    const ms=B*2,mx=Math.round(W*.7),my=Math.round(H*.16);
+    ctx.fillStyle='rgba(255,250,210,.07)';ctx.fillRect(mx-B,my-B,ms+2*B,ms+2*B);
+    ctx.fillStyle='rgba(255,250,210,.12)';ctx.fillRect(mx-B/2,my-B/2,ms+B,ms+B);
+    tex(ctx,mx,my,ms,PAL.moon,r);ctx.fillStyle='#d6cfa2';const q=ms/8;[[2,2],[5,4],[3,5],[6,1],[1,6]].forEach(([i,j])=>ctx.fillRect(mx+i*q,my+j*q,q,q));
+    const cols=Math.ceil(W/B)+1,ph=r()*10,base=Math.max(3,Math.round(H*.12/B));
+    for(let i=0;i<cols;i++){const h=base+4+Math.round(3.2*Math.sin(i*.17+ph)+2*Math.sin(i*.07+ph*2)+.8*Math.sin(i*.53));const y=H-h*B;
+      ctx.fillStyle='#29266a';ctx.fillRect(i*B,y,B,h*B);ctx.fillStyle='#37358a';ctx.fillRect(i*B,y,B,p*2);ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(i*B+B-p/2,y,p/2,h*B);}
+    const hs=[];for(let i=0;i<cols;i++)hs.push(base+Math.round(1.3*Math.sin(i*.33+ph*3)+.9*Math.sin(i*.71+ph)));
+    for(let i=0;i<cols;i++){const top=H-hs[i]*B;for(let j=0;j<=hs[i];j++)block(ctx,i*B,top+j*B,B,j===0?'grass':j<3?'dirt':(r()<.14?'ore':'stone'),r);}
+    const trees=[];let nx=1+((r()*3)|0);
+    for(let i=0;i<cols;i++){if(i<nx)continue;nx=i+7+((r()*7)|0);trees.push(i);}
+    trees.forEach(i=>{const g=H-hs[i]*B,th=3+((r()*2)|0),ly=g-th*B;
+      for(let k=1;k<=th;k++)block(ctx,i*B,g-k*B,B,'log',r);
+      for(let dx=-2;dx<=2;dx++){if(dx!==0)block(ctx,(i+dx)*B,ly,B,'leaf',r);if(!(Math.abs(dx)===2&&r()<.35))block(ctx,(i+dx)*B,ly-B,B,'leaf',r);}
+      for(let dx=-1;dx<=1;dx++)block(ctx,(i+dx)*B,ly-2*B,B,'leaf',r);block(ctx,i*B,ly-3*B,B,'leaf',r);});
+    const glows=[];
+    for(let i=0;i<cols;i++){if(trees.some(t=>Math.abs(t-i)<=2))continue;const g=H-hs[i]*B,v=r();
+      if(v<.22){const fx=i*B+((2+r()*4)|0)*p;ctx.fillStyle='#3f9a35';ctx.fillRect(fx,g-3*p,p,3*p);ctx.fillStyle=r()<.5?'#ff5a6e':'#ffd23f';ctx.fillRect(fx-p/2,g-4.5*p,2*p,1.5*p);}
+      else if(v<.3&&glows.length<3){const tx=i*B+3.5*p;ctx.fillStyle='#7a5733';ctx.fillRect(tx,g-5*p,p,5*p);ctx.fillStyle='#ffcf4a';ctx.fillRect(tx-p*.25,g-6.5*p,p*1.5,1.5*p);glows.push([tx+p/2,g-6*p]);}}
+    ctx.fillStyle='rgba(16,12,52,.3)';ctx.fillRect(0,0,W,H);
+    glows.forEach(([x,y])=>{const gr=ctx.createRadialGradient(x,y,0,x,y,B*2.2);gr.addColorStop(0,'rgba(255,200,90,.45)');gr.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=gr;ctx.fillRect(x-B*2.2,y-B*2.2,B*4.4,B*4.4);});
+  }
+  function drawClouds(){
+    const d=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=Math.round(innerHeight*.45),C=blockSize()/2;
+    cc.width=Math.round(W*2*d);cc.height=Math.round(H*d);const ctx=cc.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+    const r=rng(77),n=Math.max(3,Math.round(W/300));
+    for(let c=0;c<n;c++){const x=Math.round(c*W/n+r()*W/n*.5),y=Math.round(H*.1+r()*H*.65),w=5+((r()*5)|0),a=(.08+r()*.07).toFixed(2);
+      for(const off of [-W,0,W]){ctx.fillStyle=`rgba(235,240,255,${a})`;ctx.fillRect(x+off,y,w*C,C*1.5);ctx.fillRect(x+off+C*2,y-C,(w-4)*C,C);
+        ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(x+off+C*2,y-C,(w-4)*C,C/2);}}
+  }
+  let lw=0,lh=0,tmr=0;
+  function redraw(){const W=innerWidth,H=innerHeight;if(W===lw&&Math.abs(H-lh)<120)return;lw=W;lh=H;drawWorld();drawClouds();}
+  addEventListener('resize',()=>{clearTimeout(tmr);tmr=setTimeout(redraw,200);});
+  redraw();
+})();
 
 /* 日期 / 跨天 */
 function setDateChip(){const d=new Date();$('#dateChip').textContent=`${d.getMonth()+1}月${d.getDate()}日 星期${WK[d.getDay()]}`;}
