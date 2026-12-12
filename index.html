@@ -17,7 +17,8 @@
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;color:#fff;background:#120f35;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text;font:inherit}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none}
+.lp{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 /* ---------- 背景 ---------- */
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
@@ -25,13 +26,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  radial-gradient(900px 700px at 105% 25%,#0f7a76 0%,transparent 60%),
  radial-gradient(900px 600px at 35% 115%,#8a2f66 0%,transparent 60%),
  linear-gradient(160deg,#1a1650,#0c1838)}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:blob 20s ease-in-out infinite alternate}
-.b1{width:420px;height:420px;background:#3ad6ff;left:-80px;top:30%}
-.b2{width:380px;height:380px;background:#ff8a3d;right:-60px;top:-60px;animation-duration:26s}
-.b3{width:460px;height:460px;background:#57e389;left:40%;bottom:-180px;animation-duration:30s}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.22;animation:blob 24s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#3ad6ff;left:-160px;top:40%}
+.b2{width:380px;height:380px;background:#8a6bff;right:-160px;top:-120px;animation-duration:30s}
+.b3{width:460px;height:460px;background:#2fbf9a;right:-120px;bottom:-240px;animation-duration:34s}
 @keyframes blob{to{transform:translate(80px,-60px) scale(1.15)}}
 .scene3d{position:fixed;inset:0;z-index:-1;perspective:1000px;pointer-events:none;overflow:hidden}
-.float{position:absolute;animation:bob var(--b,7s) ease-in-out infinite alternate;perspective:600px}
+.float{position:absolute;animation:bob var(--b,7s) ease-in-out infinite alternate;perspective:600px;opacity:.4}
 @keyframes bob{to{transform:translateY(-40px)}}
 .cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d,16s) linear infinite}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
@@ -53,10 +54,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .purple i{background:linear-gradient(135deg,#8a74d6,#4a3d72)}
 
 /* ---------- 玻璃 ---------- */
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 60px rgba(0,0,0,.33),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06);border-radius:28px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),rgba(18,18,52,.42);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 60px rgba(0,0,0,.33),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06);border-radius:28px}
 
 /* ---------- 顶栏 ---------- */
-.topbar{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:30;margin:12px auto 18px;max-width:1400px;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:22px}
+.topbar{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:30;margin:max(12px,env(safe-area-inset-top)) auto 18px;max-width:1400px;width:calc(100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:22px}
+.topbar.glass{background:linear-gradient(135deg,rgba(52,44,120,.9),rgba(22,20,62,.88))}
+.icon-btn.game-btn{width:auto;padding:0 14px;white-space:nowrap;gap:6px;display:flex;align-items:center;font-size:15px;font-weight:900;background:linear-gradient(180deg,rgba(110,243,255,.35),rgba(58,139,255,.3));border-color:rgba(140,240,255,.5)}
+.game-btn.glow{animation:gglow 1.4s ease-in-out infinite}
+@keyframes gglow{50%{box-shadow:0 0 18px rgba(110,243,255,.9);transform:scale(1.06)}}
 .brand{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
 .brand h1{font-size:22px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#bff3ff 50%,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .brand small{display:block;color:var(--sub);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -69,12 +74,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .lp::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0) * 100%);background:#ffe066}
 
 /* ---------- 布局 ---------- */
-.layout{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.layout{max-width:1400px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
 .card{padding:20px;transition:transform .3s ease}
 .train{grid-row:span 2}
+@media(min-width:901px) and (min-height:700px){.train{position:sticky;top:calc(max(12px,env(safe-area-inset-top)) + 76px)}}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;font-size:18px;margin-bottom:12px}
 .card-h small{font-size:13px;color:var(--sub);font-weight:700}
-footer{max-width:1400px;margin:0 auto;padding:0 24px 130px;color:var(--sub);font-size:13px;font-weight:600;line-height:1.7}
+footer{max-width:1400px;margin:0 auto;padding:0 24px calc(30px + env(safe-area-inset-bottom));color:var(--sub);font-size:13px;font-weight:600;line-height:1.7;text-align:center}
 
 /* ---------- 训练卡 ---------- */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -82,32 +88,38 @@ footer{max-width:1400px;margin:0 auto;padding:0 24px 130px;color:var(--sub);font
 .tab:hover{background:rgba(255,255,255,.14)}
 .tab.active{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.5)}
 .tab-top{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:800}
-.tab-ic{font-size:18px}
+.tab-ic{width:22px;height:22px;display:inline-grid;place-items:center;flex:none}
+.tab-ic svg{width:22px;height:22px}
 .tab-st{margin-left:auto;color:#fff;font-size:12px;white-space:nowrap}
 .tab-name{font-weight:900;font-size:15px;margin:6px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
 .tab-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5cf29a,#38d6ff);border-radius:6px;transition:width .3s}
-.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
-.coach{position:relative;aspect-ratio:1/1;border-radius:24px;background:radial-gradient(circle at 50% 72%,rgba(255,255,255,.16),transparent 66%)}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;justify-items:center}
+.coach{position:relative;aspect-ratio:1/1;width:100%;max-width:min(340px,38vh);border-radius:24px;background:radial-gradient(circle at 50% 72%,rgba(255,255,255,.16),transparent 66%)}
 .coach canvas{width:100%;height:100%;display:block}
 .bubble{position:absolute;left:6%;top:3%;right:6%;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.92);color:#2a2350;font-weight:900;font-size:15px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .25s}
 .bubble.pop{animation:pop .4s}
 .bubble::after{content:'';position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:rgba(255,255,255,.92);border-bottom:0;transform:translateX(-50%)}
-.coach-name{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;padding:4px 10px;border-radius:10px;background:rgba(0,0,0,.28);white-space:nowrap}
-.ring-wrap{position:relative;aspect-ratio:1/1;max-width:340px;width:100%;margin:0 auto}
+.coach-name{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;padding:4px 10px;border-radius:10px;background:rgba(0,0,0,.28);white-space:nowrap}
+.ring-wrap{position:relative;aspect-ratio:1/1;max-width:min(340px,38vh);width:100%;margin:0 auto;container-type:inline-size}
 .ring{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .ring-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:18}
 .ring-prog{fill:none;stroke:url(#rg);stroke-width:18;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--pc1))}
-.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
-.ph-label{font-size:clamp(22px,3vw,34px);font-weight:900;color:var(--pc1);text-shadow:0 0 18px var(--pc1)}
-.ph-time{font-size:clamp(56px,7.6vw,92px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%}
+.ph-label{font-size:clamp(20px,3vw,34px);font-weight:900;color:var(--pc1);text-shadow:0 0 18px var(--pc1);white-space:nowrap}
+.ph-time{font-size:clamp(48px,7vw,92px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 6px 24px rgba(0,0,0,.35)}
 .ph-sub{font-size:15px;color:var(--sub);font-weight:800;margin-top:4px}
-.next{text-align:center;margin:12px 0 4px;font-weight:800;color:var(--sub)}
-.blocks{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px auto 16px;max-width:560px}
-.blk{width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.13);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+@supports(container-type:inline-size){
+ .ph-label{font-size:clamp(14px,10cqw,34px)}
+ .ph-time{font-size:clamp(36px,26cqw,92px)}
+ .ph-sub{font-size:clamp(11px,5.2cqw,17px)}
+}
+.next{text-align:center;margin:10px 0 4px;font-weight:800;color:var(--sub)}
+.blocks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:8px auto 14px;max-width:620px}
+.blk-g{display:inline-flex;gap:4px}
+.blk{width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.12)}
 .blk.done{background:linear-gradient(#62c44a 0 34%,#8b5a34 34%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 8px rgba(98,196,74,.5)}
 .blk.cur{outline:2px solid #fff;outline-offset:1px;animation:pulse 1s ease-in-out infinite}
-.blk.sep{margin-right:10px}
 @keyframes pulse{50%{transform:scale(1.18)}}
 .controls{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
 .btn{padding:12px 20px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-weight:900;font-size:16px;transition:.15s;position:relative;overflow:hidden;white-space:nowrap}
@@ -157,7 +169,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 24px 130px;color:var(--sub);font
 @keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
 .cal-hint{margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:800;font-size:14px;text-align:center}
 .badges{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.badge{padding:8px 2px;border-radius:14px;background:rgba(255,255,255,.07);text-align:center;filter:grayscale(1);opacity:.5;border:1px solid transparent}
+.badge{padding:8px 2px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center;filter:grayscale(.85);opacity:.75;border:1px solid rgba(255,255,255,.1)}
 .badge.on{filter:none;opacity:1;background:linear-gradient(160deg,rgba(255,224,102,.35),rgba(255,138,61,.2));border-color:rgba(255,224,102,.6)}
 .badge span{font-size:24px;display:block}
 .badge b{font-size:11px;display:block;margin-top:2px;white-space:nowrap}
@@ -169,7 +181,12 @@ footer{max-width:1400px;margin:0 auto;padding:0 24px 130px;color:var(--sub);font
 .modal.show{display:flex;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .modal-card{max-width:440px;width:100%;padding:24px;max-height:92vh;overflow:auto;background:linear-gradient(135deg,rgba(70,58,140,.82),rgba(28,30,72,.8))}
-.modal-card.wide{max-width:780px}
+.modal-card.wide{max-width:780px;padding:0 24px}
+.modal-card.wide .mh{position:sticky;top:0;z-index:2;margin:0 -24px 10px;padding:18px 24px 12px;background:rgba(48,40,108,.97);border-radius:28px 28px 0 0}
+.modal-card.wide .mf{position:sticky;bottom:0;z-index:2;margin:16px -24px 0;padding:12px 24px calc(14px + env(safe-area-inset-bottom));background:rgba(30,30,74,.97);border-radius:0 0 28px 28px}
+.tips{font-size:13px;line-height:1.7;color:var(--sub);font-weight:700;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools .btn{font-size:14px;padding:9px 14px}
 .modal-card.center{text-align:center}
 .mh{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:900;margin-bottom:14px}
 .x{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.14)}
@@ -198,14 +215,9 @@ legend{padding:0 6px;font-weight:900}
 .hint-s{font-size:12px;color:var(--sub);font-weight:600}
 
 /* ---------- 小游戏 ---------- */
-.game-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:78px;height:78px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:13px}
-.game-fab:active{transform:scale(.95)}
-.game-fab .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
-.mini{width:30px;height:30px;position:relative;perspective:200px}
-.mini .cube{--s:18px;left:6px;top:6px;--d:6s}
-.game-panel{position:fixed;right:20px;bottom:110px;z-index:41;width:380px;max-width:calc(100vw - 24px);padding:12px;display:none;transform-origin:bottom right}
+.game-panel{position:fixed;right:max(20px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 78px);z-index:41;width:400px;max-width:calc(100vw - 24px);padding:12px;display:none;transform-origin:top right;background:linear-gradient(135deg,rgba(60,52,130,.92),rgba(24,24,66,.92))}
 .game-panel.show{display:block;animation:popIn .25s}
-.game-panel.big{width:min(780px,calc(100vw - 24px))}
+.game-panel.big{width:min(820px,calc(100vw - 24px),calc((100vh - 120px) * 16 / 9));left:50%;right:auto;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(8,6,28,.6),0 24px 60px rgba(0,0,0,.5)}
 @keyframes popIn{from{transform:scale(.6);opacity:0}}
 .gp-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:900}
 .gp-head span{font-size:12px;color:var(--sub);font-weight:800}
@@ -218,21 +230,68 @@ legend{padding:0 6px;font-weight:900}
 .toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-20px);opacity:0;z-index:80;padding:12px 22px;border-radius:16px;font-weight:900;transition:.3s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:1060px){.layout{grid-template-columns:1fr}.train{grid-row:auto}}
+.game-panel.big.show{animation:fade .2s}
+/* iPad 竖屏 / 小窗口：单栏 */
+@media(max-width:900px){.layout{grid-template-columns:1fr}.train{grid-row:auto}.coach,.ring-wrap{max-width:min(340px,40vh)}}
+/* 较小的 iPad 横屏（如 1024×768）：再紧凑一点，开始按钮不用滚动就能看到 */
+@media(min-width:901px) and (max-height:820px){
+ .card{padding:16px}.tabs{margin-bottom:10px}.tab{padding:9px 12px}.tab-name{margin:4px 0 6px}
+ .coach,.ring-wrap{max-width:min(320px,36vh)}
+ .blocks{margin:6px auto 10px}.btn-go{padding:14px 30px;font-size:22px}.proj{margin-top:12px}
+}
+@media(max-width:1100px) and (min-width:901px){.brand small{display:none}}
+/* iPhone 竖屏 */
 @media(max-width:640px){
- .topbar{width:calc(100% - 20px);gap:8px}
- .layout{padding:0 10px 30px;gap:14px}
- .card{padding:14px}
- .stage{grid-template-columns:1fr}
- .coach{max-width:250px;width:100%;margin:0 auto}
- .brand h1{font-size:17px}
+ .topbar{width:calc(100% - 16px);gap:6px;padding:8px 8px 8px 10px;border-radius:18px;top:max(8px,env(safe-area-inset-top));margin-top:max(8px,env(safe-area-inset-top))}
+ .layout{padding:0 max(8px,env(safe-area-inset-right)) 24px max(8px,env(safe-area-inset-left));gap:12px}
+ .card{padding:12px;border-radius:22px}
+ .logo{width:34px;height:34px}.logo .cube{--s:20px;left:7px;top:7px}
+ .brand{gap:8px}.brand h1{font-size:17px;letter-spacing:0}
  .brand small,.chip{display:none}
- .icon-btn{width:40px;height:40px}
- .tabs{gap:6px}.tab{padding:8px}.tab-name{font-size:13px;white-space:normal}.tab-st{display:none}
+ .icon-btn{width:38px;height:38px;border-radius:12px;font-size:17px}
+ .icon-btn.game-btn{padding:0 10px;font-size:17px}.game-btn span{display:none}
+ .tabs{gap:6px;margin-bottom:10px}.tab{padding:8px;border-radius:14px}
+ .tab-top{font-size:11px;gap:4px}.tab-name{font-size:12px;white-space:normal;line-height:1.3;margin:4px 0 6px}.tab-st{display:none}
+ .stage{grid-template-columns:2fr 3fr;gap:6px}
+ .coach,.ring-wrap{max-width:none}
+ .coach{aspect-ratio:auto;display:flex;flex-direction:column;background:none}
+ .coach canvas{aspect-ratio:1/1;height:auto}
+ .bubble{order:-1;position:relative;left:auto;right:auto;top:auto;font-size:11px;line-height:1.35;padding:6px 7px;border-radius:12px;margin-bottom:8px}
+ .coach-name{font-size:10px;padding:3px 7px}
+ .ring-track,.ring-prog{stroke-width:16}
+ .next{font-size:13px;margin-top:6px}
+ .blk{width:13px;height:13px;border-radius:3px}.blk-g{gap:3px}.blocks{gap:6px 10px}
+ .controls{gap:8px}.controls .btn:not(.btn-go){padding:10px 12px;font-size:14px}
+ .btn-go{min-width:0;flex:1;max-width:220px;font-size:20px;padding:14px 18px}
  .form{grid-template-columns:1fr}
- .btn-go{min-width:160px;font-size:21px;padding:16px 24px}
- .game-fab{width:64px;height:64px;right:12px;bottom:12px}
- .game-panel{right:12px;bottom:86px}
+ .form input[type=text],.form input[type=number],.form input[type=date]{width:130px}
+ .modal-card.wide{padding:0 16px}
+ .modal-card.wide .mh{margin:0 -16px 10px;padding:14px 16px 10px}
+ .modal-card.wide .mf{margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+ .badges{gap:5px}.badge span{font-size:20px}.badge b{font-size:10px}
+ .cal{gap:5px}.day{border-radius:10px}.day .dn{font-size:13px}.day .st{font-size:13px}.day.done .st{font-size:16px}
+ .stats{gap:6px}.stat{padding:8px 6px}.stat b{font-size:18px}
+ .game-panel{left:8px;right:8px;width:auto;max-width:none;top:calc(max(8px,env(safe-area-inset-top)) + 62px)}
+ .game-panel.big{left:50%;right:auto;width:calc(100vw - 16px)}
+ .toast{white-space:normal;width:max-content;max-width:90vw;text-align:center}
+}
+/* iPhone 横屏（高度很矮） */
+@media(max-height:500px) and (orientation:landscape){
+ .topbar{position:relative;top:0;margin-bottom:10px;padding-top:6px;padding-bottom:6px}
+ .brand small{display:none}
+ .layout{gap:12px}
+ .train{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:12px;
+   grid-template-areas:"tabs tabs" "stage next" "stage blocks" "stage controls" "stage proj"}
+ .tabs{grid-area:tabs;margin-bottom:8px}.tab{padding:6px 10px}.tab-name{margin:2px 0 4px;font-size:13px}
+ .stage{grid-area:stage;grid-template-columns:auto auto;gap:8px}
+ .coach,.ring-wrap{width:min(180px,46vh);max-width:none}
+ .coach{aspect-ratio:auto;display:flex;flex-direction:column;background:none}
+ .coach canvas{aspect-ratio:1/1;height:auto}
+ .bubble{order:-1;position:relative;left:auto;right:auto;top:auto;font-size:11px;padding:5px 7px;margin-bottom:6px}
+ .next{grid-area:next;margin:0}.blocks{grid-area:blocks;margin:6px auto}.controls{grid-area:controls}.proj{grid-area:proj;margin-top:8px}
+ .blk{width:13px;height:13px}.btn-go{min-width:150px;padding:12px 22px;font-size:20px}
+ .game-panel{top:12px;bottom:auto}
+ .game-panel:not(.big){width:min(420px,60vw);left:auto;right:12px}
 }
 </style>
 </head>
@@ -246,6 +305,7 @@ legend{padding:0 6px;font-weight:900}
     <div style="min-width:0"><h1>怪兽力量训练营</h1><small>巨猿队长 × 原子巨兽 陪你一起练</small></div>
   </div>
   <div class="chip" id="dateChip"></div>
+  <button class="icon-btn game-btn" id="btnGame" title="闯关小游戏">🎮<span>闯关</span></button>
   <button class="icon-btn" id="btnSound" title="声音开关">🔊</button>
   <button class="icon-btn" id="btnFull" title="全屏">⛶</button>
   <button class="icon-btn lp" id="btnSettings" title="家长设置（长按）">⚙️</button>
@@ -312,10 +372,7 @@ legend{padding:0 6px;font-weight:900}
     <div class="reward" id="reward"></div>
   </section>
 </main>
-<footer>
-  💡 小提示：开始后屏幕会保持常亮；每次换动作都有语音和提示音，孩子不用一直盯着屏幕。关掉网页再打开会记住进度。
-  家长长按右上角 ⚙️ 1 秒可以修改时间、组数、打卡日期和奖励，并查看康复记录。动作要领请以医生指导为准。
-</footer>
+<footer>家长：按住右上角 ⚙️ 1 秒打开设置和康复记录 · 动作要领以医生指导为准</footer>
 
 <!-- 小游戏 -->
 <div class="game-panel glass" id="gamePanel">
@@ -323,9 +380,8 @@ legend{padding:0 6px;font-weight:900}
     <div class="gp-btns"><button id="gpPause" title="暂停">⏸</button><button id="gpBig" title="放大">⤢</button><button id="gpClose" title="关闭">✕</button></div>
   </div>
   <canvas id="gameCanvas"></canvas>
-  <div class="gp-tip">点画面 / 按空格 跳跃，可以二段跳 · 收集 10 颗 💎 就过关</div>
+  <div class="gp-tip">轻点画面跳跃，连点两下可以二段跳 · 收集 10 颗 💎 就过关</div>
 </div>
-<button class="game-fab glass" id="gameFab"><div class="mini"><div class="cube gem"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>闯关<span class="dot"></span></button>
 
 <!-- 询问弹窗 -->
 <div class="modal" id="askModal"><div class="modal-card glass center">
@@ -338,12 +394,15 @@ legend{padding:0 6px;font-weight:900}
   <div class="trophy"><div class="cube gold"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="done-title" id="doneTitle"></div>
   <div class="done-text" id="doneText"></div>
-  <div class="mbtns"><button class="btn" id="doneLater">好的</button><button class="btn primary" id="doneGo"></button></div>
+  <div class="mbtns"><button class="btn" id="doneLater">好的</button><button class="btn" id="donePlay">🎮 玩一局</button><button class="btn primary" id="doneGo"></button></div>
 </div></div>
 
 <!-- 设置弹窗 -->
 <div class="modal" id="setModal"><div class="modal-card glass wide">
   <div class="mh"><span>⚙️ 家长设置</span><button class="x" data-close>✕</button></div>
+  <div class="tips">📱 iPad / iPhone 小提醒：用 Safari「分享 → 加入主画面」后从桌面图标打开；没声音时检查侧边静音键和控制中心；
+  如果屏幕还是会自动变暗，可到「设置 → 显示与亮度 → 自动锁定」改成 15 分钟或「永不」。训练中切到别的 App 会自动暂停。
+  <div class="tools"><button class="btn" id="btnTestSound">🔊 测试声音</button></div></div>
   <div class="form">
     <fieldset><legend>基本</legend>
       <label>孩子的称呼<input type="text" id="f_kid" maxlength="8"></label>
@@ -351,6 +410,7 @@ legend{padding:0 6px;font-weight:900}
       <label class="chk"><input type="checkbox" id="f_voice"> 语音提醒（中文播报）</label>
       <label class="chk"><input type="checkbox" id="f_sound"> 提示音效</label>
       <label class="chk"><input type="checkbox" id="f_lock"> 动作进行中锁定小游戏（休息时才能玩）</label>
+      <label class="chk"><input type="checkbox" id="f_skip"> 显示「长按跳过」按钮</label>
     </fieldset>
     <fieldset><legend>项目 1</legend>
       <label>名称<input type="text" id="f_p1_name"></label>
@@ -379,14 +439,25 @@ legend{padding:0 6px;font-weight:900}
       <label class="col">全勤奖励（会显示在打卡卡片上）<input type="text" class="wide" id="f_reward" maxlength="40"></label>
     </fieldset>
   </div>
+  <div class="records"><b>📋 康复记录（可以给医生看）</b>
+    <div class="hint-s">格式：完成时间 · 实际动作时长 · 跳过次数</div>
+    <table id="recTable"></table>
+    <div class="tools">
+      <button class="btn" id="btnCopyRec">📋 复制记录（发给医生）</button>
+      <button class="btn" id="btnExport">💾 导出备份</button>
+      <button class="btn" id="btnImport">📂 导入备份</button>
+      <input type="file" id="fileImport" accept=".json,application/json" hidden>
+    </div>
+    <div class="tools">
+      <button class="btn" id="setResetDay">重置今天进度</button>
+      <button class="btn danger" id="setClear">清除全部数据</button>
+    </div>
+  </div>
   <div class="mf">
-    <button class="btn" id="setResetDay">重置今天进度</button>
-    <button class="btn danger" id="setClear">清除全部数据</button>
     <span class="sp"></span>
     <button class="btn" data-close>取消</button>
     <button class="btn primary" id="setSave">保存</button>
   </div>
-  <div class="records"><b>📋 康复记录（可以给医生看）</b><table id="recTable"></table></div>
 </div></div>
 
 <canvas id="fx"></canvas>
@@ -420,7 +491,7 @@ const DEF={kidName:'小勇士',
   p1:{name:'手臂伸直 + 弯曲',straight:30,bent:30,groups:30,restEvery:5,rest:60},
   p2:{name:'小哑铃 · 手臂伸直',hold:120,rest:30,total:600},
   p3:{name:'哑铃 · 手臂伸直',hold:120,rest:30,total:600},
-  ready:5,voice:true,sound:true,lockGame:false,
+  ready:5,voice:true,sound:true,lockGame:false,showSkip:true,
   start:'2026-12-13',end:'2026-12-31',
   reward:'坚持到月底，有神秘大奖！'};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -478,7 +549,7 @@ function unlockAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudi
 function tone(f,d,type='sine',vol=.2,when=0,slide){if(!AC||!S.sound)return;const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05);}
 function noise(d,vol,freq){if(!AC||!S.sound)return;const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;s.connect(f).connect(g).connect(AC.destination);s.start();}
 const SFX={
-  tick:()=>tone(880,.12,'square',.07),
+  tick:()=>{tone(784,.14,'sine',.16);tone(1568,.08,'sine',.04);},
   go:()=>{tone(523,.12,'triangle',.22);tone(784,.2,'triangle',.22,.12);},
   rest:()=>{tone(660,.15,'sine',.2);tone(523,.28,'sine',.2,.15);},
   hit:()=>tone(240,.3,'sawtooth',.06,0,90),
@@ -491,36 +562,57 @@ const SFX={
 };
 function sfx(n){unlockAudio();SFX[n]&&SFX[n]();}
 let zhVoice=null;
-function pickVoice(){const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/xiaoxiao|xiaoyi|huihui|ting|yaoyao/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;}
+function pickVoice(){try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/tingting|lili|siri|xiaoxiao|xiaoyi|huihui|yaoyao/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function speak(t){if(!S.voice||!t||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=1.05;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){}}
+/* iPad/iPhone Safari：要在第一次点击时“预热”语音，之后计时器触发的播报才不会被系统拦掉 */
+let voiceReady=false;
+function primeVoice(){if(voiceReady||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';speechSynthesis.speak(u);voiceReady=true;}catch(e){}}
+let speakT=0;
+function speak(t){if(!S.voice||!t||!('speechSynthesis' in window))return;
+  try{const ss=speechSynthesis;const busy=ss.speaking||ss.pending;if(busy)ss.cancel();
+    clearTimeout(speakT);
+    const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=1.05;u.pitch=1.15;ss.speak(u);};
+    if(busy)speakT=setTimeout(go,80);else go();}catch(e){}}
 
 /* ================= 屏幕常亮 ================= */
 let wakeLock=null;
 async function requestWake(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}}catch(e){}}
 function releaseWake(){try{wakeLock&&wakeLock.release();}catch(e){}wakeLock=null;}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)requestWake();if(document.hidden)game.hide();});
+/* 切到别的 App、锁屏时自动暂停，回来再继续：避免把离开的时间算成“已经练完” */
+let autoPaused=false;
+function onHide(){if(running){pause(true);autoPaused=true;}game.hide();}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){onHide();return;}
+  if(autoPaused){autoPaused=false;toast('刚才离开了一下，已经帮你暂停 ⏸');coachSay('欢迎回来！点「继续」接着练～');speak('刚才暂停了，点继续接着练');}
+});
+window.addEventListener('pagehide',onHide);
 
 /* ================= 计时引擎 ================= */
 function start(){
-  unlockAudio();
+  unlockAudio();primeVoice();
   const p=P_(),c=curPh();if(!c)return;
   const fresh=p.remain==null||p.remain>=c.dur*1000;
-  endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;
+  endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;lastTickAt=Date.now();
   if(fresh)announce(c);else{speak('继续！');sfx('go');}
   requestWake();render();
 }
-function pause(silent){if(!running)return;P_().remain=Math.max(0,endAt-Date.now());running=false;saveDay();releaseWake();if(!silent)speak('暂停一下');render();}
+function pause(silent){if(!running)return;P_().remain=Math.max(0,endAt-Date.now());running=false;saveDay();releaseWake();if(!silent){speak('暂停一下');coachSay('暂停中～准备好了点「继续」');}render();}
 function completePhase(){
   const i=day.cur,p=P_(),c=curPh();
   if(c&&c.kind==='work'){battle.fire();sfx('hit');}
   p.idx++;p.remain=null;
-  if(p.idx>=PH[i].length){projectDone(i);return true;}
+  if(p.idx>=PH[i].length){$('#btnGame').classList.remove('glow');projectDone(i);return true;}
+  if(PH[i][p.idx].kind!=='rest')$('#btnGame').classList.remove('glow');
   return false;
 }
+let lastTickAt=0;
 function tick(){
   if(running){
     const now=Date.now();let adv=false;
+    /* 页面被系统冻结超过 5 秒（没收到切后台通知）：停在原来那一段，不往后跳 */
+    if(lastTickAt&&now-lastTickAt>5000){const rem=Math.max(1000,endAt-lastTickAt);P_().remain=rem;running=false;saveDay();releaseWake();lastTickAt=0;
+      toast('刚才画面停住了，已经帮你暂停 ⏸');coachSay('欢迎回来！点「继续」接着练～');render();return;}
+    lastTickAt=now;
     while(running&&now>=endAt){if(completePhase())break;endAt+=curPh().dur*1000;adv=true;}
     if(running){
       if(adv){announce(curPh());lastSec=-1;}
@@ -544,21 +636,34 @@ function announce(c){
   else if(c.pose==='dumbbell')t=`第${c.rep}次，拿起哑铃，手臂伸直，坚持${durText(c.dur)}`;
   else if(c.kind==='rest')t=day.cur===0?`太棒了！完成${c.group}组，休息${durText(c.dur)}`:`放下哑铃，休息${durText(c.dur)}`;
   sfx(c.kind==='rest'?'rest':'go');speak(t);
-  coachSay(pick(LINES[c.kind==='work'?c.pose:c.kind]));
+  coachSay(c.kind==='rest'&&c.dur>=30?pick(LINES.rest)+' 也可以玩一局 🎮':pick(LINES[c.kind==='work'?c.pose:c.kind]));
   game.banner(c.kind==='rest'?'休息时间～':`换动作：${c.label}`);
+  $('#btnGame').classList.toggle('glow',c.kind==='rest');
+}
+/* 气泡台词跟着当前状态走（重来、换项目、暂停后都会更新） */
+function syncBubble(){
+  const p=P_(),c=curPh();
+  if(!c)coachSay(allDone()?'今天全部完成！你是怪兽之王 👑':'这个项目完成啦！'+pick(LINES.done));
+  else if(running)coachSay(pick(LINES[c.kind==='work'?c.pose:c.kind]));
+  else if(p.idx>0||p.remain!=null)coachSay('暂停中～准备好了点「继续」');
+  else coachSay(`准备好了吗？点「开始」做${S['p'+(day.cur+1)].name}！`);
 }
 function projectDone(i){
   const p=day.prog[i];p.done=true;p.remain=null;running=false;releaseWake();saveDay();
-  const h=hist[TODAY]||(hist[TODAY]={t:[null,null,null]});h.t[i]=Date.now();store.set('hist',hist);
+  const h=hist[TODAY]||(hist[TODAY]={t:[null,null,null]});
+  if(!h.sec)h.sec=[null,null,null];if(!h.sk)h.sk=[0,0,0];if(!h.n)h.n=[0,0,0];
+  h.t[i]=Date.now();h.sec[i]=Math.round(Math.max(0,workTotal(i)-(p.skipMs||0))/1000);h.sk[i]=p.skips||0;h.n[i]++;
+  store.set('hist',hist);
   const all=allDone();
   sfx('win');setTimeout(()=>sfx('roar'),700);confetti(all?240:130);
   speak(all?`太棒了！今天的训练全部完成！${S.kidName}是真正的怪兽之王！记得去打卡哦`:`${S['p'+(i+1)].name}，完成！你太厉害了！`);
   coachSay(pick(LINES.done));
   setTimeout(()=>showDone(i,all),400);
 }
-function resetProj(i){if(i===day.cur&&running){running=false;releaseWake();}day.prog[i]={idx:0,remain:null,done:false};saveDay();blocksKey='';render();}
+function resetProj(i){if(i===day.cur&&running){running=false;releaseWake();}day.prog[i]={idx:0,remain:null,done:false};saveDay();blocksKey='';syncBubble();render();}
 function skip(){
   const c=curPh();if(!c)return;
+  const p=P_();if(c.kind==='work'){p.skipMs=(p.skipMs||0)+remainOf(day.cur);p.skips=(p.skips||0)+1;}
   if(running){endAt=Date.now();tick();}
   else{completePhase();saveDay();render();}
   toast('已跳过这一段');
@@ -566,8 +671,12 @@ function skip(){
 
 /* ================= 界面：训练 ================= */
 const tabsEl=$('#tabs');
+const TAB_ICONS=[
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l3-7"/><path d="M14 12l1-6"/><circle cx="15.5" cy="4.5" r="2.2" fill="#ffd23f" stroke="none"/><path d="M5 16c2-2 5-2 7-1" stroke-width="2" opacity=".6"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="7" y="10.8" width="10" height="2.4" rx="1.2" fill="#dfe6ee"/><rect x="4" y="8" width="3.4" height="8" rx="1.2" fill="#4fc3ff"/><rect x="16.6" y="8" width="3.4" height="8" rx="1.2" fill="#4fc3ff"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="7" y="10.6" width="10" height="2.8" rx="1.4" fill="#dfe6ee"/><rect x="1.5" y="5.5" width="3" height="13" rx="1.2" fill="#ff4d6d"/><rect x="4.3" y="4" width="3.4" height="16" rx="1.4" fill="#ff7a5c"/><rect x="16.3" y="4" width="3.4" height="16" rx="1.4" fill="#ff7a5c"/><rect x="19.5" y="5.5" width="3" height="13" rx="1.2" fill="#ff4d6d"/></svg>'];
 function buildTabs(){
-  tabsEl.innerHTML=[0,1,2].map(i=>`<button class="tab" data-i="${i}"><div class="tab-top"><span class="tab-ic">${['💪','🏋️','🦾'][i]}</span><span>项目 ${i+1}</span><span class="tab-st"></span></div><div class="tab-name"></div><div class="tab-bar"><i></i></div></button>`).join('');
+  tabsEl.innerHTML=[0,1,2].map(i=>`<button class="tab" data-i="${i}"><div class="tab-top"><span class="tab-ic">${TAB_ICONS[i]}</span><span>项目 ${i+1}</span><span class="tab-st"></span></div><div class="tab-name"></div><div class="tab-bar"><i></i></div></button>`).join('');
   tabsEl.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchProj(+b.dataset.i));
 }
 function renderTabs(){
@@ -604,17 +713,18 @@ let blocksKey='';
 function renderBlocks(){
   const i=day.cur,p=P_(),key=`${i}-${p.idx}-${p.done}-${PH[i].length}`;if(key===blocksKey)return;blocksKey=key;
   const units=PH[i].filter(x=>x.unitEnd);let doneN=0;for(let k=0;k<p.idx&&k<PH[i].length;k++)if(PH[i][k].unitEnd)doneN++;
-  const c=curPh(),cu=c&&c.unit?c.unit:-1;const every=i===0?S.p1.restEvery:0;
-  $('#blocks').innerHTML=units.map((u,k)=>`<i class="blk${k<doneN?' done':''}${u.unit===cu?' cur':''}${every>0&&(k+1)%every===0&&k<units.length-1?' sep':''}"></i>`).join('');
+  const c=curPh(),cu=c&&c.unit?c.unit:-1;const every=i===0&&S.p1.restEvery>0?S.p1.restEvery:units.length;
+  let html='';
+  for(let g=0;g<units.length;g+=every){html+='<span class="blk-g">'+units.slice(g,g+every).map((u,k)=>`<i class="blk${g+k<doneN?' done':''}${u.unit===cu?' cur':''}"></i>`).join('')+'</span>';}
+  $('#blocks').innerHTML=html;
 }
 function render(){renderTabs();renderTimer();renderBlocks();renderHP();}
 
 async function switchProj(i){
   if(i===day.cur)return;
   if(running){if(!await ask('正在训练中，要暂停并换到别的项目吗？','换项目','继续练'))return;pause(true);}
-  day.cur=i;saveDay();blocksKey='';render();
+  day.cur=i;saveDay();blocksKey='';$('#btnGame').classList.remove('glow');syncBubble();render();
 }
-let bubbleT=0;
 function coachSay(t){const b=$('#bubble');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 
 /* ================= 弹窗 / 提示 ================= */
@@ -623,13 +733,14 @@ let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.
 let doneAction=null;
 function showDone(i,all){
   $('#doneTitle').textContent=all?'🏆 今天全部完成！':`🎉 项目 ${i+1} 完成！`;
-  $('#doneText').textContent=all?`${S.kidName}太厉害了！方块魔王被打败啦！`+(inRange(TODAY)?'快去打卡吧～':''):`${S['p'+(i+1)].name} 完成！${pick(LINES.done)}`;
+  $('#doneText').textContent=all?`${S.kidName}太厉害了！方块魔王被打败啦！`+(inRange(TODAY)&&!checks[TODAY]?'快去打卡吧～':''):`${pick(LINES.done)} 方块魔王已经掉了 ${100-Math.ceil(hpNow()*100)}% 的血！先休息 3～5 分钟、喝口水，再打下一关吧。`;
   const n=day.prog.findIndex(p=>!p.done);const go=$('#doneGo');
   if(all){if(inRange(TODAY)&&!checks[TODAY]){go.style.display='';go.textContent='📅 马上打卡';doneAction=()=>{document.querySelector('.checkin').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>doCheck(TODAY),500);};}else go.style.display='none';}
   else{go.style.display='';go.textContent=`▶ 去做项目 ${n+1}`;doneAction=()=>{day.cur=n;saveDay();blocksKey='';render();coachSay('休息好了就点「开始」！');};}
   $('#doneModal').classList.add('show');
 }
 $('#doneGo').onclick=()=>{$('#doneModal').classList.remove('show');doneAction&&doneAction();};
+$('#donePlay').onclick=()=>{$('#doneModal').classList.remove('show');game.show();};
 $('#doneLater').onclick=()=>$('#doneModal').classList.remove('show');
 
 /* ================= 打卡 ================= */
@@ -715,7 +826,7 @@ function drawParts(ctx,items,cam){
       for(let k=0;k<4;k++){const lx=(v.px+C[k][0])*s,ly=(v.py+C[k][1])*s,lz=(v.pz+C[k][2])*s;
         const wx=R[0]*lx+R[1]*ly+R[2]*lz+T[0],wy=R[3]*lx+R[4]*ly+R[5]*lz+T[1],wz=R[6]*lx+R[7]*ly+R[8]*lz+T[2];
         pts[k*2]=cam.cx+wx*sc;pts[k*2+1]=cam.cy-wy*sc;zs+=wz;}
-      const lum=v.glow?1:.42+.58*Math.max(0,nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2]);
+      const lum=v.glow?1:.54+.56*Math.max(0,nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2]);
       const c=it.color?it.color(v,d):(d===2&&v.top?v.top:v.c);
       faces.push({pts,z:zs/4,c,lum:lum*(v.glow?1+(it.glow||0):1),gs:v.grass&&d!==2&&d!==3});
     }
@@ -734,7 +845,7 @@ function buildGround(x0,x1,z0,z1,deco){const p=new Part();for(let x=x0;x<=x1;x++
 
 /* --- 巨猿队长 --- */
 const GOR=(()=>{
-  const FUR='#2c2a31',FUR2='#3a3741',SKIN='#8a6a57',SKIN2='#a48069',CHEST='#57494a';
+  const FUR='#45404f',FUR2='#575166',SKIN='#9a7863',SKIN2='#b89276',CHEST='#6e5f5e';
   const b=new Part();
   b.box(-3,-2,0,3,-1,1,FUR);b.box(1,2,0,3,-1,1,FUR);
   b.box(-3,-2,0,0,2,2,SKIN);b.box(1,2,0,0,2,2,SKIN);
@@ -751,12 +862,14 @@ const GOR=(()=>{
   b.set(-4,13,-1,SKIN);b.set(3,13,-1,SKIN);
   const up=new Part().box(0,1,-4,-1,0,1,FUR).bake(.5,-.5,.5);
   const fo=new Part().box(0,1,-4,-1,0,1,FUR).box(0,1,-5,-5,0,1,SKIN).bake(.5,-.5,.5);
-  const db=new Part();db.set(-1,-5,0,'#c7ced6');db.set(2,-5,0,'#c7ced6');db.box(-2,-2,-6,-4,-1,1,'#ff4d6d');db.box(3,3,-6,-4,-1,1,'#ff4d6d');db.bake(.5,-.5,.5);
-  return{body:b.bake(),up,fo,db,ground:buildGround(-5,5,-4,5,[[-4,-3,'#ff5c8a'],[4,-2,'#ffe066'],[-4,4,'#ffe066'],[4,4,'#ff5c8a']])};
+  /* 项目2：蓝色小哑铃；项目3：红色大哑铃 */
+  const db=new Part();db.set(-1,-5,0,'#dfe6ee');db.set(2,-5,0,'#dfe6ee');db.box(-2,-2,-6,-4,0,0,'#4fc3ff');db.box(3,3,-6,-4,0,0,'#4fc3ff');db.bake(.5,-.5,.5);
+  const db2=new Part();db2.set(-1,-5,0,'#dfe6ee');db2.set(2,-5,0,'#dfe6ee');db2.box(-3,-2,-6,-4,-1,1,'#ff4d6d');db2.box(3,4,-6,-4,-1,1,'#ff4d6d');db2.bake(.5,-.5,.5);
+  return{body:b.bake(),up,fo,db,db2,ground:buildGround(-5,5,-4,5,[[-4,-3,'#ff5c8a'],[4,-2,'#ffe066'],[-4,4,'#ffe066'],[4,4,'#ff5c8a']])};
 })();
 /* --- 原子巨兽 --- */
 const BEAST=(()=>{
-  const B='#2d4a3b',B2='#365a46',BEL='#7f9c6c',PL='#86f5ff',EYE='#ffd23f',CL='#d9e2cf';
+  const B='#36594a',B2='#416b55',BEL='#8fae7a',PL='#86f5ff',EYE='#ffd23f',CL='#d9e2cf';
   const b=new Part();
   b.box(-3,-1,0,4,-1,1,B);b.box(1,3,0,4,-1,1,B);
   [-3,-1,1,3].forEach(x=>b.set(x,0,2,CL));
@@ -811,12 +924,12 @@ function drawCoach(t,dt){
   const[a1,b1,a2,b2,pose]=coachPose(t),k=1-Math.exp(-dt*7);
   coach.la+=(a1-coach.la)*k;coach.lb+=(b1-coach.lb)*k;coach.ra+=(a2-coach.ra)*k;coach.rb+=(b2-coach.rb)*k;
   const bob=Math.sin(t*2.2)*.15+(pose==='cheer'?Math.abs(Math.sin(t*7))*.7:0);
-  const cam={yaw:.55+.35*Math.sin(t*.5),pitch:.32,scale:Math.min(w/27,h/26),cx:w/2,cy:h*.86};
+  const cam={yaw:.55+.35*Math.sin(t*.5),pitch:.32,scale:Math.min(w/27,h/27),cx:w/2,cy:h*.8};
   drawParts(ctx,[{part:GOR.ground}],cam);
   shadow(ctx,cam.cx,cam.cy+cam.scale*.3,cam.scale*6,cam.scale*2.2);
   const L=armXf([-5,10.5+bob,-.5],coach.la,coach.lb),R=armXf([4,10.5+bob,-.5],coach.ra,coach.rb);
   const items=[{part:GOR.body,T:[0,bob,0]},{part:GOR.up,R:L.Ru,T:L.Tu},{part:GOR.fo,R:L.Rf,T:L.Tf},{part:GOR.up,R:R.Ru,T:R.Tu},{part:GOR.fo,R:R.Rf,T:R.Tf}];
-  if(pose==='dumbbell')items.push({part:GOR.db,R:L.Rf,T:L.Tf},{part:GOR.db,R:R.Rf,T:R.Tf});
+  if(pose==='dumbbell'){const d=day.cur===2?GOR.db2:GOR.db;items.push({part:d,R:L.Rf,T:L.Tf},{part:d,R:R.Rf,T:R.Tf});}
   drawParts(ctx,items,cam);
 }
 
@@ -878,10 +991,14 @@ function drawBattle(t,dt){
 }
 
 /* ================= 动画主循环 ================= */
-let lastT=0,acc=0;
+/* 省电：训练进行中 30 帧，空闲时 12 帧；画面不在屏幕内就不画 */
+let lastT=0,acc=0;const onScreen=new Map();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>onScreen.set(e.target,e.isIntersecting)));[ccv,bcv].forEach(c=>{onScreen.set(c,true);io.observe(c);});}
+const visible=c=>onScreen.get(c)!==false;
 function frame(ts){
   const t=ts/1000,dt=lastT?Math.min(.1,t-lastT):.016;lastT=t;acc+=dt;
-  if(acc>=1/30){drawCoach(t,acc);drawBattle(t,acc);acc=0;}
+  const busy=running||battle.beam>0||battle.boom.length||fparts.length||allDone();
+  if(acc>=(busy?1/30:1/12)){if(visible(ccv))drawCoach(t,acc);if(visible(bcv))drawBattle(t,acc);acc=0;}
   requestAnimationFrame(frame);
 }
 
@@ -904,7 +1021,8 @@ const game=(()=>{
     {n:'火山',sky:['#3a1020','#8a2a20'],g:'#3b3340',d:'#24202a',hill:'#5a2a2a',sun:'#ff7a1a'},
     {n:'夜空',sky:['#0b1640','#2a3a8a'],g:'#3c6a5a',d:'#2a4038',hill:'#1e3a5a',sun:'#f4f4ff'}];
   let st='menu',lv=1,lives=3,cr=0,sp=3.2,obs=[],its=[],spT=60,itT=40,t=0,inv=0,ban={t:0,txt:''},tb={t:0,txt:''},lvT=0,scroll=0,open=false,big=false,last=0,raf=0,locked=false;
-  const need=10;let best=store.get('gbest',1);
+  const need=10;let best=store.get('gbest',0);
+  const speedOf=l=>Math.min(6.2,3.2+(l-1)*.45);
   const pl={x:46,y:GY-20,w:18,h:20,vy:0,j:0};
   const hit=(a,b,c,d,e,f,g,h)=>a<e+g&&a+c>e&&b<f+h&&b+d>f;
   function startGame(){lv=1;lives=3;cr=0;sp=3.2;obs=[];its=[];spT=50;itT=30;inv=0;pl.y=GY-pl.h;pl.vy=0;pl.j=0;st='play';ban={t:2,txt:'第 1 关 · '+TH[0].n};}
@@ -918,7 +1036,7 @@ const game=(()=>{
   function spawnIt(){if(lv>=2&&Math.random()<.08&&lives<5)its.push({k:'nana',x:W+10,y:GY-rand(30,70),w:12,h:12});else its.push({k:'gem',x:W+10,y:GY-rand(24,72),w:12,h:14});}
   function update(dt){
     t+=dt;if(ban.t>0)ban.t-=dt/60;if(tb.t>0)tb.t-=dt/60;
-    if(st==='lvup'){lvT-=dt/60;if(lvT<=0){lv++;cr=0;sp=3.2+(lv-1)*.45;obs=[];its=[];st='play';ban={t:2,txt:`第 ${lv} 关 · ${TH[(lv-1)%TH.length].n}`};}return;}
+    if(st==='lvup'){lvT-=dt/60;if(lvT<=0){lv++;cr=0;sp=speedOf(lv);obs=[];its=[];st='play';ban={t:2,txt:`第 ${lv} 关 · ${TH[(lv-1)%TH.length].n}`};}return;}
     if(st!=='play')return;
     scroll+=sp*dt;
     pl.vy+=.42*dt;pl.y+=pl.vy*dt;if(pl.y>=GY-pl.h){pl.y=GY-pl.h;pl.vy=0;pl.j=0;}
@@ -974,18 +1092,18 @@ const game=(()=>{
     if(locked)overlay('训练中～','做完这段动作，休息时再来玩！');
     else if(st==='menu')overlay('巨兽跑酷','点一下画面开始 · 跳过障碍，收集 💎');
     else if(st==='pause')overlay('暂停中','点一下画面继续');
-    else if(st==='over')overlay('游戏结束',`最高到第 ${best} 关 · 点一下再来一次`);
+    else if(st==='over')overlay('游戏结束',best?`最高到第 ${best} 关 · 点一下再来一次`:'点一下再来一次，加油！');
     else if(st==='lvup')overlay(`🎉 第 ${lv} 关 通关！`,'准备进入下一关……');
   }
   function sizeCanvas(){const d=Math.min(2,window.devicePixelRatio||1),r=cv.clientWidth;if(!r)return;const w=Math.round(r*d),h=Math.round(r*9/16*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false;}
   function loop(ts){if(!open){raf=0;return;}const dt=last?Math.min(3,(ts-last)/16.667):1;last=ts;
     const c=curPh();locked=!!(S.lockGame&&running&&c&&c.kind==='work');if(locked&&st==='play')st='pause';
-    sizeCanvas();update(dt);draw();$('#gpBest').textContent=`最高第 ${best} 关`;raf=requestAnimationFrame(loop);}
-  function show(){open=true;$('#gamePanel').classList.add('show');$('.game-fab .dot').style.display='none';last=0;if(!raf)raf=requestAnimationFrame(loop);}
+    sizeCanvas();update(dt);draw();$('#gpBest').textContent=best?`最高第 ${best} 关`:'还没通关，快来挑战！';raf=requestAnimationFrame(loop);}
+  function show(){open=true;unlockAudio();$('#gamePanel').classList.add('show');$('#btnGame').classList.remove('glow');last=0;if(!raf)raf=requestAnimationFrame(loop);}
   function hide(){open=false;$('#gamePanel').classList.remove('show');if(st==='play')st='pause';}
   cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
   document.addEventListener('keydown',e=>{if(!open)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump();}if(e.code==='KeyP'&&st==='play')st='pause';});
-  $('#gameFab').onclick=()=>{unlockAudio();open?hide():show();};
+  $('#btnGame').onclick=()=>{open?hide():show();};
   $('#gpClose').onclick=hide;
   $('#gpBig').onclick=()=>{big=!big;$('#gamePanel').classList.toggle('big',big);};
   $('#gpPause').onclick=()=>{if(st==='play')st='pause';else if(st==='pause')st='play';};
@@ -996,11 +1114,31 @@ const game=(()=>{
 const F=id=>$('#f_'+id);
 function renderRecords(){
   const keys=[...new Set([...Object.keys(hist),...Object.keys(checks)])].sort().reverse();
-  const tm=ts=>{if(!ts)return'—';const d=new Date(ts);return'✅ '+pad(d.getHours())+':'+pad(d.getMinutes());};
-  $('#recTable').innerHTML='<tr><th>日期</th><th>项目1</th><th>项目2</th><th>项目3</th><th>打卡</th></tr>'+(keys.length?keys.map(k=>{const h=(hist[k]&&hist[k].t)||[],d=pkey(k);return`<tr><td>${d.getMonth()+1}/${d.getDate()} 周${WK[d.getDay()]}</td><td>${tm(h[0])}</td><td>${tm(h[1])}</td><td>${tm(h[2])}</td><td>${checks[k]?'✅':'—'}</td></tr>`;}).join(''):'<tr><td colspan="5">还没有记录</td></tr>');
+  $('#recTable').innerHTML='<tr><th>日期</th><th>项目1</th><th>项目2</th><th>项目3</th><th>打卡</th></tr>'+(keys.length?keys.map(k=>{const d=pkey(k);return`<tr><td>${d.getMonth()+1}/${d.getDate()} 周${WK[d.getDay()]}</td>${[0,1,2].map(i=>`<td>${recCell(k,i,true)}</td>`).join('')}<td>${checks[k]?'✅':'—'}</td></tr>`;}).join(''):'<tr><td colspan="5">还没有记录</td></tr>');
 }
+function recCell(k,i,html){const h=hist[k];if(!h||!h.t||!h.t[i])return html?'—':'未做';const d=new Date(h.t[i]);
+  let s=(html?'✅ ':'完成 ')+pad(d.getHours())+':'+pad(d.getMinutes());
+  if(h.sec&&h.sec[i]!=null)s+=(html?'<br>':' · ')+fmtLong(h.sec[i]*1000)+' · 跳过'+((h.sk&&h.sk[i])||0)+'次';return s;}
+function recText(){const keys=[...new Set([...Object.keys(hist),...Object.keys(checks)])].sort();
+  if(!keys.length)return'还没有康复记录。';
+  const names=[0,1,2].map(i=>S['p'+(i+1)].name);
+  return `【${S.kidName} 手臂康复训练记录】\n项目1：${names[0]}（伸直${S.p1.straight}秒+弯曲${S.p1.bent}秒，共${S.p1.groups}组）\n项目2：${names[1]}（每次${S.p2.hold}秒，动作共${Math.round(S.p2.total/60)}分钟）\n项目3：${names[2]}（每次${S.p3.hold}秒，动作共${Math.round(S.p3.total/60)}分钟）\n\n`+
+    keys.map(k=>{const d=pkey(k);return `${d.getMonth()+1}月${d.getDate()}日（周${WK[d.getDay()]}）${checks[k]?' ✅已打卡':''}\n`+[0,1,2].map(i=>`  项目${i+1}：${recCell(k,i,false)}`).join('\n');}).join('\n');}
+function copyText(t){const done=()=>toast('✅ 已复制，可以粘贴到微信发给医生');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback());}else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动截图');}ta.remove();}}
+$('#btnCopyRec').onclick=()=>copyText(recText());
+$('#btnExport').onclick=()=>{const data={app:'kmtc',v:1,at:new Date().toISOString(),settings:S,checks,hist,gbest:store.get('gbest',0)};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`怪兽训练营备份-${TODAY}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);toast('💾 备份文件已生成');};
+$('#btnImport').onclick=()=>$('#fileImport').click();
+$('#fileImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='kmtc')throw 0;
+    if(!await ask('要用这个备份覆盖现在的打卡、记录和设置吗？','覆盖恢复','取消'))return;
+    store.set('settings',d.settings||{});store.set('checks',d.checks||{});store.set('hist',d.hist||{});store.set('gbest',d.gbest||0);location.reload();}
+  catch(err){toast('这个文件不是训练营的备份');}};
+$('#btnTestSound').onclick=()=>{unlockAudio();primeVoice();const sv=S.sound,vv=S.voice;S.sound=true;S.voice=true;sfx('go');setTimeout(()=>{sfx('tick');speak(`${S.kidName}，听得到我说话吗？`);S.sound=sv;S.voice=vv;},400);};
 function openSettings(){
-  F('kid').value=S.kidName;F('ready').value=S.ready;F('voice').checked=S.voice;F('sound').checked=S.sound;F('lock').checked=S.lockGame;
+  F('kid').value=S.kidName;F('ready').value=S.ready;F('voice').checked=S.voice;F('sound').checked=S.sound;F('lock').checked=S.lockGame;F('skip').checked=S.showSkip;
   ['name','straight','bent','groups','restEvery','rest'].forEach(k=>F('p1_'+k).value=S.p1[k]);
   [2,3].forEach(n=>['name','hold','rest','total'].forEach(k=>F(`p${n}_${k}`).value=S['p'+n][k]));
   F('start').value=S.start;F('end').value=S.end;F('reward').value=S.reward;
@@ -1011,13 +1149,13 @@ function saveSettings(){
   const ds=F('start').value,de=F('end').value,okD=/^\d{4}-\d{2}-\d{2}$/;
   if(!okD.test(ds)||!okD.test(de)||ds>de){toast('打卡日期不对，请检查开始和结束日期');return;}
   if(running)pause(true);
-  S.kidName=F('kid').value.trim()||'小勇士';S.ready=num('ready',0,30,5);S.voice=F('voice').checked;S.sound=F('sound').checked;S.lockGame=F('lock').checked;
+  S.kidName=F('kid').value.trim()||'小勇士';S.ready=num('ready',0,30,5);S.voice=F('voice').checked;S.sound=F('sound').checked;S.lockGame=F('lock').checked;S.showSkip=F('skip').checked;
   S.p1={name:F('p1_name').value.trim()||DEF.p1.name,straight:num('p1_straight',5,600,30),bent:num('p1_bent',5,600,30),groups:num('p1_groups',1,100,30),restEvery:num('p1_restEvery',0,100,5),rest:num('p1_rest',0,600,60)};
   [2,3].forEach(n=>{const k='p'+n;S[k]={name:F(k+'_name').value.trim()||DEF[k].name,hold:num(k+'_hold',10,1800,120),rest:num(k+'_rest',0,600,30),total:num(k+'_total',10,7200,600)};});
   S.start=ds;S.end=de;S.reward=F('reward').value.trim();
   store.set('settings',S);PH=[0,1,2].map(buildPhases);
   day.prog.forEach((p,i)=>{if(p.idx>=PH[i].length&&!p.done)p.idx=Math.max(0,PH[i].length-1);if(p.done)p.idx=PH[i].length;p.remain=null;});
-  saveDay();blocksKey='';updateSoundBtn();renderCal();render();$('#setModal').classList.remove('show');toast('✅ 设置已保存');
+  saveDay();blocksKey='';updateSoundBtn();applySkip();syncBubble();renderCal();render();$('#setModal').classList.remove('show');toast('✅ 设置已保存');
 }
 $('#setSave').onclick=saveSettings;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('show'));
@@ -1027,12 +1165,13 @@ $('#setClear').onclick=async()=>{if(!await ask('要清除全部数据吗？\n包
 /* ================= 按钮 ================= */
 function longPress(el,ms,fn){let raf=0,t0=0,fired=false;
   const up=()=>{cancelAnimationFrame(raf);el.style.setProperty('--p',0);};
-  el.addEventListener('pointerdown',e=>{fired=false;t0=performance.now();const step=()=>{const p=Math.min(1,(performance.now()-t0)/ms);el.style.setProperty('--p',p);if(p>=1){up();fired=true;fn();return;}raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);});
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,up));
-  el.addEventListener('click',()=>{if(!fired)toast('要按住不放 1 秒哦');fired=false;});
+  el.addEventListener('pointerdown',e=>{fired=false;t0=performance.now();try{el.setPointerCapture(e.pointerId);}catch(err){}const step=()=>{const p=Math.min(1,(performance.now()-t0)/ms);el.style.setProperty('--p',p);if(p>=1){up();fired=true;fn();return;}raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,up));
+  el.addEventListener('click',()=>{if(!fired)toast(`要按住不放 ${ms/1000} 秒哦`);fired=false;});
   el.addEventListener('contextmenu',e=>e.preventDefault());}
 longPress($('#btnSettings'),1000,openSettings);
-longPress($('#btnSkip'),1000,skip);
+longPress($('#btnSkip'),1500,skip);
+function applySkip(){$('#btnSkip').style.display=S.showSkip?'':'none';}
 $('#btnStart').onclick=async()=>{const c=curPh();if(!c){if(await ask('这个项目已经完成啦，要再练一次吗？','再练一次','不用了'))resetProj(day.cur);return;}running?pause():start();};
 $('#btnReset').onclick=async()=>{if(await ask(`要把「${S['p'+(day.cur+1)].name}」从头开始吗？`,'从头开始','取消'))resetProj(day.cur);};
 function updateSoundBtn(){$('#btnSound').textContent=(S.sound||S.voice)?'🔊':'🔇';}
@@ -1050,7 +1189,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
 });
 
 /* 背景漂浮方块 */
-(()=>{const sc=$('#scene3d');const list=[['grass',70,'6%','18%',18,7],['gem',46,'88%','14%',14,8],['gold',38,'80%','72%',20,6],['stone',54,'4%','78%',24,9],['lava',34,'48%','6%',16,7],['purple',42,'60%','88%',22,8],['grass',30,'30%','60%',12,6]];
+(()=>{const sc=$('#scene3d');const list=[['grass',60,'1%','22%',20,7],['gem',40,'95%','30%',16,8],['gold',34,'94%','82%',22,6],['purple',38,'2%','86%',24,8]];
   sc.innerHTML=list.map(([k,s,l,t,d,b])=>`<div class="float" style="left:${l};top:${t};--b:${b}s"><div class="cube ${k}" style="--s:${s}px;--d:${d}s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`).join('');})();
 
 /* 日期 / 跨天 */
@@ -1061,8 +1200,9 @@ setInterval(()=>{const k=dkey(new Date());if(k!==TODAY&&!running){TODAY=k;day=ne
 document.addEventListener('pointerdown',()=>{unlockAudio();if('speechSynthesis' in window&&!zhVoice)pickVoice();},{once:true,capture:true});
 
 /* ================= 启动 ================= */
-setDateChip();updateSoundBtn();buildTabs();renderCal();render();
+setDateChip();updateSoundBtn();applySkip();buildTabs();renderCal();render();
 if(day.prog.some(p=>p.idx>0||p.remain!=null)&&!allDone())coachSay('欢迎回来！点「继续」接着练～');
+else if(allDone())syncBubble();
 setInterval(tick,100);
 requestAnimationFrame(frame);
 })();
