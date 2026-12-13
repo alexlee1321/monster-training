@@ -217,7 +217,6 @@ legend{padding:0 6px;font-weight:900}
 /* ---------- 小游戏 ---------- */
 .game-panel{position:fixed;right:max(20px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 78px);z-index:41;width:400px;max-width:calc(100vw - 24px);padding:12px;display:none;transform-origin:top right;background:linear-gradient(135deg,rgba(60,52,130,.92),rgba(24,24,66,.92))}
 .game-panel.show{display:block;animation:popIn .25s}
-.game-panel.big{width:min(820px,calc(100vw - 24px),calc((100vh - 120px) * 16 / 9));left:50%;right:auto;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(8,6,28,.6),0 24px 60px rgba(0,0,0,.5)}
 @keyframes popIn{from{transform:scale(.6);opacity:0}}
 .gp-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:900}
 .gp-head span{font-size:12px;color:var(--sub);font-weight:800}
@@ -230,7 +229,6 @@ legend{padding:0 6px;font-weight:900}
 .toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-20px);opacity:0;z-index:80;padding:12px 22px;border-radius:16px;font-weight:900;transition:.3s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-.game-panel.big.show{animation:fade .2s}
 /* iPad 竖屏 / 小窗口：单栏 */
 @media(max-width:900px){.layout{grid-template-columns:1fr}.train{grid-row:auto}.coach,.ring-wrap{max-width:min(340px,40vh)}.brand small{display:none}.game-btn span{display:none}}
 /* 较小的 iPad 横屏（如 1024×768）：再紧凑一点，开始按钮不用滚动就能看到 */
@@ -272,7 +270,6 @@ legend{padding:0 6px;font-weight:900}
  .cal{gap:5px}.day{border-radius:10px}.day .dn{font-size:13px}.day .st{font-size:13px}.day.done .st{font-size:16px}
  .stats{gap:6px}.stat{padding:8px 6px}.stat b{font-size:18px}
  .game-panel{left:8px;right:8px;width:auto;max-width:none;top:calc(max(8px,env(safe-area-inset-top)) + 62px)}
- .game-panel.big{left:50%;right:auto;width:calc(100vw - 16px)}
  .toast{white-space:normal;width:max-content;max-width:90vw;text-align:center}
 }
 /* iPhone 横屏（高度很矮） */
@@ -291,7 +288,7 @@ legend{padding:0 6px;font-weight:900}
  .next{grid-area:next;margin:0}.blocks{grid-area:blocks;margin:6px auto}.controls{grid-area:controls}.proj{grid-area:proj;margin-top:8px}
  .blk{width:13px;height:13px}.btn-go{min-width:150px;padding:12px 22px;font-size:20px}
  .game-panel{top:12px;bottom:auto}
- .game-panel:not(.big){width:min(420px,60vw);left:auto;right:12px}
+ .game-panel{width:min(420px,60vw);left:auto;right:12px}
 }
 /* ===== iPad 横屏：整页放下，不用滑动 ===== */
 @media (orientation:landscape) and (min-width:901px) and (min-height:540px){
@@ -318,11 +315,12 @@ legend{padding:0 6px;font-weight:900}
  .battle canvas{flex:1;min-height:60px;aspect-ratio:auto;height:auto}
  .tip{display:none}
  .hp{margin-top:8px}.hp-row{margin-bottom:4px;font-size:13px}.hp-bar{height:12px}
- .checkin{overflow:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+ .checkin{overflow:auto;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px;align-items:center}
+ .checkin .card-h{white-space:nowrap}
  .checkin .card-h{margin:0}.checkin .card-h small{display:none}
- .stats{margin:0;gap:6px;justify-content:flex-end}
- .stat{flex:none;padding:4px 10px;border-radius:12px;display:flex;align-items:baseline;gap:4px}
- .stat b{display:inline;font-size:16px}.stat span{font-size:11px}
+ .stats{margin:0;gap:4px;justify-content:flex-end;min-width:0}
+ .stat{flex:none;padding:4px 6px;border-radius:11px;display:flex;align-items:baseline;gap:3px}
+ .stat b{display:inline;font-size:16px}.stat span{font-size:10px;white-space:nowrap}
  .cal{grid-column:1/-1;gap:5px;margin-top:8px}
  .wk{font-size:11px}
  .day{aspect-ratio:auto;height:clamp(30px,5.4vh,50px);border-radius:10px;flex-direction:row;gap:4px}
@@ -423,7 +421,7 @@ legend{padding:0 6px;font-weight:900}
 <!-- 小游戏 -->
 <div class="game-panel glass" id="gamePanel">
   <div class="gp-head"><b>🎮 巨兽跑酷</b><span id="gpBest"></span>
-    <div class="gp-btns"><button id="gpPause" title="暂停">⏸</button><button id="gpBig" title="放大">⤢</button><button id="gpClose" title="关闭">✕</button></div>
+    <div class="gp-btns"><button id="gpPause" title="暂停">⏸</button><button id="gpClose" title="关闭">✕</button></div>
   </div>
   <canvas id="gameCanvas"></canvas>
   <div class="gp-tip">轻点画面跳跃，连点两下可以二段跳 · 收集 10 颗 💎 就过关</div>
@@ -440,7 +438,7 @@ legend{padding:0 6px;font-weight:900}
   <div class="trophy"><div class="cube gold"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="done-title" id="doneTitle"></div>
   <div class="done-text" id="doneText"></div>
-  <div class="mbtns"><button class="btn" id="doneLater">好的</button><button class="btn" id="donePlay">🎮 玩一局</button><button class="btn primary" id="doneGo"></button></div>
+  <div class="mbtns"><button class="btn" id="doneLater">好的</button><button class="btn primary" id="doneGo"></button></div>
 </div></div>
 
 <!-- 设置弹窗 -->
@@ -455,7 +453,6 @@ legend{padding:0 6px;font-weight:900}
       <label>开始前准备（秒）<input type="number" id="f_ready" min="0" max="30"></label>
       <label class="chk"><input type="checkbox" id="f_voice"> 语音提醒（中文播报）</label>
       <label class="chk"><input type="checkbox" id="f_sound"> 提示音效</label>
-      <label class="chk"><input type="checkbox" id="f_lock"> 动作进行中锁定小游戏（休息时才能玩）</label>
       <label class="chk"><input type="checkbox" id="f_skip"> 显示「长按跳过」按钮</label>
     </fieldset>
     <fieldset><legend>项目 1</legend>
@@ -468,16 +465,18 @@ legend{padding:0 6px;font-weight:900}
     </fieldset>
     <fieldset><legend>项目 2</legend>
       <label>名称<input type="text" id="f_p2_name"></label>
-      <label>每次坚持（秒）<input type="number" id="f_p2_hold" min="10"></label>
-      <label>中间休息（秒）<input type="number" id="f_p2_rest" min="0"></label>
-      <label>动作总时长（秒）<input type="number" id="f_p2_total" min="10"></label>
-      <div class="hint-s">120 秒 = 2 分钟；600 秒 = 10 分钟（休息不算在内）</div>
+      <label>每组几下<input type="number" id="f_p2_reps" min="1"></label>
+      <label>一共几组<input type="number" id="f_p2_sets" min="1"></label>
+      <label>组间休息（秒）<input type="number" id="f_p2_rest" min="0"></label>
+      <label>每下几秒（节奏）<input type="number" id="f_p2_pace" min="1" step="0.5"></label>
+      <div class="hint-s">每下几秒：一来一回用几秒，语音会跟着数</div>
     </fieldset>
     <fieldset><legend>项目 3</legend>
       <label>名称<input type="text" id="f_p3_name"></label>
-      <label>每次坚持（秒）<input type="number" id="f_p3_hold" min="10"></label>
-      <label>中间休息（秒）<input type="number" id="f_p3_rest" min="0"></label>
-      <label>动作总时长（秒）<input type="number" id="f_p3_total" min="10"></label>
+      <label>每组几下<input type="number" id="f_p3_reps" min="1"></label>
+      <label>一共几组<input type="number" id="f_p3_sets" min="1"></label>
+      <label>组间休息（秒）<input type="number" id="f_p3_rest" min="0"></label>
+      <label>每下几秒（节奏）<input type="number" id="f_p3_pace" min="1" step="0.5"></label>
     </fieldset>
     <fieldset style="grid-column:1/-1"><legend>打卡</legend>
       <label>开始日期<input type="date" id="f_start"></label>
@@ -535,14 +534,18 @@ function hash(x,y,z){let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Mat
 /* ================= 设置 ================= */
 const DEF={kidName:'小勇士',
   p1:{name:'手臂伸直 + 弯曲',straight:30,bent:30,groups:30,restEvery:5,rest:60},
-  p2:{name:'小哑铃 · 手臂伸直',hold:120,rest:30,total:600},
-  p3:{name:'哑铃 · 手臂伸直',hold:120,rest:30,total:600},
-  ready:5,voice:true,sound:true,lockGame:false,showSkip:true,
+  /* 项目2、3：按“下数”计，每组 reps 下，pace = 每下几秒（跟着节奏数数） */
+  p2:{name:'双手握 · 伸直弯曲',reps:20,sets:5,rest:15,pace:4},
+  p3:{name:'双手握 · 旋转手臂',reps:20,sets:5,rest:15,pace:4},
+  ready:5,voice:true,sound:true,showSkip:true,
   start:'2026-12-13',end:'2026-12-31',
-  reward:'坚持到月底，有神秘大奖！'};
+  reward:'坚持到月底，有神秘大奖！',ver:2};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function merge(a,b){for(const k in b){if(!(k in a))continue;if(b[k]&&typeof b[k]==='object'&&a[k]&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k];}return a;}
-let S=merge(clone(DEF),store.get('settings',{}));
+let S=(()=>{const saved=store.get('settings',{});
+  /* 旧版（项目2/3 按秒计时）的设置作废，换成新的计次设置 */
+  if((saved.ver||1)<2){delete saved.p2;delete saved.p3;}
+  const s=merge(clone(DEF),saved);s.ver=2;return s;})();
 
 /* ================= 训练流程 ================= */
 function buildPhases(i){
@@ -554,10 +557,10 @@ function buildPhases(i){
       out.push({kind:'work',label:'手臂弯曲',pose:'bent',dur:P.bent,group:g,unit:g,unitEnd:true,sub:`第 ${g} / ${P.groups} 组 · 弯曲`});
       if(P.restEvery>0&&g%P.restEvery===0&&g<P.groups&&P.rest>0)out.push({kind:'rest',label:'休息一下',pose:'rest',dur:P.rest,group:g,sub:`已完成 ${g} 组，喝口水`});
     }
-  }else{const P=S['p'+(i+1)];const reps=Math.max(1,Math.ceil(P.total/P.hold));
-    for(let k=1;k<=reps;k++){const d=k<reps?P.hold:(P.total-P.hold*(reps-1));
-      out.push({kind:'work',label:'手臂伸直',pose:'dumbbell',dur:d,rep:k,unit:k,unitEnd:true,sub:`第 ${k} / ${reps} 次 · 拿稳哑铃`});
-      if(k<reps&&P.rest>0)out.push({kind:'rest',label:'休息一下',pose:'rest',dur:P.rest,rep:k,sub:'放下哑铃，甩甩手'});
+  }else{const P=S['p'+(i+1)],pose=i===1?'flex':'rotate';
+    for(let g=1;g<=P.sets;g++){
+      out.push({kind:'work',label:i===1?'伸直弯曲':'旋转手臂',pose,dur:P.reps*P.pace,reps:P.reps,pace:P.pace,group:g,unit:g,unitEnd:true,sub:`第 ${g} / ${P.sets} 组 · 共 ${P.reps} 下`});
+      if(g<P.sets&&P.rest>0)out.push({kind:'rest',label:'休息一下',pose:'rest',dur:P.rest,group:g,sub:`完成第 ${g} 组，甩甩手`});
     }
   }
   return out.filter(p=>p.dur>0);
@@ -565,8 +568,10 @@ function buildPhases(i){
 let PH=[0,1,2].map(buildPhases);
 
 let TODAY=dkey(new Date());
-const newDay=()=>({date:TODAY,cur:0,prog:[0,1,2].map(()=>({idx:0,remain:null,done:false}))});
+const newDay=()=>({date:TODAY,v:2,cur:0,prog:[0,1,2].map(()=>({idx:0,remain:null,done:false}))});
 let day=store.get('day',null);if(!day||day.date!==TODAY||!Array.isArray(day.prog))day=newDay();
+/* 旧版项目2/3 的进行中进度对不上新流程：没完成的就从头开始 */
+if(day.v!==2){[1,2].forEach(i=>{if(!day.prog[i].done)day.prog[i]={idx:0,remain:null,done:false};});day.v=2;}
 const saveDay=()=>store.set('day',day);
 let hist=store.get('hist',{}),checks=store.get('checks',{});
 let running=false,endAt=0,lastSec=-1;
@@ -579,12 +584,15 @@ function workDone(i){const p=day.prog[i];if(p.done)return workTotal(i);let s=0;f
 const projTotal=i=>PH[i].reduce((s,p)=>s+p.dur*1000,0);
 function projRemain(i){const p=day.prog[i];if(p.done)return 0;let s=remainOf(i);for(let k=p.idx+1;k<PH[i].length;k++)s+=PH[i][k].dur*1000;return s;}
 const allDone=()=>day.prog.every(p=>p.done);
+/* 计次项目：现在是第几下、这一下的前半（弯/转过去）还是后半（伸/转回来） */
+function repState(c,rem){const pm=c.pace*1000,el=clamp(c.dur*1000-rem,0,c.dur*1000-1),n=Math.min(c.reps,Math.floor(el/pm)+1),f=(el%pm)/pm;return{n,f,half:f>=.5};}
 
 const LINES={
   ready:['准备好了吗？我们开始吧！','深呼吸，放松肩膀～','巨猿队长陪你一起练！'],
   straight:['手臂伸直，像我一样！','伸直伸直，超有力量！','坚持住，你最棒！','手臂直直的，像一根金箍棒！'],
   bent:['弯起来～练出小肌肉！','慢慢弯，不着急','弯曲！像举起香蕉一样🍌'],
-  dumbbell:['拿稳哑铃，坚持住！','原子巨兽正在充能⚡','手臂伸直，稳稳的！','你比方块魔王厉害多了！'],
+  flex:['双手握紧，跟着我数！','慢慢弯，慢慢伸～','原子巨兽正在充能⚡','你比方块魔王厉害多了！'],
+  rotate:['双手握紧，转一转！','慢慢转，不着急～','转得像风车一样🌀','原子巨兽正在充能⚡'],
   rest:['休息一下，喝口水💧','甩甩手，放松一下～','太厉害了！给你点赞👍'],
   done:['你是真正的怪兽之王！','今天又变强了💪','巨猿队长为你骄傲！']
 };
@@ -596,6 +604,7 @@ function tone(f,d,type='sine',vol=.2,when=0,slide){if(!AC||!S.sound)return;const
 function noise(d,vol,freq){if(!AC||!S.sound)return;const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;s.connect(f).connect(g).connect(AC.destination);s.start();}
 const SFX={
   tick:()=>{tone(784,.14,'sine',.16);tone(1568,.08,'sine',.04);},
+  beat:()=>tone(587,.07,'sine',.07),
   go:()=>{tone(523,.12,'triangle',.22);tone(784,.2,'triangle',.22,.12);},
   rest:()=>{tone(660,.15,'sine',.2);tone(523,.28,'sine',.2,.15);},
   hit:()=>tone(240,.3,'sawtooth',.06,0,90),
@@ -638,7 +647,7 @@ function start(){
   unlockAudio();primeVoice();
   const p=P_(),c=curPh();if(!c)return;
   const fresh=p.remain==null||p.remain>=c.dur*1000;
-  endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;lastTickAt=Date.now();
+  endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;lastBeat=-1;lastTickAt=Date.now();
   if(fresh)announce(c);else{speak('继续！');sfx('go');}
   requestWake();render();
 }
@@ -651,7 +660,7 @@ function completePhase(){
   if(PH[i][p.idx].kind!=='rest')$('#btnGame').classList.remove('glow');
   return false;
 }
-let lastTickAt=0;
+let lastTickAt=0,lastBeat=-1;
 function tick(){
   if(running){
     const now=Date.now();let adv=false;
@@ -661,30 +670,34 @@ function tick(){
     lastTickAt=now;
     while(running&&now>=endAt){if(completePhase())break;endAt+=curPh().dur*1000;adv=true;}
     if(running){
-      if(adv){announce(curPh());lastSec=-1;}
-      const rem=endAt-now,sec=Math.ceil(rem/1000);
-      if(sec!==lastSec){if(lastSec!==-1)cues(curPh(),sec);lastSec=sec;P_().remain=rem;saveDay();}
+      if(adv){announce(curPh());lastSec=-1;lastBeat=-1;}
+      const rem=endAt-now,sec=Math.ceil(rem/1000),c=curPh();
+      if(sec!==lastSec){if(lastSec!==-1)cues(c,sec);lastSec=sec;P_().remain=rem;saveDay();}
+      /* 计次：每一下开始响一声“嗒”，做到一半（转折点）报数 */
+      if(c&&c.reps){const rs=repState(c,rem),key=rs.n*2+(rs.half?1:0);
+        if(key!==lastBeat){if(lastBeat!==-1){if(rs.half)speak(rs.n===c.reps?`${rs.n}，最后一下！`:String(rs.n));else sfx('beat');}lastBeat=key;}}
     }
   }
   render();
 }
 function cues(c,sec){
   if(!c)return;
-  if(sec>=1&&sec<=3)sfx('tick');
+  if(sec>=1&&sec<=3&&!c.reps)sfx('tick');
   if(c.kind==='work'&&c.dur>=90){if(sec===60&&c.dur>60)speak('还剩一分钟，加油！');else if(sec===30)speak('还剩30秒，坚持住！');else if(sec===10)speak('最后10秒！');}
-  if(c.kind==='rest'&&c.dur>=20&&sec===5)speak('准备，马上开始');
+  if(c.kind==='rest'&&c.dur>=10&&sec===5)speak('准备，马上开始');
 }
 function announce(c){
   if(!c)return;let t='';const P=S['p'+(day.cur+1)];
-  if(c.kind==='ready')t=`${S.kidName}，准备好了吗？${P.name}，马上开始！`;
+  if(c.kind==='ready')t=P.reps?`${S.kidName}，双手握住，跟着我数，每组${P.reps}下`:`${S.kidName}，准备好了吗？${P.name}，马上开始！`;
   else if(c.pose==='straight')t=c.group===1?`第1组，手臂伸直，坚持${durText(c.dur)}`:`第${c.group}组，伸直`;
   else if(c.pose==='bent')t='弯曲';
-  else if(c.pose==='dumbbell')t=`第${c.rep}次，拿起哑铃，手臂伸直，坚持${durText(c.dur)}`;
-  else if(c.kind==='rest')t=day.cur===0?`太棒了！完成${c.group}组，休息${durText(c.dur)}`:`放下哑铃，休息${durText(c.dur)}`;
+  else if(c.reps)t=`第${c.group}组，开始`;
+  else if(c.kind==='rest')t=day.cur===0?`太棒了！完成${c.group}组，休息${durText(c.dur)}`:`完成第${c.group}组，休息${durText(c.dur)}`;
   sfx(c.kind==='rest'?'rest':'go');speak(t);
-  coachSay(c.kind==='rest'&&c.dur>=30?pick(LINES.rest)+' 也可以玩一局 🎮':pick(LINES[c.kind==='work'?c.pose:c.kind]));
+  coachSay(c.kind==='rest'?pick(LINES.rest)+' 可以玩一局 🎮':pick(LINES[c.kind==='work'?c.pose:c.kind]));
   game.banner(c.kind==='rest'?'休息时间～':`换动作：${c.label}`);
   $('#btnGame').classList.toggle('glow',c.kind==='rest');
+  if(c.kind!=='rest')game.hide(true);
 }
 /* 气泡台词跟着当前状态走（重来、换项目、暂停后都会更新） */
 function syncBubble(){
@@ -720,7 +733,7 @@ const tabsEl=$('#tabs');
 const TAB_ICONS=[
   '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l3-7"/><path d="M14 12l1-6"/><circle cx="15.5" cy="4.5" r="2.2" fill="#ffd23f" stroke="none"/><path d="M5 16c2-2 5-2 7-1" stroke-width="2" opacity=".6"/></svg>',
   '<svg viewBox="0 0 24 24"><rect x="7" y="10.8" width="10" height="2.4" rx="1.2" fill="#dfe6ee"/><rect x="4" y="8" width="3.4" height="8" rx="1.2" fill="#4fc3ff"/><rect x="16.6" y="8" width="3.4" height="8" rx="1.2" fill="#4fc3ff"/></svg>',
-  '<svg viewBox="0 0 24 24"><rect x="7" y="10.6" width="10" height="2.8" rx="1.4" fill="#dfe6ee"/><rect x="1.5" y="5.5" width="3" height="13" rx="1.2" fill="#ff4d6d"/><rect x="4.3" y="4" width="3.4" height="16" rx="1.4" fill="#ff7a5c"/><rect x="16.3" y="4" width="3.4" height="16" rx="1.4" fill="#ff7a5c"/><rect x="19.5" y="5.5" width="3" height="13" rx="1.2" fill="#ff4d6d"/></svg>'];
+  '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 0 1-12 5" stroke="#c49bff" stroke-width="2.6"/><path d="M5 12a7 7 0 0 1 12-5" stroke="#ffd23f" stroke-width="2.6"/><path d="M17 3v4h-4" stroke="#ffd23f" stroke-width="2.6"/><path d="M7 21v-4h4" stroke="#c49bff" stroke-width="2.6"/></svg>'];
 function buildTabs(){
   tabsEl.innerHTML=[0,1,2].map(i=>`<button class="tab" data-i="${i}"><div class="tab-top"><span class="tab-ic">${TAB_ICONS[i]}</span><span>项目 ${i+1}</span><span class="tab-st"></span></div><div class="tab-name"></div><div class="tab-bar"><i></i></div></button>`).join('');
   tabsEl.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchProj(+b.dataset.i));
@@ -734,7 +747,7 @@ function renderTabs(){
     b.querySelector('.tab-bar i').style.width=(pct*100)+'%';
   });
 }
-const COLORS={straight:['#38d6ff','#6a8bff'],bent:['#ffb347','#ff6a88'],dumbbell:['#ffd23f','#ff8a3d'],rest:['#5cf29a','#1fc8a8'],ready:['#c49bff','#7b6bff'],done:['#ffe066','#5cf29a']};
+const COLORS={straight:['#38d6ff','#6a8bff'],bent:['#ffb347','#ff6a88'],dumbbell:['#ffd23f','#ff8a3d'],flex:['#38d6ff','#ffb347'],rotate:['#c49bff','#ffd23f'],rest:['#5cf29a','#1fc8a8'],ready:['#c49bff','#7b6bff'],done:['#ffe066','#5cf29a']};
 const ringC=2*Math.PI*120;const ringEl=$('#ringProg');ringEl.style.strokeDasharray=ringC;
 let colorKey='';
 function setColor(k){if(k===colorKey)return;colorKey=k;const c=COLORS[k]||COLORS.ready;document.documentElement.style.setProperty('--pc1',c[0]);document.documentElement.style.setProperty('--pc2',c[1]);}
@@ -743,8 +756,11 @@ function renderTimer(){
   if(!c){frac=1;$('#phLabel').textContent='完成！';$('#phTime').textContent='✔';$('#phSub').textContent='这个项目完成啦 🎉';
     const n=day.prog.findIndex(x=>!x.done);$('#nextTxt').textContent=n>=0?`下一项：项目 ${n+1} · ${S['p'+(n+1)].name}`:'今天全部完成，去打卡吧！📅';setColor('done');}
   else{const rem=remainOf(i);frac=1-rem/(c.dur*1000);
-    $('#phLabel').textContent=c.label+(c.kind==='work'?'！':'');$('#phTime').textContent=fmt(rem);$('#phSub').textContent=c.sub;
-    const n=PH[i][p.idx+1];$('#nextTxt').textContent=n?`下一个：${n.label} · ${durText(n.dur)}`:'下一个：完成！🎉';
+    if(c.reps){const rs=repState(c,rem),moving=running||rem<c.dur*1000;
+      $('#phLabel').textContent=!moving?c.label+'！':c.pose==='flex'?(rs.half?'伸直！':'弯曲！'):(rs.half?'转回来！':'转过去！');
+      $('#phTime').textContent=moving?`${rs.n}/${c.reps}`:`${c.reps}下`;$('#phSub').textContent=c.sub;}
+    else{$('#phLabel').textContent=c.label+(c.kind==='work'?'！':'');$('#phTime').textContent=fmt(rem);$('#phSub').textContent=c.sub;}
+    const n=PH[i][p.idx+1];$('#nextTxt').textContent=n?`下一个：${n.label} · ${n.reps?n.reps+'下':durText(n.dur)}`:'下一个：完成！🎉';
     setColor(c.kind==='work'?c.pose:c.kind);}
   ringEl.style.strokeDashoffset=ringC*(1-clamp(frac,0,1));
   const b=$('#btnStart');
@@ -786,7 +802,6 @@ function showDone(i,all){
   $('#doneModal').classList.add('show');
 }
 $('#doneGo').onclick=()=>{$('#doneModal').classList.remove('show');doneAction&&doneAction();};
-$('#donePlay').onclick=()=>{$('#doneModal').classList.remove('show');game.show();};
 $('#doneLater').onclick=()=>$('#doneModal').classList.remove('show');
 
 /* ================= 打卡 ================= */
@@ -959,6 +974,8 @@ function coachPose(t){
   const c=curPh(),pose=!c?'cheer':c.kind==='ready'?'down':c.kind==='rest'?'rest':c.pose;
   switch(pose){
     case'straight':case'dumbbell':return[-1.57,0,-1.57,0,pose];
+    case'flex':{const f=running?repState(c,remainOf(day.cur)).f:0,b=-1.4*Math.sin(Math.PI*f);return[-1.57,b,-1.57,b,pose];}
+    case'rotate':return[-1.57,0,-1.57,0,pose];
     case'bent':return[-1.57,-1.57,-1.57,-1.57,pose];
     case'rest':return[.15*Math.sin(t*2),-.2,-.15*Math.sin(t*2),-.2,pose];
     case'cheer':return[-2.9+.3*Math.sin(t*7),-.3,-2.9-.3*Math.sin(t*7),-.3,pose];
@@ -975,7 +992,10 @@ function drawCoach(t,dt){
   shadow(ctx,cam.cx,cam.cy+cam.scale*.3,cam.scale*6,cam.scale*2.2);
   const L=armXf([-5,10.5+bob,-.5],coach.la,coach.lb),R=armXf([4,10.5+bob,-.5],coach.ra,coach.rb);
   const items=[{part:GOR.body,T:[0,bob,0]},{part:GOR.up,R:L.Ru,T:L.Tu},{part:GOR.fo,R:L.Rf,T:L.Tf},{part:GOR.up,R:R.Ru,T:R.Tu},{part:GOR.fo,R:R.Rf,T:R.Tf}];
-  if(pose==='dumbbell'){const d=day.cur===2?GOR.db2:GOR.db;items.push({part:d,R:L.Rf,T:L.Tf},{part:d,R:R.Rf,T:R.Tf});}
+  if(pose==='flex'||pose==='rotate'){
+    /* 旋转：哑铃绕着前臂转（转过去再转回来） */
+    let tw=0;const c=curPh();if(pose==='rotate'&&running&&c)tw=1.3*Math.sin(Math.PI*repState(c,remainOf(day.cur)).f);
+    const d=day.cur===2?GOR.db2:GOR.db;items.push({part:d,R:M.mul(L.Rf,M.ry(tw)),T:L.Tf},{part:d,R:M.mul(R.Rf,M.ry(-tw)),T:R.Tf});}
   drawParts(ctx,items,cam);
 }
 
@@ -1135,23 +1155,22 @@ const game=(()=>{
     ctx.textAlign='center';ctx.strokeText(`第 ${lv} 关`,W/2,17);ctx.fillText(`第 ${lv} 关`,W/2,17);
     if(ban.t>0&&st==='play'){ctx.font='900 18px system-ui,"Microsoft YaHei"';ctx.strokeText(ban.txt,W/2,64);ctx.fillText(ban.txt,W/2,64);}
     if(tb.t>0){ctx.fillStyle='rgba(255,224,102,.95)';ctx.fillRect(W/2-80,26,160,22);ctx.fillStyle='#3a2a00';ctx.font='900 13px system-ui,"Microsoft YaHei"';ctx.fillText('⚡ '+tb.txt,W/2,42);}
-    if(locked)overlay('训练中～','做完这段动作，休息时再来玩！');
-    else if(st==='menu')overlay('巨兽跑酷','点一下画面开始 · 跳过障碍，收集 💎');
+    if(st==='menu')overlay('巨兽跑酷','点一下画面开始 · 跳过障碍，收集 💎');
     else if(st==='pause')overlay('暂停中','点一下画面继续');
     else if(st==='over')overlay('游戏结束',best?`最高到第 ${best} 关 · 点一下再来一次`:'点一下再来一次，加油！');
     else if(st==='lvup')overlay(`🎉 第 ${lv} 关 通关！`,'准备进入下一关……');
   }
   function sizeCanvas(){const d=Math.min(2,window.devicePixelRatio||1),r=cv.clientWidth;if(!r)return;const w=Math.round(r*d),h=Math.round(r*9/16*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false;}
   function loop(ts){if(!open){raf=0;return;}const dt=last?Math.min(3,(ts-last)/16.667):1;last=ts;
-    const c=curPh();locked=!!(S.lockGame&&running&&c&&c.kind==='work');if(locked&&st==='play')st='pause';
+    if(!restNow()){hide(true);raf=0;return;}
     sizeCanvas();update(dt);draw();$('#gpBest').textContent=best?`最高第 ${best} 关`:'还没通关，快来挑战！';raf=requestAnimationFrame(loop);}
-  function show(){open=true;unlockAudio();$('#gamePanel').classList.add('show');$('#btnGame').classList.remove('glow');last=0;if(!raf)raf=requestAnimationFrame(loop);}
-  function hide(){open=false;$('#gamePanel').classList.remove('show');if(st==='play')st='pause';}
+  function restNow(){const c=curPh();return !!(c&&c.kind==='rest');}
+  function show(){if(!restNow()){toast('休息时间才能玩哦～先把这一段做完 💪');const b=$('#btnGame');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}open=true;unlockAudio();$('#gamePanel').classList.add('show');$('#btnGame').classList.remove('glow');last=0;if(!raf)raf=requestAnimationFrame(loop);}
+  function hide(auto){if(auto&&open)toast('休息结束，继续训练！💪');open=false;$('#gamePanel').classList.remove('show');if(st==='play')st='pause';}
   cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
   document.addEventListener('keydown',e=>{if(!open)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump();}if(e.code==='KeyP'&&st==='play')st='pause';});
   $('#btnGame').onclick=()=>{open?hide():show();};
-  $('#gpClose').onclick=hide;
-  $('#gpBig').onclick=()=>{big=!big;$('#gamePanel').classList.toggle('big',big);};
+  $('#gpClose').onclick=()=>hide();
   $('#gpPause').onclick=()=>{if(st==='play')st='pause';else if(st==='pause')st='play';};
   return{show,hide,banner(txt){tb={t:2.2,txt};}};
 })();
@@ -1168,7 +1187,7 @@ function recCell(k,i,html){const h=hist[k];if(!h||!h.t||!h.t[i])return html?'—
 function recText(){const keys=[...new Set([...Object.keys(hist),...Object.keys(checks)])].sort();
   if(!keys.length)return'还没有康复记录。';
   const names=[0,1,2].map(i=>S['p'+(i+1)].name);
-  return `【${S.kidName} 手臂康复训练记录】\n项目1：${names[0]}（伸直${S.p1.straight}秒+弯曲${S.p1.bent}秒，共${S.p1.groups}组）\n项目2：${names[1]}（每次${S.p2.hold}秒，动作共${Math.round(S.p2.total/60)}分钟）\n项目3：${names[2]}（每次${S.p3.hold}秒，动作共${Math.round(S.p3.total/60)}分钟）\n\n`+
+  return `【${S.kidName} 手臂康复训练记录】\n项目1：${names[0]}（伸直${S.p1.straight}秒+弯曲${S.p1.bent}秒，共${S.p1.groups}组）\n项目2：${names[1]}（每组${S.p2.reps}下，共${S.p2.sets}组，组间休息${S.p2.rest}秒）\n项目3：${names[2]}（每组${S.p3.reps}下，共${S.p3.sets}组，组间休息${S.p3.rest}秒）\n\n`+
     keys.map(k=>{const d=pkey(k);return `${d.getMonth()+1}月${d.getDate()}日（周${WK[d.getDay()]}）${checks[k]?' ✅已打卡':''}\n`+[0,1,2].map(i=>`  项目${i+1}：${recCell(k,i,false)}`).join('\n');}).join('\n');}
 function copyText(t){const done=()=>toast('✅ 已复制，可以粘贴到微信发给医生');
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback());}else fallback();
@@ -1184,20 +1203,21 @@ $('#fileImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';
   catch(err){toast('这个文件不是训练营的备份');}};
 $('#btnTestSound').onclick=()=>{unlockAudio();primeVoice();const sv=S.sound,vv=S.voice;S.sound=true;S.voice=true;sfx('go');setTimeout(()=>{sfx('tick');speak(`${S.kidName}，听得到我说话吗？`);S.sound=sv;S.voice=vv;},400);};
 function openSettings(){
-  F('kid').value=S.kidName;F('ready').value=S.ready;F('voice').checked=S.voice;F('sound').checked=S.sound;F('lock').checked=S.lockGame;F('skip').checked=S.showSkip;
+  F('kid').value=S.kidName;F('ready').value=S.ready;F('voice').checked=S.voice;F('sound').checked=S.sound;F('skip').checked=S.showSkip;
   ['name','straight','bent','groups','restEvery','rest'].forEach(k=>F('p1_'+k).value=S.p1[k]);
-  [2,3].forEach(n=>['name','hold','rest','total'].forEach(k=>F(`p${n}_${k}`).value=S['p'+n][k]));
+  [2,3].forEach(n=>['name','reps','sets','rest','pace'].forEach(k=>F(`p${n}_${k}`).value=S['p'+n][k]));
   F('start').value=S.start;F('end').value=S.end;F('reward').value=S.reward;
   renderRecords();$('#setModal').classList.add('show');
 }
 function saveSettings(){
   const num=(id,a,b,d)=>{const v=parseInt(F(id).value,10);return isNaN(v)?d:clamp(v,a,b);};
+  const numf=(id,a,b,d)=>{const v=parseFloat(F(id).value);return isNaN(v)?d:clamp(Math.round(v*2)/2,a,b);};
   const ds=F('start').value,de=F('end').value,okD=/^\d{4}-\d{2}-\d{2}$/;
   if(!okD.test(ds)||!okD.test(de)||ds>de){toast('打卡日期不对，请检查开始和结束日期');return;}
   if(running)pause(true);
-  S.kidName=F('kid').value.trim()||'小勇士';S.ready=num('ready',0,30,5);S.voice=F('voice').checked;S.sound=F('sound').checked;S.lockGame=F('lock').checked;S.showSkip=F('skip').checked;
+  S.kidName=F('kid').value.trim()||'小勇士';S.ready=num('ready',0,30,5);S.voice=F('voice').checked;S.sound=F('sound').checked;S.showSkip=F('skip').checked;
   S.p1={name:F('p1_name').value.trim()||DEF.p1.name,straight:num('p1_straight',5,600,30),bent:num('p1_bent',5,600,30),groups:num('p1_groups',1,100,30),restEvery:num('p1_restEvery',0,100,5),rest:num('p1_rest',0,600,60)};
-  [2,3].forEach(n=>{const k='p'+n;S[k]={name:F(k+'_name').value.trim()||DEF[k].name,hold:num(k+'_hold',10,1800,120),rest:num(k+'_rest',0,600,30),total:num(k+'_total',10,7200,600)};});
+  [2,3].forEach(n=>{const k='p'+n;S[k]={name:F(k+'_name').value.trim()||DEF[k].name,reps:num(k+'_reps',1,200,20),sets:num(k+'_sets',1,50,5),rest:num(k+'_rest',0,600,15),pace:numf(k+'_pace',1,20,4)};});
   S.start=ds;S.end=de;S.reward=F('reward').value.trim();
   store.set('settings',S);PH=[0,1,2].map(buildPhases);
   day.prog.forEach((p,i)=>{if(p.idx>=PH[i].length&&!p.done)p.idx=Math.max(0,PH[i].length-1);if(p.done)p.idx=PH[i].length;p.remain=null;});
