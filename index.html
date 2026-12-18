@@ -177,7 +177,19 @@ footer{max-width:1420px;margin:0 auto;padding:0 24px calc(26px + env(safe-area-i
 .tab-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5cf29a,#38e4ff);border-radius:6px;transition:width .3s}
 
 .stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;justify-items:center}
-.stage.cam-on{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 开启摄像头后改为“左列紧凑(计时环+教练) + 右列大画幅摄像头”，画面面积扩大约 4 倍且左右齐平 */
+.stage.cam-on{
+  grid-template-columns:minmax(156px,0.34fr) minmax(0,0.66fr);
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"ring cam" "coach cam";
+  align-items:stretch;justify-items:stretch;gap:10px;
+}
+.stage.cam-on .ring-wrap,.stage.cam-on .coach{width:100%;max-width:190px;aspect-ratio:1/1;place-self:center}
+.stage.cam-on .ring-wrap{grid-area:ring}
+.stage.cam-on .coach{grid-area:coach}
+.stage.cam-on .coach .bubble{display:none}
+.stage.cam-on .coach-name{font-size:10.5px;padding:3px 7px}
+.stage.cam-on .cam-box{grid-area:cam;width:100%;height:100%;min-height:330px;max-width:none;aspect-ratio:auto}
 .coach{
   position:relative;aspect-ratio:1/1;width:100%;max-width:min(330px,36vh);
   border-radius:22px;background:radial-gradient(circle at 50% 72%,rgba(120,230,255,.18),rgba(255,255,255,.03) 68%);
@@ -236,6 +248,35 @@ footer{max-width:1420px;margin:0 auto;padding:0 24px calc(26px + env(safe-area-i
   border:1px solid rgba(255,255,255,.24);font-size:12px;display:grid;place-items:center;
 }
 .cam-mini-btn:hover{background:rgba(40,48,100,.88)}
+.cam-mini-btn.cal-on{background:rgba(36,158,108,.85);border-color:#7dffb8;color:#fff}
+.cam-timer-hud{
+  display:none;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:900;
+  background:rgba(16,22,60,.82);border:1px solid rgba(110,235,255,.45);color:#fff;white-space:nowrap;
+}
+.cam-box.zoomed{
+  position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  z-index:55;width:min(820px,92vw)!important;height:min(620px,82dvh)!important;max-width:none!important;
+  min-height:0!important;aspect-ratio:auto!important;
+  box-shadow:0 0 0 100vmax rgba(6,8,26,.68),0 28px 80px rgba(0,0,0,.65);
+}
+.cam-box.zoomed .cam-timer-hud{display:inline-flex;align-items:center;gap:5px}
+.cam-box.zoomed .cam-status{font-size:14px;padding:9px 12px}
+.cam-box.zoomed .cam-pill{font-size:12.5px;padding:4px 10px}
+.cam-box.zoomed .cam-mini-btn{width:32px;height:32px;font-size:14px}
+.cam-calbar{
+  display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px 8px;
+  background:rgba(12,15,40,.96);border-top:1px solid rgba(255,255,255,.16);
+}
+.cam-calbar.show{display:grid}
+.cam-cal-btn{
+  padding:6px 4px;border-radius:10px;font-size:11px;font-weight:900;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#eefaff;
+  white-space:nowrap;text-align:center;transition:.15s;
+}
+.cam-cal-btn:hover{background:rgba(255,255,255,.24)}
+.cam-cal-btn.busy{background:rgba(255,194,77,.35);border-color:#ffd266;color:#fff4c2}
+.cam-cal-btn.done{background:rgba(52,196,130,.32);border-color:#6cf2b0}
+.cam-cal-btn.rst{color:#ffc4c4}
 .cam-status{
   padding:6px 8px;font-size:11.5px;font-weight:900;text-align:center;line-height:1.3;
   background:rgba(14,18,46,.92);border-top:1px solid rgba(255,255,255,.14);color:#d7f9ff;
@@ -405,8 +446,12 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
 .game-panel.expanded.show{animation:fadeExp .2s ease-out}
 @keyframes fadeExp{from{opacity:0;transform:translate(-50%,-48%) scale(.94)}}
 .gp-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:900;font-size:15px}
-.gp-head span{font-size:12px;color:#9de8ff;font-weight:800}
-.gp-head .gp-btns{margin-inline-start:auto;display:flex;gap:6px}
+.gp-head span{font-size:12px;color:#9de8ff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);flex:none}
+.gp-tab{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:900;color:rgba(255,255,255,.74);white-space:nowrap;transition:.16s}
+.gp-tab:hover{color:#fff}
+.gp-tab.active{background:linear-gradient(135deg,#38d6ff,#6c8bff);color:#fff;box-shadow:0 2px 10px rgba(56,214,255,.35)}
+.gp-head .gp-btns{margin-inline-start:auto;display:flex;gap:6px;flex:none}
 .gp-head .gp-btns button{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-size:14px;display:grid;place-items:center}
 .gp-head .gp-btns button:hover{background:rgba(255,255,255,.24)}
 #gameCanvas{
@@ -414,6 +459,8 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
   background:#050819;border:1px solid rgba(110,235,255,.32);
 }
 .gp-bar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
+.gp-bar.no-nova{grid-template-columns:1fr}
+.gp-bar.no-nova .nova-btn{display:none}
 .gp-tip{font-size:12px;color:var(--sub);font-weight:700;line-height:1.35}
 .nova-btn{
   padding:7px 13px;border-radius:12px;font-size:13px;font-weight:900;
@@ -435,8 +482,13 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
 
 /* ---------- 响应式适配 ---------- */
 @media(max-width:980px){
-  .stage.cam-on{grid-template-columns:1fr 1fr}
-  .stage.cam-on .cam-box{grid-column:1/-1;max-width:none;aspect-ratio:16/9}
+  .stage.cam-on{
+    grid-template-columns:1fr 1fr;grid-template-rows:auto auto;
+    grid-template-areas:"coach ring" "cam cam";align-items:center;justify-items:center;
+  }
+  .stage.cam-on .coach,.stage.cam-on .ring-wrap{max-width:min(260px,34vh)}
+  .stage.cam-on .coach .bubble{display:block}
+  .stage.cam-on .cam-box{grid-area:cam;width:100%;height:auto;min-height:260px;max-width:none;aspect-ratio:4/3}
 }
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}.train{grid-row:auto}
@@ -507,7 +559,16 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
   .tabs{margin-bottom:8px;flex:none}.tab{padding:8px 11px}.tab-name{margin:3px 0 5px}
   .stage{flex:1;min-height:0;container-type:size;gap:10px}
   .coach,.ring-wrap{width:min(47cqw,100cqh);max-width:none}
-  .stage.cam-on .coach,.stage.cam-on .ring-wrap,.stage.cam-on .cam-box{width:min(31.5cqw,100cqh);max-width:none}
+  .stage.cam-on{
+    grid-template-columns:minmax(156px,0.34fr) minmax(0,0.66fr);
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"ring cam" "coach cam";
+    align-items:stretch;justify-items:stretch;gap:10px;
+  }
+  .stage.cam-on .ring-wrap,.stage.cam-on .coach{
+    width:min(100%,46cqh);height:auto;aspect-ratio:1/1;max-width:none;place-self:center;
+  }
+  .stage.cam-on .cam-box{width:100%;height:100%;min-height:0;max-width:none;aspect-ratio:auto}
   .bubble{font-size:13px;padding:5px 8px}
   .next{margin:6px 0 0;flex:none}
   .blocks{margin:5px auto 8px;gap:5px 8px;max-width:none;flex:none}
@@ -601,12 +662,20 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
           <canvas id="camOverlay"></canvas>
           <div class="cam-top">
             <span class="cam-pill angle" id="camAngle">--</span>
+            <span class="cam-timer-hud" id="camTimerHud"></span>
             <div class="cam-mini-btns">
+              <button type="button" class="cam-mini-btn" id="btnCamCal" title="校准伸直/弯曲角度">🎯</button>
+              <button type="button" class="cam-mini-btn" id="btnCamZoom" title="放大 / 还原摄像头画面">⛶</button>
               <button type="button" class="cam-mini-btn" id="btnCamMirror" title="翻转镜像">⇄</button>
               <button type="button" class="cam-mini-btn" id="btnCamClose" title="关闭监测">✕</button>
             </div>
           </div>
           <div class="cam-err" id="camErr"></div>
+        </div>
+        <div class="cam-calbar" id="camCalBar">
+          <button type="button" class="cam-cal-btn" id="btnCalStr">① 伸直校准</button>
+          <button type="button" class="cam-cal-btn" id="btnCalBent">② 弯曲校准</button>
+          <button type="button" class="cam-cal-btn rst" id="btnCalRst">↺ 重置校准</button>
         </div>
         <div class="cam-status" id="camStatus">📷 正在准备左臂监测…</div>
       </div>
@@ -651,10 +720,13 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
 </main>
 <footer id="footerTxt"></footer>
 
-<!-- 星空飞船大战 小游戏 -->
+<!-- 双小游戏面板（星空飞船大战 / 方块跑酷 一键切换） -->
 <div class="game-panel glass" id="gamePanel">
   <div class="gp-head">
-    <b id="gpTitle">🚀 星空飞船大战</b>
+    <div class="gp-tabs">
+      <button type="button" class="gp-tab active" id="gpTabShip">🚀 星空飞船</button>
+      <button type="button" class="gp-tab" id="gpTabRun">🦖 方块跑酷</button>
+    </div>
     <span id="gpBest"></span>
     <div class="gp-btns">
       <button type="button" id="gpExpand" title="放大 / 缩小">⛶</button>
@@ -663,7 +735,7 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
     </div>
   </div>
   <canvas id="gameCanvas"></canvas>
-  <div class="gp-bar">
+  <div class="gp-bar" id="gpBar">
     <div class="gp-tip" id="gpTip">手指拖动飞船移动（自动发射激光），击败 5 大星域 Boss！</div>
     <button type="button" class="nova-btn" id="gpNova">⚡ NOVA 0%</button>
   </div>
@@ -906,7 +978,7 @@ const I18N={
     camReadyPreview:'✅ 已就绪 · 项目1：左臂肘角 {a}°（{st}）',
     camReadyPreview2:'✅ 已就绪 · 项目2：{clasp} · 肘角 {a}° · 幅度 {sp}°',
     camReadyPreview3:'✅ 已就绪 · 项目3：{clasp} · 旋转幅度 {rot}°',
-    camPoseStr:'伸直态',camPoseBent:'弯曲态',camPoseMid:'半弯态',
+    camPoseStr:'伸直态',camPoseBent:'弯曲态',camPoseMid:'半弯态',camPoseHang:'垂放态',
     camClaspOk:'双手已握紧',camClaspNo:'请双手握在一起',
     camReadyOffline:'⚡ 基础视觉模式（离线）· 保持手臂在画面内即可',
     camDistOk:'自动跟踪 ✓',camDistFar:'稍微坐远一点',camDistNear:'稍微坐近一点',camSearching:'自然坐好 · 自动跟踪中',
@@ -917,6 +989,7 @@ const I18N={
     camGoodFlex:'✅ 双手握紧伸屈很标准！(幅度 {sp}°)',
     camGoodRot:'✅ 双手旋转节奏很到位！(转幅 {rot}°)',
     camWarnStr:'⚠️ 左臂再伸直一点 ({a}° / 目标≥{t}°)',
+    camWarnHang:'⚠️ 左臂垂在身侧了，请往前或抬起伸直！',
     camWarnBent:'⚠️ 左臂再弯起来一点 ({a}° / 目标≤{t}°)',
     camWarnClasp:'⚠️ 双手分开了，请握紧在一起！',
     camWarnOtherHand:'⚠️ 没看到另一只手，请双手一起握紧入画！',
@@ -928,6 +1001,7 @@ const I18N={
     camWarnOfflineStill:'⚠️ 记得跟着节奏动起来哦',
     camGoodOffline:'✅ 监测到稳定动作，继续加油！',
     camVoiceStr:['左胳膊再伸直一点哦，像石甲卫士一样直直的！','加油，把左臂尽量伸直，坚持住！'],
+    camVoiceHang:['左胳膊不要垂在身侧哦，往前伸直或轻轻抬起来！','把左臂往前伸直，像举着钻石剑一样哦！'],
     camVoiceBent:['左胳膊再弯起来一点哦，慢慢弯过来！','加油，左手往肩膀方向再弯一点！'],
     camVoiceClasp:['双手要握在一起哦，右手帮左手一起做！','两只手握紧在一起再做哦！'],
     camVoiceOtherHand:['右手也要抬起来和左手握在一起哦！','两只手合在一起放在镜头前哦！'],
@@ -938,13 +1012,30 @@ const I18N={
     camVoiceOut:['摄像头没看清左胳膊哦，坐正一点对着屏幕！','稍微往后坐一点，让手臂完整出现在画面里哦！'],
     camVoiceOffline:['跟着教练的节奏继续坚持哦，加油！'],
     camErrHttps:'iPad / 浏览器需要通过 HTTPS 网址（如 GitHub Pages）或本机 localhost 才能开启摄像头。',
-    camErrPerm:'未能开启摄像头，请在浏览器设置中允许本网页使用相机权限。',
+    camErrPerm:'摄像头权限未开启，请在浏览器地址栏相机图标或系统设置中允许访问摄像头。',
+    camErrBusy:'摄像头正被其他软件或浏览器标签占用，请先关闭占用窗口后再点重试。',
+    camErrNoDev:'未检测到可用摄像头，请确认设备摄像头已连接并在系统隐私设置中开启。',
+    camErrFile:'（提示：本地直接双击 HTML 打开时部分浏览器会限制摄像头，推送至 GitHub Pages 的 HTTPS 网址后即可正常使用）',
+    camErrRetry:'🔄 重新开启',camTapPlay:'▶ 轻点此处开启画面预览',
     camArmTagL:'左臂',camArmTagR:'右臂',
     camModeAI:'骨架识别',camModeBasic:'基础视觉',
     camTagFlex:'双手伸屈',camTagRot:'双手旋转',camTagClasp:'握紧',camTagApart:'分开',
+    camCalTitle:'一键校准伸直/弯曲角度',camZoomTitle:'放大 / 还原摄像头画面',
+    btnCalStr:'① 伸直校准',btnCalBent:'② 弯曲校准',btnCalRst:'↺ 重置',
+    btnCalStrOk:'① 伸直已校 ✓',btnCalBentOk:'② 弯曲已校 ✓',
+    camCalSampling:'正在采样，请保持姿势不动…',
+    camCalStrDone:'✅ 伸直基准已校准！',camCalBentDone:'✅ 弯曲基准已校准！',
+    camCalResetDone:'已恢复默认角度标准',camCalNeedArm:'未检测到左臂，请将手臂放进画面再点校准',
+    camCalTimeout:'校准超时，请让左臂完整入画后再试',camCalCanceled:'已取消校准',
+    camCalBadRange:'伸直和弯曲角度差距太小，请重新伸直或弯曲后再校',
     // 游戏
-    gpTitle:'🚀 星空飞船大战',
+    gpTitle:'🚀 星空飞船大战',gpTabShip:'🚀 星空飞船',gpTabRun:'🦖 方块跑酷',
     gpTip:'手指拖动或方向键控制飞船（自动射击）· 满能量点 ⚡ 释放星爆大招',
+    runTip:'轻点画面或按空格跳跃，连点两下二段跳 · 收集 10 颗 💎 通关！',
+    runBest:'最高第 {lv} 关',runNoBest:'5 大生态地图等你来闯！',
+    runMenuT:'方块勇士跑酷',runMenuS:'轻点画面起跳（支持二段跳）· 躲避障碍，收集 10 颗 💎 过关',
+    runOverT:'冒险结束',runOverS:'最高到第 {lv} 关 · 轻点画面再来一次！',
+    runBiomes:['翡翠草原','金沙沙漠','极光雪原','熔岩火山','星辉夜空'],
     gpRestOnly:'休息时间才能玩哦～先把这一段做完 💪',
     gpRestEnd:'休息结束，继续训练！💪',
     gpBest:'最高第 {lv} 关 · {sc} 分',gpNoBest:'5 大星域 Boss 等你挑战！',
@@ -1071,7 +1162,7 @@ const I18N={
     camReadyPreview:'✅ Ready · Task 1: Elbow {a}° ({st})',
     camReadyPreview2:'✅ Ready · Task 2: {clasp} · Elbow {a}° · Span {sp}°',
     camReadyPreview3:'✅ Ready · Task 3: {clasp} · Spin {rot}°',
-    camPoseStr:'Straight',camPoseBent:'Bent',camPoseMid:'Mid-Bend',
+    camPoseStr:'Straight',camPoseBent:'Bent',camPoseMid:'Mid-Bend',camPoseHang:'Hanging',
     camClaspOk:'Clasped',camClaspNo:'Clasp hands',
     camReadyOffline:'⚡ Basic Motion Mode (Offline) · Keep arms visible',
     camDistOk:'Auto-Track ✓',camDistFar:'Move slightly back',camDistNear:'Move slightly closer',camSearching:'Sit naturally · Auto-tracking',
@@ -1082,6 +1173,7 @@ const I18N={
     camGoodFlex:'✅ Great clasped bend & extend! (Span {sp}°)',
     camGoodRot:'✅ Great forearm rotation! (Spin {rot}°)',
     camWarnStr:'⚠️ Straighten left arm more ({a}° / ≥{t}°)',
+    camWarnHang:'⚠️ Arm hanging down—lift or reach forward straight!',
     camWarnBent:'⚠️ Bend left arm more ({a}° / ≤{t}°)',
     camWarnClasp:'⚠️ Hands came apart—keep them clasped!',
     camWarnOtherHand:'⚠️ Bring both hands together into view!',
@@ -1093,6 +1185,7 @@ const I18N={
     camWarnOfflineStill:'⚠️ Keep moving with Coach Cube!',
     camGoodOffline:'✅ Active motion detected—keep it up!',
     camVoiceStr:['Straighten your left arm a bit more, like a Stone Guardian!','Nice effort! Stretch your left arm straighter!'],
+    camVoiceHang:['Lift your left arm or reach it straight forward instead of hanging down!','Stretch your left arm forward like holding a diamond sword!'],
     camVoiceBent:['Bend your left arm a bit more, nice and slow!','Bring your left hand closer toward your shoulder!'],
     camVoiceClasp:['Keep both hands clasped together to help your left arm!','Hold both hands together while moving!'],
     camVoiceOtherHand:['Bring your other hand up and clasp both hands together!','Keep both hands together in front of the camera!'],
@@ -1103,13 +1196,30 @@ const I18N={
     camVoiceOut:['I cannot see your arm clearly. Sit slightly back facing the iPad!','Move your arms into the camera view!'],
     camVoiceOffline:['Keep moving smoothly with Coach Cube!'],
     camErrHttps:'iPad Safari requires an HTTPS URL (like GitHub Pages) or localhost to access the camera.',
-    camErrPerm:'Camera access denied. Please allow camera permission in browser settings.',
+    camErrPerm:'Camera permission denied. Allow camera access in browser/system settings and retry.',
+    camErrBusy:'Camera is currently in use by another app or browser tab. Close it and tap Retry.',
+    camErrNoDev:'No camera device detected. Please check your camera connection and privacy settings.',
+    camErrFile:' (Tip: opening via local file:// can restrict camera access; HTTPS / GitHub Pages works cleanly.)',
+    camErrRetry:'🔄 Retry Camera',camTapPlay:'▶ Tap to Start Preview',
     camArmTagL:'L-Arm',camArmTagR:'R-Arm',
     camModeAI:'Pose Tracking',camModeBasic:'Basic Cam',
     camTagFlex:'2H Flex',camTagRot:'2H Spin',camTagClasp:'Clasped',camTagApart:'Apart',
+    camCalTitle:'Calibrate Straight / Bent Angle',camZoomTitle:'Expand / Restore Camera View',
+    btnCalStr:'① Cal. Straight',btnCalBent:'② Cal. Bend',btnCalRst:'↺ Reset',
+    btnCalStrOk:'① Straight ✓',btnCalBentOk:'② Bend ✓',
+    camCalSampling:'Hold steady — calibrating…',
+    camCalStrDone:'✅ Straight posture calibrated!',camCalBentDone:'✅ Bent posture calibrated!',
+    camCalResetDone:'Calibration reset to defaults',camCalNeedArm:'Arm not visible — hold arm in frame to calibrate',
+    camCalTimeout:'Calibration timed out — keep arm in frame and retry',camCalCanceled:'Calibration canceled',
+    camCalBadRange:'Straight & bent angles too close — try extending/bending more',
     // Game
-    gpTitle:'🚀 Starship Galaxy Battle',
+    gpTitle:'🚀 Starship Galaxy Battle',gpTabShip:'🚀 Starship',gpTabRun:'🦖 Block Run',
     gpTip:'Drag ship (auto-fire lasers) or Arrow/WASD · Tap ⚡ NOVA when full!',
+    runTip:'Tap screen or Space/Up to jump (double-jump!) · Collect 10 💎 to clear!',
+    runBest:'Best: Lv.{lv}',runNoBest:'5 scenic biomes await!',
+    runMenuT:'BLOCK HERO RUN',runMenuS:'Tap to jump & double-jump · Dodge hazards, grab 10 💎 to clear',
+    runOverT:'RUN OVER',runOverS:'Best: Level {lv} · Tap to run again!',
+    runBiomes:['Emerald Plains','Golden Desert','Aurora Snow','Magma Volcano','Starlight Night'],
     gpRestOnly:'Game time is during rest breaks — finish this part first! 💪',
     gpRestEnd:'Break over — back to training! 💪',
     gpBest:'Best: Sector {lv} · {sc} pts',gpNoBest:'5 Galaxy Bosses await!',
@@ -1170,7 +1280,7 @@ const DEF={
   p2:{name:DEF_TEXT.zh.p2,reps:20,sets:5,rest:15,pace:4},
   p3:{name:DEF_TEXT.zh.p3,reps:20,sets:5,rest:15,pace:4},
   ready:5,voice:true,sound:true,showSkip:true,gameRestOnly:true,
-  camArm:'left',camSens:'standard',camCool:18,camVoice:true,camGuide:true,
+  camArm:'left',camSens:'standard',camCool:18,camVoice:true,camGuide:true,camCal:{sRef:null,bRef:null},
   start:'2026-12-13',end:'2026-12-31',
   reward:DEF_TEXT.zh.reward,ver:3
 };
@@ -1291,6 +1401,8 @@ const SFX={
   power:()=>{tone(660,.08,'triangle',.14);tone(990,.12,'triangle',.14,.07);tone(1320,.16,'triangle',.14,.14);},
   nova:()=>{tone(200,.55,'sawtooth',.16,0,900);noise(.5,.16,1200);},
   warn:()=>{tone(520,.14,'sawtooth',.12);tone(390,.14,'sawtooth',.12,.18);tone(520,.14,'sawtooth',.12,.36);},
+  jump:()=>tone(430,.12,'triangle',.11,0,840),
+  coin:()=>{tone(988,.08,'triangle',.1);tone(1319,.14,'triangle',.1,.07);},
   hurt:()=>tone(210,.28,'sawtooth',.1,0,85),
   stamp:()=>{tone(392,.1,'triangle',.24);tone(587,.12,'triangle',.24,.1);tone(784,.34,'triangle',.24,.2);}
 };
@@ -1346,7 +1458,7 @@ document.addEventListener('visibilitychange',()=>{
   camMonitor.onVisible();
   if(autoPaused){autoPaused=false;toast(tr('autoPauseToast'));coachSay(tr('welcomeBack'));speak(tr('autoPauseVoice'));}
 });
-window.addEventListener('pagehide',onHide);
+window.addEventListener('pagehide',()=>{onHide();camMonitor.stop();});
 
 /* ================= 计时引擎 ================= */
 function start(){
@@ -1462,10 +1574,11 @@ const camMonitor=(()=>{
   const video=$('#camVideo'),ov=$('#camOverlay'),octx=ov.getContext('2d');
   const box=$('#camBox'),feed=$('#camFeed'),stage=$('#stage');
   const btn=$('#btnCam'),errEl=$('#camErr'),statEl=$('#camStatus'),angEl=$('#camAngle');
-  let active=false,starting=false,stream=null,landmarker=null,mode='loading',mirrored=true,gpuTried=false,detectErrs=0;
-  let raf=0,lastDetect=0,lastVideoTime=-1,smoothAngle=null,smoothRot=null;
+  let active=false,starting=false,stream=null,landmarker=null,mode='loading',mirrored=true,zoomed=false,gpuTried=false,detectErrs=0;
+  let raf=0,lastDetect=0,lastVideoTime=-1,smoothAngle=null,smoothRawAngle=null,smoothRot=null;
+  let angBuf=[],calTask=null;
   let badSince=0,lastVoiceAt=0,phaseWarnCount=0;
-  let angleWin=[],rotWin=[],handPatchPrev=null,handEnergyWin=[];
+  let angleWin=[],rotWin=[],handPatchPrev=null,bgPatchPrev=null,handEnergyWin=[];
   // 自适应头部与上身动作跟踪框（平滑跟随孩子位置与远近，不死板固定）
   let guide={has:false,hx:.5,hy:.28,hr:.13,x0:.14,y0:.14,x1:.86,y1:.9,dist:'ok',seenAt:0};
   const lerp=(a,b,t)=>a+(b-a)*t;
@@ -1477,14 +1590,14 @@ const camMonitor=(()=>{
   let prevFrame=null,motionWin=[];
 
   const PRESETS={
-    relaxed:{straight:135,bent:105,flexRange:24,claspRatio:0.78,rotDeg:14,roiEnergy:5.2},
-    standard:{straight:148,bent:88,flexRange:34,claspRatio:0.64,rotDeg:20,roiEnergy:6.5},
-    strict:{straight:160,bent:72,flexRange:44,claspRatio:0.54,rotDeg:28,roiEnergy:8.0}
+    relaxed:{straight:135,bent:105,flexRange:24,flexTol:18,claspRatio:0.78,rotDeg:14,roiEnergy:5.2},
+    standard:{straight:148,bent:88,flexRange:34,flexTol:12,claspRatio:0.64,rotDeg:20,roiEnergy:6.5},
+    strict:{straight:160,bent:72,flexRange:44,flexTol:8,claspRatio:0.54,rotDeg:28,roiEnergy:8.0}
   };
   const cfg=()=>PRESETS[S.camSens]||PRESETS.standard;
 
   function resetPhase(){
-    badSince=0;phaseWarnCount=0;angleWin=[];rotWin=[];motionWin=[];handEnergyWin=[];handPatchPrev=null;smoothRot=null;
+    badSince=0;phaseWarnCount=0;angleWin=[];rotWin=[];motionWin=[];handEnergyWin=[];handPatchPrev=null;bgPatchPrev=null;smoothRot=null;angBuf=[];
   }
 
   // 画面上不显示角度数字（角度只在程序内部判断用）
@@ -1522,6 +1635,102 @@ const camMonitor=(()=>{
     return Math.acos(dot)*180/Math.PI;
   }
 
+  // 抗近距 Z 轴漂移的混合肘角算法：像素宽高比校正 2D + 阻尼 3D 透视补偿
+  function computeElbowAngle(lm2d,lm3d,shI,elI,wrI,oShI){
+    const vw=video.videoWidth||640,vh=video.videoHeight||480;
+    const sh=lm2d[shI],el=lm2d[elI],wr=lm2d[wrI],oSh=lm2d[oShI];
+    const p2=p=>({x:p.x*vw,y:p.y*vh,z:0});
+    const ang2d=angle3D(p2(sh),p2(el),p2(wr));
+    if(!lm3d||!lm3d[shI]||!lm3d[elI]||!lm3d[wrI])return ang2d;
+    // 对 3D worldLandmarks 的 Z 分量施加 0.58 阻尼，抑制近距只拍上身（缺髋部参考）导致的 Z 深度漂移
+    const damp=p=>({x:p.x,y:p.y,z:(p.z||0)*0.58});
+    const ang3d=angle3D(damp(lm3d[shI]),damp(lm3d[elI]),damp(lm3d[wrI]));
+    // 根据 2D 前臂/上臂表观长度与肩宽之比，判断手臂是否正对镜头产生透视缩短
+    const shPx=oSh?Math.hypot((sh.x-oSh.x)*vw,(sh.y-oSh.y)*vh):vw*0.28;
+    const uPx=Math.hypot((sh.x-el.x)*vw,(sh.y-el.y)*vh);
+    const fPx=Math.hypot((wr.x-el.x)*vw,(wr.y-el.y)*vh);
+    const minRatio=Math.min(uPx,fPx)/Math.max(40,shPx);
+    // 非透视缩短区（minRatio>=0.46）以真实像素 2D 为主（82%）；严重朝向镜头时平滑提升 3D 权重（最高 68%）
+    const w3d=minRatio>=0.46?0.18:clamp(0.18+(0.46-minRatio)/0.30*0.50,0.18,0.68);
+    return ang2d*(1-w3d)+ang3d*w3d;
+  }
+
+  // 判断项目1「伸直」时是否只是放松垂直垂在身侧（允许桌面正前方前伸/轻抬，过滤纯垂放偷懒）
+  function isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI){
+    const vw=video.videoWidth||640,vh=video.videoHeight||480;
+    const sh=lm2d[shI],el=lm2d[elI],wr=lm2d[wrI],oSh=lm2d[oShI];
+    if(!sh||!el||!wr)return false;
+    const shPx=oSh?Math.hypot((sh.x-oSh.x)*vw,(sh.y-oSh.y)*vh):vw*0.28;
+    const ux=(el.x-sh.x)*vw,uy=(el.y-sh.y)*vh,uLen=Math.hypot(ux,uy)||1;
+    const wx=(wr.x-sh.x)*vw,wy=(wr.y-sh.y)*vh,wLen=Math.hypot(wx,wy)||1;
+    const down2d=(uy/uLen>0.88)&&(wy/wLen>0.88)&&(wy>shPx*0.92)&&(Math.abs(wx)<shPx*0.42);
+    if(!down2d)return false;
+    if(lm3d&&lm3d[shI]&&lm3d[wrI]){
+      const s3=lm3d[shI],w3=lm3d[wrI];
+      const dx=w3.x-s3.x,dy=w3.y-s3.y,dz=(w3.z||0)-(s3.z||0);
+      const len3=Math.hypot(dx,dy,dz)||1e-5;
+      // 若 3D 显示手腕明显朝镜头方向前探（-Z）或并非垂直下垂，说明是桌面/前伸动作，放行
+      if(dz<-0.16||(dy/len3)<0.80)return false;
+    }
+    return true;
+  }
+
+  function checkCalTimeout(now){
+    if(calTask&&now-calTask.startedAt>6000){
+      calTask=null;syncCalUI();toast(tr('camCalTimeout'));
+    }
+  }
+
+  // 5 帧中值滤波，滤除单帧骨骼跳点毛刺
+  function medianPush(v){
+    angBuf.push(v);if(angBuf.length>5)angBuf.shift();
+    const s=[...angBuf].sort((a,b)=>a-b);
+    return s[s.length>>1];
+  }
+
+  // 应用个人校准（将当前 iPad 倾角与孩子实测伸直/弯曲基准映射到真实解剖角度与判定阈值）
+  function getCal(){
+    const c=S.camCal||{};
+    const sRef=typeof c.sRef==='number'?c.sRef:null;
+    const bRef=typeof c.bRef==='number'?c.bRef:null;
+    return{sRef,bRef,both:sRef!=null&&bRef!=null&&(sRef-bRef)>=20};
+  }
+  function mapCalAngle(raw){
+    const cal=getCal();
+    if(cal.both){
+      const frac=(raw-cal.bRef)/(cal.sRef-cal.bRef);
+      return clamp(65+frac*110,30,180);
+    }
+    if(cal.sRef!=null)return clamp(raw+(170-cal.sRef),30,180);
+    if(cal.bRef!=null)return clamp(raw+(70-cal.bRef),30,180);
+    return raw;
+  }
+  function effPreset(){
+    const base=cfg(),cal=getCal();
+    if(!cal.both)return base;
+    // 校准后显示角已规范到 [65°弯曲 .. 175°伸直]，按严格度取区间百分比作为判定门槛
+    const isRel=S.camSens==='relaxed',isStr=S.camSens==='strict';
+    const extFrac=isStr?0.86:isRel?0.70:0.78;
+    const bentFrac=isStr?0.22:isRel?0.38:0.30;
+    return Object.assign({},base,{
+      straight:Math.round(65+110*extFrac),
+      bent:Math.round(65+110*bentFrac)
+    });
+  }
+  function syncCalUI(){
+    const cal=getCal();
+    $('#btnCamCal').classList.toggle('cal-on',cal.sRef!=null||cal.bRef!=null);
+    $('#btnCamCal').title=tr('camCalTitle');
+    $('#btnCamZoom').title=tr('camZoomTitle');
+    const bS=$('#btnCalStr'),bB=$('#btnCalBent'),bR=$('#btnCalRst');
+    bS.classList.toggle('done',cal.sRef!=null);bB.classList.toggle('done',cal.bRef!=null);
+    bS.classList.toggle('busy',!!(calTask&&calTask.type==='str'));
+    bB.classList.toggle('busy',!!(calTask&&calTask.type==='bent'));
+    bS.textContent=calTask&&calTask.type==='str'?'…':(cal.sRef!=null?tr('btnCalStrOk'):tr('btnCalStr'));
+    bB.textContent=calTask&&calTask.type==='bent'?'…':(cal.bRef!=null?tr('btnCalBentOk'):tr('btnCalBent'));
+    bR.textContent=tr('btnCalRst');
+  }
+
   async function loadMediaPipe(forceCpu=false){
     if(landmarker&&!forceCpu){mode='ai';return true;}
     if(forceCpu&&landmarker){try{landmarker.close();}catch(e){}landmarker=null;}
@@ -1529,25 +1738,33 @@ const camMonitor=(()=>{
       'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
       'https://unpkg.com/@mediapipe/tasks-vision@0.10.14'
     ];
-    const modelUrl='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+    // 优先加载精度更高的 Full 模型（近距上身肘腕点位显著更稳），超时或失败自动降级 Lite 模型
+    const models=[
+      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
+      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+    ];
     const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
     for(const base of cdns){
       try{
         const mod=await withTimeout(import(base+'/vision_bundle.mjs'),8000);
         const vision=await withTimeout(mod.FilesetResolver.forVisionTasks(base+'/wasm'),8000);
-        const mk=del=>withTimeout(mod.PoseLandmarker.createFromOptions(vision,{
-          baseOptions:{modelAssetPath:modelUrl,delegate:del},
-          runningMode:'VIDEO',numPoses:1,
-          minPoseDetectionConfidence:0.45,minPosePresenceConfidence:0.45,minTrackingConfidence:0.45
-        }),12000);
-        if(!forceCpu){
-          try{landmarker=await mk('GPU');gpuTried=true;}
-          catch(gpuErr){landmarker=await mk('CPU');gpuTried=false;}
-        }else{
-          landmarker=await mk('CPU');gpuTried=false;
+        for(const modelUrl of models){
+          try{
+            const mk=del=>withTimeout(mod.PoseLandmarker.createFromOptions(vision,{
+              baseOptions:{modelAssetPath:modelUrl,delegate:del},
+              runningMode:'VIDEO',numPoses:1,
+              minPoseDetectionConfidence:0.48,minPosePresenceConfidence:0.48,minTrackingConfidence:0.5
+            }),12000);
+            if(!forceCpu){
+              try{landmarker=await mk('GPU');gpuTried=true;}
+              catch(gpuErr){landmarker=await mk('CPU');gpuTried=false;}
+            }else{
+              landmarker=await mk('CPU');gpuTried=false;
+            }
+            detectErrs=0;mode='ai';
+            return true;
+          }catch(mErr){}
         }
-        detectErrs=0;mode='ai';
-        return true;
       }catch(e){}
     }
     mode='basic';
@@ -1659,15 +1876,17 @@ const camMonitor=(()=>{
 
   // 计算无跳变（无 ±π 断层）的前臂/手掌综合旋转角（单位：度，范围约 -90° ~ +90°）
   function computeRotationDeg(lm2d,lm3d,isLeft){
-    const src=(lm3d&&lm3d.length>=23)?lm3d:lm2d;
+    const use3d=!!(lm3d&&lm3d.length>=23);
+    const src=use3d?lm3d:lm2d;
+    const vw=video.videoWidth||640,vh=video.videoHeight||480;
     const shI=isLeft?11:12,elI=isLeft?13:14,wrI=isLeft?15:16,pkI=isLeft?17:18,ixI=isLeft?19:20,thI=isLeft?21:22;
     const oWrI=isLeft?16:15,oPkI=isLeft?18:17,oIxI=isLeft?20:19,oThI=isLeft?22:21;
 
-    // 1) 主手与辅助手 3D 掌面翻转（大拇指/食指 相对 小指 的上下与前后翻转，无 atan2 跳变）
+    // 1) 主手与辅助手 3D 掌面翻转（2D 降级时做像素宽高比校正，无 atan2 跳变）
     const handTwist=(pk,ix,th)=>{
       if(!pk||(!ix&&!th))return null;
       const tip=th||ix;
-      const dx=tip.x-pk.x,dy=tip.y-pk.y,dz=(tip.z||0)-(pk.z||0);
+      const dx=(tip.x-pk.x)*(use3d?1:vw),dy=(tip.y-pk.y)*(use3d?1:vh),dz=((tip.z||0)-(pk.z||0))*(use3d?1:vw);
       const len=Math.hypot(dx,dy,dz)||1e-5;
       // 垂直分量 + 深度翻转分量合成平滑旋转角
       return Math.asin(clamp(dy/len,-1,1))*57.3 + Math.asin(clamp(dz/len,-1,1))*32;
@@ -1675,44 +1894,56 @@ const camMonitor=(()=>{
     const t1=handTwist(src[pkI],src[ixI],src[thI]);
     const t2=handTwist(src[oPkI],src[oIxI],src[oThI]);
 
-    // 2) 双腕连线倾斜角（握拳像方向盘旋转时，左右手腕高低交替变化）
+    // 2) 双腕连线倾斜角（像素宽高比校正，避免 4:3 / 16:9 竖向失真）
     let wristTilt=0;
     const wA=lm2d[wrI],wB=lm2d[oWrI],sA=lm2d[shI],sB=lm2d[isLeft?12:11];
+    const shWPx=(sA&&sB)?(Math.hypot((sA.x-sB.x)*vw,(sA.y-sB.y)*vh)||(vw*0.24)):(vw*0.24);
     if(wA&&wB&&sA&&sB){
-      const shW=Math.hypot(sA.x-sB.x,sA.y-sB.y)||0.24;
-      wristTilt=clamp((wA.y-wB.y)/Math.max(.1,shW*0.55),-1,1)*55;
+      wristTilt=clamp(((wA.y-wB.y)*vh)/Math.max(24,shWPx*0.55),-1,1)*55;
     }
 
-    // 3) 前臂轴向滚动（手腕相对肘部水平/垂直偏移）
+    // 3) 前臂轴向滚动（手腕相对肘部像素水平偏移）
     let foreRoll=0;
     if(lm2d[wrI]&&lm2d[elI]&&sA&&sB){
-      const shW=Math.hypot(sA.x-sB.x,sA.y-sB.y)||0.24;
-      foreRoll=clamp((lm2d[wrI].x-lm2d[elI].x)/shW,-1,1)*25;
+      foreRoll=clamp(((lm2d[wrI].x-lm2d[elI].x)*vw)/shWPx,-1,1)*25;
     }
 
     const palm=(t1!=null&&t2!=null)?(t1+t2)*.5:(t1!=null?t1:(t2!=null?t2:0));
     return clamp(palm*0.65+wristTilt*0.55+foreRoll*0.25,-95,95);
   }
 
-  // 采样双手握持区局部 28×28 画面纹理变化（剔除身体晃动，辅助验证真实手腕转动）
-  function sampleHandRoiEnergy(pWr,oWr,shW){
+  // 采样双手握持区局部 28×28 画面纹理变化，并扣除肩胸背景块整体晃动，辅助验证真实手腕转动
+  function sampleHandRoiEnergy(pWr,oWr,shW,pSh,oSh){
     try{
       if(!video.videoWidth||!video.videoHeight||!pWr)return 0;
+      const samplePatch=(cx,cy,boxN,prev)=>{
+        const sx=clamp((cx-boxN/2)*video.videoWidth,0,video.videoWidth-16);
+        const sy=clamp((cy-boxN/2)*video.videoHeight,0,video.videoHeight-16);
+        const sw=clamp(boxN*video.videoWidth,16,video.videoWidth-sx);
+        const sh=clamp(boxN*video.videoHeight,16,video.videoHeight-sy);
+        roiCtx.drawImage(video,sx,sy,sw,sh,0,0,28,28);
+        const data=roiCtx.getImageData(0,0,28,28).data;
+        let diff=0;
+        if(prev){
+          for(let i=0;i<data.length;i+=8)diff+=Math.abs(data[i]-prev[i]);
+          diff/=(data.length/8);
+        }
+        return{diff,next:new Uint8ClampedArray(data)};
+      };
       const mx=oWr?(pWr.x+oWr.x)/2:pWr.x,my=oWr?(pWr.y+oWr.y)/2:pWr.y;
       const boxN=clamp((shW||.24)*0.72,0.12,0.34);
-      const sx=clamp((mx-boxN/2)*video.videoWidth,0,video.videoWidth-16);
-      const sy=clamp((my-boxN/2)*video.videoHeight,0,video.videoHeight-16);
-      const sw=clamp(boxN*video.videoWidth,16,video.videoWidth-sx);
-      const sh=clamp(boxN*video.videoHeight,16,video.videoHeight-sy);
-      roiCtx.drawImage(video,sx,sy,sw,sh,0,0,28,28);
-      const data=roiCtx.getImageData(0,0,28,28).data;
-      let diff=0;
-      if(handPatchPrev){
-        for(let i=0;i<data.length;i+=8)diff+=Math.abs(data[i]-handPatchPrev[i]);
-        diff/=(data.length/8);
+      const handRes=samplePatch(mx,my,boxN,handPatchPrev);
+      handPatchPrev=handRes.next;
+      let bgDiff=0;
+      if(pSh&&oSh){
+        const bx=(pSh.x+oSh.x)/2,by=clamp((pSh.y+oSh.y)/2+boxN*0.25,0.08,0.88);
+        const bgRes=samplePatch(bx,by,boxN,bgPatchPrev);
+        bgPatchPrev=bgRes.next;
+        bgDiff=bgRes.diff;
+      }else{
+        bgPatchPrev=null;
       }
-      handPatchPrev=new Uint8ClampedArray(data);
-      return diff;
+      return Math.max(0,handRes.diff-bgDiff*0.85);
     }catch(e){return 0;}
   }
 
@@ -1732,27 +1963,46 @@ const camMonitor=(()=>{
     // 当前项目模式：0=项目1(单臂伸直弯曲) / 1=项目2(双手握·伸直弯曲) / 2=项目3(双手握·旋转手臂)
     const projIdx=day.cur;
     const isTwoHand=projIdx===1||projIdx===2;
-    const pr=cfg();
+    const pr=effPreset();
     const now=Date.now(),c=curPh();
+    checkCalTimeout(now);
     // 滑动窗口随家长设置的每下节奏自适应伸缩，避免慢节奏康复误报
     const winMs=Math.max(5800,(c&&c.pace?c.pace*1650:5800));
     const evalDelay=Math.max(4200,Math.round(winMs*0.72));
 
-    // 1) 计算 3D 左肘角（项目1 & 项目2 核心指标）
-    let rawAngle=null;
+    // 1) 计算抗畸变混合左肘角（像素宽高比 2D + 阻尼 3D + 5 帧中值滤波 + 个人校准映射）
     if(armVisible){
-      const src=(lm3d&&lm3d[shI]&&lm3d[elI]&&lm3d[wrI])?lm3d:lm2d;
-      rawAngle=angle3D(src[shI],src[elI],src[wrI]);
-      smoothAngle=smoothAngle==null?rawAngle:smoothAngle*0.65+rawAngle*0.35;
+      const rawHybrid=computeElbowAngle(lm2d,lm3d,shI,elI,wrI,oShI);
+      const med=medianPush(rawHybrid);
+      smoothRawAngle=smoothRawAngle==null?med:smoothRawAngle*0.62+med*0.38;
+      // 若正在执行一键校准采样，采集 8 帧稳态均值写入个人校准基准
+      if(calTask){
+        calTask.vals.push(smoothRawAngle);
+        if(calTask.vals.length>=8){
+          const avg=Math.round(calTask.vals.reduce((s,v)=>s+v,0)/calTask.vals.length);
+          const nextCal=Object.assign({sRef:null,bRef:null},S.camCal);
+          if(calTask.type==='str')nextCal.sRef=avg;else nextCal.bRef=avg;
+          if(nextCal.sRef!=null&&nextCal.bRef!=null&&(nextCal.sRef-nextCal.bRef)<20){
+            toast(tr('camCalBadRange'));
+          }else{
+            S.camCal=nextCal;store.set('settings',S);
+            toast(calTask.type==='str'?tr('camCalStrDone'):tr('camCalBentDone'));
+          }
+          calTask=null;syncCalUI();
+        }
+      }
+      smoothAngle=mapCalAngle(smoothRawAngle);
     }else{
-      smoothAngle=null;
+      smoothAngle=null;smoothRawAngle=null;angBuf=[];
     }
     const ang=smoothAngle!=null?Math.round(smoothAngle):null;
 
-    // 2) 计算双手握持距离（项目2 & 项目3 必查）
+    // 2) 计算双手握持距离（像素宽高比校正，避免 4:3 / 16:9 画面上下叠握误判分开）
+    const vw=video.videoWidth||640,vh=video.videoHeight||480;
     const shW=(pSh&&oSh)?(Math.hypot(pSh.x-oSh.x,pSh.y-oSh.y)||0.24):0.24;
-    const wrDist=(armVisible&&otherWrVis)?Math.hypot(pWr.x-oWr.x,pWr.y-oWr.y):99;
-    const handsClasped=armVisible&&otherWrVis&&(wrDist/shW<=pr.claspRatio);
+    const shWPx=(pSh&&oSh)?(Math.hypot((pSh.x-oSh.x)*vw,(pSh.y-oSh.y)*vh)||(vw*0.24)):(vw*0.24);
+    const wrDistPx=(armVisible&&otherWrVis)?Math.hypot((pWr.x-oWr.x)*vw,(pWr.y-oWr.y)*vh):9999;
+    const handsClasped=armVisible&&otherWrVis&&(wrDistPx/shWPx<=pr.claspRatio);
 
     // 3) 滑动窗口：项目2伸屈幅度 & 项目3旋转幅度（预览和训练中均实时更新！）
     if(smoothAngle!=null){
@@ -1773,19 +2023,20 @@ const camMonitor=(()=>{
       rotWin=rotWin.filter(x=>now-x.t<=winMs);
       const rVals=rotWin.map(x=>x.r);
       rotSwing=rVals.length>=3?Math.round(Math.max(...rVals)-Math.min(...rVals)):0;
-      const eNow=sampleHandRoiEnergy(pWr,otherWrVis?oWr:null,shW);
+      const eNow=sampleHandRoiEnergy(pWr,otherWrVis?oWr:null,shW,pSh,oSh);
       handEnergyWin.push({t:now,e:eNow});
       handEnergyWin=handEnergyWin.filter(x=>now-x.t<=winMs);
       roiAvg=handEnergyWin.reduce((s,x)=>s+x.e,0)/(handEnergyWin.length||1);
     }
 
-    // 顶部模式专属实时数据胶囊
+    // 顶部模式专属实时数据胶囊（带已校准标识）
     const armTag=isLeft?tr('camArmTagL'):tr('camArmTagR');
+    const calMark=getCal().both?' 🎯':'';
     if(projIdx===0){
-      angEl.textContent=`${armTag} · ${tr('camModeAI')}`;
+      angEl.textContent=`${armTag} · ${tr('camModeAI')}${calMark}`;
     }else if(projIdx===1){
       const cl=handsClasped?`🤝${tr('camTagClasp')}`:`👐${tr('camTagApart')}`;
-      angEl.textContent=`${tr('camTagFlex')} · ${cl}`;
+      angEl.textContent=`${tr('camTagFlex')} · ${cl}${calMark}`;
     }else{
       const cl=handsClasped?`🤝${tr('camTagClasp')}`:`👐${tr('camTagApart')}`;
       angEl.textContent=`🔄 · ${cl}`;
@@ -1802,8 +2053,9 @@ const camMonitor=(()=>{
       badSince=0;
       if(!armVisible){state='idle';msg=tr('camWarnOut');}
       else if(projIdx===0){
-        const stTxt=smoothAngle>=pr.straight?tr('camPoseStr'):smoothAngle<=pr.bent?tr('camPoseBent'):tr('camPoseMid');
-        state='good';msg=tr('camReadyPreview',{a:ang,st:stTxt});
+        const hanging=isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI);
+        const stTxt=hanging?tr('camPoseHang'):smoothAngle>=pr.straight?tr('camPoseStr'):smoothAngle<=pr.bent?tr('camPoseBent'):tr('camPoseMid');
+        state=hanging?'warn':'good';msg=tr('camReadyPreview',{a:ang,st:stTxt});
       }else if(projIdx===1){
         state=handsClasped?'good':'warn';
         msg=tr('camReadyPreview2',{clasp:handsClasped?tr('camClaspOk'):tr('camClaspNo'),a:ang,sp:flexSpan});
@@ -1816,17 +2068,19 @@ const camMonitor=(()=>{
       if(!armVisible){
         state='warn';msg=tr('camWarnOut');voiceKey='camVoiceOut';
       }else if(c.pose==='straight'){
-        if(smoothAngle>=pr.straight){state='good';msg=tr('camGoodStr',{a:ang});}
+        if(isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI)){state='warn';msg=tr('camWarnHang');voiceKey='camVoiceHang';}
+        else if(smoothAngle>=pr.straight){state='good';msg=tr('camGoodStr',{a:ang});}
         else{state='warn';msg=tr('camWarnStr',{a:ang,t:pr.straight});voiceKey='camVoiceStr';}
       }else if(c.pose==='bent'){
         if(smoothAngle<=pr.bent){state='good';msg=tr('camGoodBent',{a:ang});}
         else{state='warn';msg=tr('camWarnBent',{a:ang,t:pr.bent});voiceKey='camVoiceBent';}
       }else if(c.pose==='flex'){
+        const tol=pr.flexTol||12;
         if(!otherWrVis){state='warn';msg=tr('camWarnOtherHand');voiceKey='camVoiceOtherHand';}
         else if(!handsClasped){state='warn';msg=tr('camWarnClasp');voiceKey='camVoiceClasp';}
         else if(elapsedPhase>evalDelay&&flexSpan<pr.flexRange){state='warn';msg=tr('camWarnRange',{sp:flexSpan});voiceKey='camVoiceRange';}
-        else if(elapsedPhase>winMs&&flexMin>pr.bent+22){state='warn';msg=tr('camWarnFlexBent',{min:flexMin});voiceKey='camVoiceFlexBent';}
-        else if(elapsedPhase>winMs&&flexMax<pr.straight-22){state='warn';msg=tr('camWarnFlexStr',{max:flexMax});voiceKey='camVoiceFlexStr';}
+        else if(elapsedPhase>winMs&&flexMin>pr.bent+tol){state='warn';msg=tr('camWarnFlexBent',{min:flexMin});voiceKey='camVoiceFlexBent';}
+        else if(elapsedPhase>winMs&&flexMax<pr.straight-tol){state='warn';msg=tr('camWarnFlexStr',{max:flexMax});voiceKey='camVoiceFlexStr';}
         else{state='good';msg=tr('camGoodFlex',{sp:flexSpan});}
       }else if(c.pose==='rotate'){
         const rotOk=rotSwing>=pr.rotDeg||(rotSwing>=pr.rotDeg*.62&&roiAvg>=pr.roiEnergy);
@@ -1888,12 +2142,16 @@ const camMonitor=(()=>{
         octx.fillStyle=idx===1?'#fff':mainCol;
         octx.beginPath();octx.arc(x,y,idx===1?6:4.5,0,Math.PI*2);octx.fill();
       });
-      if(ang!=null&&projIdx!==2){
+      if(false&&ang!=null&&projIdx!==2){ // 红线：画面不显示角度数字
         octx.shadowBlur=0;
-        octx.font='900 12px system-ui,"Microsoft YaHei"';
-        octx.fillStyle='#fff';octx.strokeStyle='rgba(10,12,34,.85)';octx.lineWidth=3;
+        octx.font='900 13px system-ui,"Microsoft YaHei"';
         const lbl=`${ang}°`;
-        octx.strokeText(lbl,ex+8,ey-8);octx.fillText(lbl,ex+8,ey-8);
+        const tw=octx.measureText(lbl).width+10;
+        const lx=clamp(ex+10,6,w-tw-6),ly=clamp(ey-22,38,h-24);
+        octx.fillStyle='rgba(10,14,38,.78)';octx.beginPath();octx.roundRect(lx,ly,tw,19,7);octx.fill();
+        octx.strokeStyle=mainCol;octx.lineWidth=1.2;octx.stroke();
+        octx.fillStyle='#fff';octx.textAlign='center';
+        octx.fillText(lbl,lx+tw/2,ly+13.5);
       }
       octx.restore();
     }
@@ -1952,6 +2210,7 @@ const camMonitor=(()=>{
     }
     prevFrame=new Uint8ClampedArray(data);
     const now=Date.now(),c=curPh();
+    checkCalTimeout(now);
     motionWin.push({t:now,d:diff});
     motionWin=motionWin.filter(x=>now-x.t<=5500);
     const avg=motionWin.reduce((s,x)=>s+x.d,0)/(motionWin.length||1);
@@ -1992,6 +2251,7 @@ const camMonitor=(()=>{
         if(res&&res.landmarks&&res.landmarks[0]){
           evaluatePose(res.landmarks[0],res.worldLandmarks&&res.worldLandmarks[0],w,h);
         }else{
+          checkCalTimeout(Date.now());
           updateAdaptiveGuide(null,w,h);
           octx.clearRect(0,0,w,h);drawGuide(octx,w,h);
           const modeTag=day.cur===1?tr('camTagFlex'):day.cur===2?'🔄':(S.camArm==='right'?tr('camArmTagR'):tr('camArmTagL'));
@@ -2015,24 +2275,68 @@ const camMonitor=(()=>{
     }
   }
 
+  function showCamErr(msg,btnLabel,onBtn){
+    errEl.innerHTML='';
+    const p=document.createElement('div');p.textContent=msg;errEl.appendChild(p);
+    if(btnLabel&&onBtn){
+      const b=document.createElement('button');b.type='button';b.className='btn primary';
+      b.style.cssText='padding:7px 14px;font-size:12.5px;margin-top:4px';
+      b.textContent=btnLabel;b.onclick=onBtn;errEl.appendChild(b);
+    }
+    errEl.classList.add('show');
+    setStatus(msg,'warn');
+  }
+
   async function acquireStream(){
+    video.playsInline=true;video.muted=true;
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;
-    let s=null;
-    try{
-      s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-    }catch(e){
-      if(e&&(e.name==='OverconstrainedError'||e.name==='ConstraintNotSatisfiedError')){
-        s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-      }else throw e;
+    const tries=[
+      {video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}},audio:false},
+      {video:{facingMode:{ideal:'user'}},audio:false},
+      {video:true,audio:false}
+    ];
+    let s=null,lastErr=null;
+    for(const c of tries){
+      try{s=await navigator.mediaDevices.getUserMedia(c);break;}
+      catch(e){
+        lastErr=e;
+        if(e&&(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'||e.name==='NotFoundError'||e.name==='DevicesNotFoundError'||e.name==='NotReadableError'||e.name==='TrackStartError'))break;
+      }
     }
+    if(!s)throw lastErr||new Error('CameraUnavailable');
     if(!active){s.getTracks().forEach(t=>t.stop());return false;}
     if(stream)stream.getTracks().forEach(t=>t.stop());
     stream=s;lastVideoTime=-1;
     video.srcObject=stream;
-    await video.play();
+    // 等待元数据就绪，避免部分桌面/iPad 浏览器首帧未就绪时 play() 异常
+    if(video.readyState<1){
+      await Promise.race([
+        new Promise(res=>video.addEventListener('loadedmetadata',res,{once:true})),
+        new Promise(res=>setTimeout(res,1500))
+      ]);
+    }
+    try{
+      await video.play();
+    }catch(pe){
+      if(pe&&pe.name==='NotAllowedError'){
+        // iPadOS Safari 若授权弹窗停留过久导致自动播放过期，提示轻点即播，不丢弃已获流
+        showCamErr(tr('camTapPlay'),tr('camTapPlay'),async()=>{
+          try{await video.play();errEl.classList.remove('show');}catch(e){}
+        });
+      }
+    }
     return true;
+  }
+
+  function camErrText(e){
+    const nm=e&&e.name?e.name:'';
+    if(!window.isSecureContext)return tr('camErrHttps');
+    if(nm==='NotReadableError'||nm==='TrackStartError'||nm==='AbortError')return tr('camErrBusy')+(nm?` (${nm})`:'');
+    if(nm==='NotFoundError'||nm==='DevicesNotFoundError')return tr('camErrNoDev');
+    if(nm==='NotAllowedError'||nm==='PermissionDeniedError')
+      return tr('camErrPerm')+(location.protocol==='file:'?tr('camErrFile'):'');
+    return tr('camErrPerm')+(nm?` (${nm})`:'');
   }
 
   async function startCam(){
@@ -2046,39 +2350,53 @@ const camMonitor=(()=>{
     errEl.classList.remove('show');
     setStatus(tr('camInit'),'idle');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      errEl.textContent=tr('camErrHttps');errEl.classList.add('show');
-      setStatus(tr('camErrHttps'),'warn');
+      showCamErr(tr('camErrHttps'),tr('camErrRetry'),()=>{stopCam();startCam();});
       starting=false;return;
     }
     try{
       const ok=await acquireStream();
       if(!ok){starting=false;return;}
     }catch(e){
-      const msg=window.isSecureContext?tr('camErrPerm'):tr('camErrHttps');
-      errEl.textContent=msg;errEl.classList.add('show');
-      setStatus(msg,'warn');
+      showCamErr(camErrText(e),tr('camErrRetry'),()=>{stopCam();startCam();});
       starting=false;return;
     }
     starting=false;
     mode='loading';
     loadMediaPipe(false).then(ok=>{
       if(!active)return;
-      setStatus(ok?tr('camSearching'):tr('camReadyOffline'),'idle');
+      if(!errEl.classList.contains('show'))setStatus(ok?tr('camSearching'):tr('camReadyOffline'),'idle');
     });
     if(!raf)raf=requestAnimationFrame(loop);
   }
 
+  function setZoom(on){
+    zoomed=!!on;
+    if(zoomed){
+      document.body.appendChild(box);
+      box.classList.add('zoomed');
+      box.style.display='flex';box.style.flexDirection='column';
+    }else{
+      box.classList.remove('zoomed');
+      box.style.display='';box.style.flexDirection='';
+      if(box.parentElement!==stage)stage.appendChild(box);
+    }
+    if(active&&video.paused)video.play().catch(()=>{});
+  }
+
   function stopCam(){
-    active=false;starting=false;
+    active=false;starting=false;calTask=null;
+    setZoom(false);
     if(raf){cancelAnimationFrame(raf);raf=0;}
     if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
     video.srcObject=null;lastVideoTime=-1;
     octx.clearRect(0,0,ov.width,ov.height);
     stage.classList.remove('cam-on');
+    box.classList.remove('good','warn','zoomed');
+    $('#camCalBar').classList.remove('show');
     btn.classList.remove('on');
     $('#btnCamLbl').textContent=tr('camBtn');
-    box.classList.remove('good','warn');
-    smoothAngle=null;smoothRot=null;badSince=0;phaseWarnCount=0;prevFrame=null;handPatchPrev=null;handEnergyWin=[];guide.has=false;
+    smoothAngle=null;smoothRawAngle=null;smoothRot=null;angBuf=[];badSince=0;phaseWarnCount=0;prevFrame=null;handPatchPrev=null;bgPatchPrev=null;handEnergyWin=[];guide.has=false;
+    syncCalUI();
   }
 
   // iPadOS Safari 锁屏或切后台再切回时，视频轨可能被系统自动结束，自动恢复拉流
@@ -2092,17 +2410,31 @@ const camMonitor=(()=>{
     }
   }
 
+  function startCalSample(type){
+    if(calTask&&calTask.type===type){calTask=null;syncCalUI();toast(tr('camCalCanceled'));return;}
+    if(smoothRawAngle==null){toast(tr('camCalNeedArm'));return;}
+    calTask={type,vals:[],startedAt:Date.now()};syncCalUI();toast(tr('camCalSampling'));
+  }
+
   btn.onclick=()=>active?stopCam():startCam();
   $('#btnCamClose').onclick=stopCam;
   $('#btnCamMirror').onclick=()=>{mirrored=!mirrored;feed.classList.toggle('unmirror',!mirrored);};
+  $('#btnCamZoom').onclick=()=>setZoom(!zoomed);
+  $('#btnCamCal').onclick=()=>{$('#camCalBar').classList.toggle('show');syncCalUI();};
+  $('#btnCalStr').onclick=()=>startCalSample('str');
+  $('#btnCalBent').onclick=()=>startCalSample('bent');
+  $('#btnCalRst').onclick=()=>{calTask=null;S.camCal={sRef:null,bRef:null};store.set('settings',S);syncCalUI();toast(tr('camCalResetDone'));};
+  document.addEventListener('keydown',e=>{if(e.code==='Escape'&&zoomed)setZoom(false);});
 
   return{
     isActive:()=>active,
+    stop:stopCam,
     resetPhase,
     onVisible,
     refreshText(){
       $('#btnCamLbl').textContent=active?tr('camBtnOn'):tr('camBtn');
-      if(active&&!running)setStatus(mode==='basic'?tr('camReadyOffline'):tr('camSearching'),'idle');
+      syncCalUI();
+      if(active&&!running&&!errEl.classList.contains('show'))setStatus(mode==='basic'?tr('camReadyOffline'):tr('camSearching'),'idle');
     }
   };
 })();
@@ -2486,6 +2818,8 @@ function renderTimer(){
   $('#projBar').style.width=((1-trRem/tt)*100)+'%';
   $('#projInfo').textContent=!c?tr('projDoneInfo'):tr('projRemainInfo',{t:fmtLong(trRem)});
   const dn=day.prog.filter(x=>x.done).length;$('#dayInfo').textContent=tr('dayInfo',{n:dn});
+  const hud=$('#camTimerHud');
+  if(hud)hud.textContent=`${$('#phLabel').textContent} · ${$('#phTime').textContent}`;
 }
 let blocksKey='';
 function renderBlocks(){
@@ -3337,6 +3671,282 @@ const game=(()=>{
     else if(st==='lvup')overlay(tr('gpClearT',{lv}),tr('gpClearS'));
   }
 
+  /* ================= 美化升级版：🦖 方块跑酷（640×360 HD · 5 大生态场景 + 立体小龙勇士） ================= */
+  const GY=296;
+  const BIOMES=[
+    {sky:['#3aa9ff','#8ae1ff','#d4f6ff'],g:'#55c446',g2:'#3c9e32',d:'#875732',d2:'#6b4223',m1:'#3c7a78',m2:'#489e64',sun:'#ffe66d',wx:'leaf'},
+    {sky:['#ff9f4d','#ffd080','#fff0c4'],g:'#f0cf78',g2:'#d9b252',d:'#c49642',d2:'#9e742d',m1:'#b8763e',m2:'#d49a52',sun:'#fff6ba',wx:'sand'},
+    {sky:['#1e4588','#5b9ce6','#d6ecff'],g:'#f4f9ff',g2:'#cce0f5',d:'#7c95b8',d2:'#5c7394',m1:'#5878a8',m2:'#8aa9cf',sun:'#ffffff',wx:'snow'},
+    {sky:['#1c0714','#5c1522','#a83324'],g:'#4b3e52',g2:'#2e2436',d:'#241b29',d2:'#16101a',m1:'#3d1a26',m2:'#61242b',sun:'#ff7a29',wx:'ember'},
+    {sky:['#060d2c','#182766','#2d458a'],g:'#367d6a',g2:'#23594b',d:'#1c3638',d2:'#122426',m1:'#172454',m2:'#22386e',sun:'#f7f4dc',wx:'star'}
+  ];
+  let gmode='ship'; // 'ship' | 'run'
+  let rBest=store.get('gbest',0);
+  const run={
+    st:'menu',lv:1,lives:3,cr:0,need:10,sp:5.4,scroll:0,t:0,inv:0,lvT:0,spT:55,itT:38,
+    pl:{x:98,y:GY-46,w:38,h:46,vy:0,j:0},
+    obs:[],its:[],parts:[],rings:[],ban:{t:0,txt:''},
+    wx:Array.from({length:32},()=>({x:rand(0,W),y:rand(0,GY),s:rand(2,4.5),sp:rand(.6,2.2),ph:rand(0,6)}))
+  };
+  const rSpeedOf=l=>Math.min(10.6,5.4+(l-1)*.75);
+  const rHit=(a,b,c,d,e,f,g,h)=>a<e+g&&a+c>e&&b<f+h&&b+d>f;
+  function rAddParts(x,y,col,n=10,spd=3.2){
+    for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),v=rand(.7,spd);run.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,s:rand(2.5,5.5),life:1,c:col});}
+  }
+  function rStart(){
+    run.lv=1;run.lives=3;run.cr=0;run.sp=rSpeedOf(1);run.obs=[];run.its=[];run.parts=[];run.rings=[];
+    run.spT=48;run.itT=28;run.inv=0;run.pl.y=GY-run.pl.h;run.pl.vy=0;run.pl.j=0;run.st='play';
+    run.ban={t:2.2,txt:`${S.lang==='en'?'Level':'第'} 1 ${S.lang==='en'?'·':'关 ·'} ${L().runBiomes[0]}`};
+    sfx('go');
+  }
+  function rJump(){
+    unlockAudio();
+    if(run.st==='menu'||run.st==='over'){rStart();return;}
+    if(run.st==='pause'){run.st='play';return;}
+    if(run.st!=='play')return;
+    if(run.pl.j<2){
+      run.pl.vy=run.pl.j?-10.8:-12.8;
+      if(run.pl.j===1){run.rings.push({x:run.pl.x+18,y:run.pl.y+run.pl.h,r:6,rMax:34,c:'#7ef6ff',life:1});rAddParts(run.pl.x+18,run.pl.y+run.pl.h,'#7ef6ff',10,2.8);}
+      else rAddParts(run.pl.x+14,GY,'#d9e6c3',7,2.2);
+      run.pl.j++;sfx('jump');
+    }
+  }
+  function rSpawnOb(){
+    const r=Math.random();let o;
+    if(run.lv>=3&&r<.24)o={k:'bat',w:38,h:24,y:rand(176,214),ph:rand(0,6)};
+    else if(run.lv>=2&&r<.48)o={k:'tall',w:30,h:60,y:GY-60};
+    else if(r<.74)o={k:'spike',w:36,h:28,y:GY-28};
+    else o={k:'lava',w:58,h:15,y:GY-15};
+    o.x=W+24;run.obs.push(o);
+  }
+  function rSpawnIt(){
+    if(run.lv>=2&&Math.random()<.1&&run.lives<5)run.its.push({k:'heart',x:W+24,y:GY-rand(64,148),w:26,h:26,ph:rand(0,6)});
+    else run.its.push({k:'gem',x:W+24,y:GY-rand(54,154),w:26,h:30,ph:rand(0,6)});
+  }
+  function rUpdate(dt){
+    run.t+=dt;if(run.ban.t>0)run.ban.t-=dt/60;if(tb.t>0)tb.t-=dt/60;
+    run.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.14*dt;p.life-=.032*dt;});
+    run.parts=run.parts.filter(p=>p.life>0);
+    run.rings.forEach(r=>{r.r+=(r.rMax-r.r)*.18*dt;r.life-=.055*dt;});
+    run.rings=run.rings.filter(r=>r.life>0);
+    run.wx.forEach(p=>{
+      p.ph+=.06*dt;p.x-=p.sp*dt*(run.st==='play'?1.2:.4);
+      const bm=BIOMES[(run.lv-1)%BIOMES.length];
+      if(bm.wx==='snow')p.y+=.7*dt;else if(bm.wx==='ember')p.y-=.85*dt;else p.y+=Math.sin(p.ph)*.3*dt;
+      if(p.x<-8){p.x=W+8;p.y=rand(10,GY-10);}
+      if(p.y>GY){p.y=0;p.x=rand(0,W);}if(p.y<-8){p.y=GY-6;p.x=rand(0,W);}
+    });
+    if(run.st==='lvup'){
+      run.lvT-=dt/60;
+      if(run.lvT<=0){
+        run.lv++;run.cr=0;run.sp=rSpeedOf(run.lv);run.obs=[];run.its=[];run.st='play';
+        run.ban={t:2.2,txt:`${S.lang==='en'?'Level':'第'} ${run.lv} ${S.lang==='en'?'·':'关 ·'} ${L().runBiomes[(run.lv-1)%5]}`};
+      }
+      return;
+    }
+    if(run.st!=='play')return;
+    run.scroll+=run.sp*dt;
+    const wasAir=run.pl.y<GY-run.pl.h-.5;
+    run.pl.vy+=.76*dt;run.pl.y+=run.pl.vy*dt;
+    if(run.pl.y>=GY-run.pl.h){
+      run.pl.y=GY-run.pl.h;run.pl.vy=0;run.pl.j=0;
+      if(wasAir)rAddParts(run.pl.x+16,GY,'#d4e6b8',6,2);
+    }
+    run.spT-=dt;if(run.spT<=0){rSpawnOb();run.spT=rand(56,98)-Math.min(18,run.lv*2);}
+    run.itT-=dt;if(run.itT<=0){rSpawnIt();run.itT=rand(42,84);}
+    for(const o of run.obs){
+      o.x-=run.sp*dt*(o.k==='bat'?1.22:1);
+      if(o.k==='bat')o.y+=Math.sin(run.t*.14+o.ph)*.8*dt;
+      if(run.inv<=0&&rHit(run.pl.x+7,run.pl.y+6,run.pl.w-14,run.pl.h-8,o.x+4,o.y+4,o.w-8,o.h-6)){
+        run.lives--;run.inv=72;sfx('hurt');rAddParts(run.pl.x+18,run.pl.y+22,'#ff5277',16,4);
+        if(run.lives<=0){run.st='over';if(run.lv>rBest){rBest=run.lv;store.set('gbest',rBest);}}
+      }
+    }
+    for(const it of run.its){
+      it.x-=run.sp*dt;
+      if(!it.got&&rHit(run.pl.x+2,run.pl.y-4,run.pl.w+4,run.pl.h+6,it.x,it.y,it.w,it.h)){
+        it.got=true;
+        if(it.k==='gem'){
+          run.cr++;sfx('coin');rAddParts(it.x+12,it.y+12,'#6ef3ff',12,3.4);
+          if(run.cr>=run.need){run.st='lvup';run.lvT=1.8;sfx('win');if(run.lv+1>rBest){rBest=run.lv+1;store.set('gbest',rBest);}}
+        }else{
+          run.lives=Math.min(5,run.lives+1);sfx('power');rAddParts(it.x+12,it.y+12,'#ff6e9c',12,3.2);
+        }
+      }
+    }
+    run.obs=run.obs.filter(o=>o.x>-80);run.its=run.its.filter(i=>i.x>-60&&!i.got);
+    if(run.inv>0)run.inv-=dt;
+  }
+  function rDrawPlayer(){
+    if(run.inv>0&&Math.floor(run.inv/5)%2===0)return;
+    const x=run.pl.x,y=run.pl.y,onG=y>=GY-run.pl.h-.5;
+    const step=run.st==='play'&&onG?Math.sin(run.t*.48):0;
+    const tilt=onG?0:clamp(run.pl.vy*.022,-.22,.22);
+    ctx.save();ctx.translate(x+19,y+23);ctx.rotate(tilt);ctx.translate(-19,-23);
+    // 地面投影
+    if(onG){ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(18,46,18,5,0,0,Math.PI*2);ctx.fill();}
+    // 尾巴（立体双色摆动）
+    const wag=Math.sin(run.t*.28)*3;
+    ctx.fillStyle='#1f664a';ctx.beginPath();ctx.roundRect(-14,22+wag*.4,18,11,4);ctx.fill();
+    ctx.fillStyle='#2a805d';ctx.beginPath();ctx.roundRect(-22,27+wag,12,7,3);ctx.fill();
+    // 发光背脊水晶
+    ctx.save();ctx.shadowColor='#6cf7ff';ctx.shadowBlur=8;ctx.fillStyle='#7cf8ff';
+    [[-10,16,7,8],[-2,8,8,10],[6,1,8,10]].forEach(([bx,by,bw,bh])=>{ctx.beginPath();ctx.roundRect(bx,by,bw,bh,3);ctx.fill();});
+    ctx.restore();
+    // 主躯干（渐变立体翡翠鳞甲 + 暖色胸腹甲）
+    const bg=ctx.createLinearGradient(0,6,0,38);bg.addColorStop(0,'#42b87c');bg.addColorStop(1,'#247350');
+    ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(2,10,30,27,7);ctx.fill();
+    ctx.fillStyle='#b8ef9c';ctx.beginPath();ctx.roundRect(18,18,13,16,5);ctx.fill();
+    // 小前爪
+    ctx.fillStyle='#267a54';ctx.beginPath();ctx.roundRect(28,22,10,6,3);ctx.fill();
+    // 头部（方块可爱小龙，带大眼高光与可爱小牙）
+    const hg=ctx.createLinearGradient(14,-6,38,16);hg.addColorStop(0,'#52cc8b');hg.addColorStop(1,'#2a825a');
+    ctx.fillStyle=hg;ctx.beginPath();ctx.roundRect(14,-5,25,21,6);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(27,-1,7,7,2);ctx.fill();
+    ctx.fillStyle='#141828';ctx.fillRect(30,1,4,4);
+    ctx.fillStyle='#fff';ctx.fillRect(31,1,1.6,1.6);
+    ctx.fillStyle='#fff';ctx.fillRect(28,14,3.5,3);ctx.fillRect(34,14,3.5,3);
+    // 动态迈步双腿
+    ctx.fillStyle='#1f6346';
+    ctx.beginPath();ctx.roundRect(5,36+step*4,9,10-step*2,3);ctx.fill();
+    ctx.beginPath();ctx.roundRect(20,36-step*4,9,10+step*2,3);ctx.fill();
+    ctx.restore();
+  }
+  function rDrawOb(o){
+    const x=o.x,y=o.y;
+    if(o.k==='spike'){
+      ctx.fillStyle='#4a5468';ctx.beginPath();ctx.roundRect(x,y+18,o.w,10,3);ctx.fill();
+      for(let i=0;i<3;i++){
+        const sx=x+i*11+2;
+        const g=ctx.createLinearGradient(sx,y,sx+10,y+18);g.addColorStop(0,'#e8f6ff');g.addColorStop(.5,'#8fa6bf');g.addColorStop(1,'#4d5d73');
+        ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(sx,y+19);ctx.lineTo(sx+5,y);ctx.lineTo(sx+10,y+19);ctx.closePath();ctx.fill();
+      }
+    }else if(o.k==='lava'){
+      const g=ctx.createLinearGradient(0,y,0,y+o.h);g.addColorStop(0,'#ffd24a');g.addColorStop(.45,'#ff5e1a');g.addColorStop(1,'#9e1414');
+      ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x,y,o.w,o.h,5);ctx.fill();
+      ctx.fillStyle='#fff29c';
+      for(let i=0;i<4;i++){const by=y+4-Math.abs(Math.sin(run.t*.14+i*1.7))*6;ctx.beginPath();ctx.arc(x+10+i*13,by,3,0,Math.PI*2);ctx.fill();}
+    }else if(o.k==='tall'){
+      for(let k=0;k<2;k++){
+        const ty=y+k*30;
+        const g=ctx.createLinearGradient(x,ty,x+o.w,ty+30);g.addColorStop(0,'#7b8499');g.addColorStop(1,'#454c5e');
+        ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x,ty,o.w,29,4);ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.4;ctx.stroke();
+        ctx.fillStyle='#6cf7ff';ctx.fillRect(x+8,ty+10,14,3);ctx.fillRect(x+13,ty+7,4,10);
+      }
+    }else{
+      const fl=Math.sin(run.t*.38)*9;
+      ctx.save();ctx.translate(x+19,y+12);
+      ctx.fillStyle='#5c3a9e';
+      ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(-22,-6+fl);ctx.lineTo(-14,8+fl*.5);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(22,-6+fl);ctx.lineTo(14,8+fl*.5);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#7e54cc';ctx.beginPath();ctx.roundRect(-10,-9,20,17,6);ctx.fill();
+      ctx.fillStyle='#ff3355';ctx.fillRect(-6,-3,4,4);ctx.fillRect(2,-3,4,4);
+      ctx.restore();
+    }
+  }
+  function rDrawIt(it){
+    const by=Math.sin(run.t*.12+it.x*.04)*4,cx=it.x+it.w/2,cy=it.y+it.h/2+by;
+    ctx.save();ctx.translate(cx,cy);
+    if(it.k==='gem'){
+      ctx.shadowColor='#6ef3ff';ctx.shadowBlur=12;
+      const g=ctx.createLinearGradient(-10,-14,10,14);g.addColorStop(0,'#e0ffff');g.addColorStop(.45,'#56ecff');g.addColorStop(1,'#1c82d6');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(12,0);ctx.lineTo(0,14);ctx.lineTo(-12,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(5,-1);ctx.lineTo(0,2);ctx.lineTo(-5,-1);ctx.closePath();ctx.fill();
+    }else{
+      ctx.shadowColor='#ff5e8a';ctx.shadowBlur=12;
+      ctx.fillStyle='#ff4d7d';ctx.beginPath();ctx.arc(-5,-3,6.5,0,Math.PI*2);ctx.arc(5,-3,6.5,0,Math.PI*2);ctx.moveTo(-11,-1);ctx.lineTo(0,11);ctx.lineTo(11,-1);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.65)';ctx.beginPath();ctx.arc(-5,-5,2.2,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function rDraw(){
+    const bm=BIOMES[(run.lv-1)%BIOMES.length];
+    const sg=ctx.createLinearGradient(0,0,0,GY);
+    sg.addColorStop(0,bm.sky[0]);sg.addColorStop(.6,bm.sky[1]);sg.addColorStop(1,bm.sky[2]);
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+    // 太阳 / 月亮与柔和光晕
+    const sx=W*.82,sy=62;
+    const sunG=ctx.createRadialGradient(sx,sy,10,sx,sy,68);
+    sunG.addColorStop(0,bm.sun);sunG.addColorStop(.4,bm.sun+'66');sunG.addColorStop(1,'transparent');
+    ctx.fillStyle=sunG;ctx.beginPath();ctx.arc(sx,sy,68,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=bm.sun;ctx.beginPath();ctx.arc(sx,sy,24,0,Math.PI*2);ctx.fill();
+    // 飘动云朵
+    ctx.fillStyle=bm.wx==='star'?'rgba(200,220,255,.16)':'rgba(255,255,255,.62)';
+    const s2=run.scroll*.12,c0=Math.floor(s2/180);
+    for(let i=c0;i<c0+5;i++){
+      const cx=i*180-s2,cy=34+hash(i,2,2)*62;
+      ctx.beginPath();ctx.roundRect(cx,cy,72,20,10);ctx.roundRect(cx+16,cy-12,38,18,9);ctx.fill();
+    }
+    // 远山与中景起伏山丘
+    ctx.fillStyle=bm.m1;
+    const sFar=run.scroll*.18,f0=Math.floor(sFar/80);
+    for(let i=f0;i<f0+11;i++){
+      const mx=i*80-sFar,mh=58+hash(i,4,9)*72;
+      ctx.beginPath();ctx.moveTo(mx-20,GY);ctx.lineTo(mx+40,GY-mh);ctx.lineTo(mx+100,GY);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle=bm.m2;
+    const sMid=run.scroll*.35,m0=Math.floor(sMid/48);
+    for(let i=m0;i<m0+16;i++){
+      const hh=26+hash(i,7,3)*46;
+      ctx.beginPath();ctx.roundRect(Math.floor(i*48-sMid),GY-hh,50,hh+4,8);ctx.fill();
+    }
+    // 生态氛围微粒（雪花 / 火星 / 星光 / 绿叶微光）
+    run.wx.forEach(p=>{
+      ctx.fillStyle=bm.wx==='ember'?'rgba(255,170,60,.75)':bm.wx==='snow'?'rgba(255,255,255,.85)':bm.wx==='star'?'rgba(240,248,255,.8)':'rgba(255,255,255,.38)';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.s*.55,0,Math.PI*2);ctx.fill();
+    });
+    // 立体方块草地 / 沙地 / 雪地地面
+    ctx.fillStyle=bm.d;ctx.fillRect(0,GY,W,H-GY);
+    ctx.fillStyle=bm.d2;ctx.fillRect(0,GY+34,W,H-GY-34);
+    ctx.fillStyle=bm.g;ctx.fillRect(0,GY,W,12);
+    ctx.fillStyle=bm.g2;ctx.fillRect(0,GY+11,W,4);
+    ctx.fillStyle='rgba(0,0,0,.14)';
+    const s3=run.scroll%32;
+    for(let x=-s3;x<W;x+=32)ctx.fillRect(Math.floor(x),GY,1.5,H-GY);
+    for(let y=GY+28;y<H;y+=28)ctx.fillRect(0,y,W,1.5);
+
+    // 实体、粒子与玩家
+    run.its.forEach(rDrawIt);run.obs.forEach(rDrawOb);rDrawPlayer();
+    run.rings.forEach(r=>{ctx.save();ctx.globalAlpha=clamp(r.life,0,1);ctx.strokeStyle=r.c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();ctx.restore();});
+    run.parts.forEach(p=>{ctx.save();ctx.globalAlpha=clamp(p.life,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);ctx.restore();});
+
+    // 顶部清爽 HUD 条
+    ctx.fillStyle='rgba(8,12,34,.5)';ctx.fillRect(0,0,W,28);
+    ctx.font='900 14px system-ui,"Microsoft YaHei"';ctx.textAlign='left';ctx.fillStyle='#ff5c7c';
+    ctx.fillText('♥'.repeat(Math.max(0,run.lives)),12,19);
+    ctx.textAlign='center';ctx.fillStyle='#fff';
+    ctx.fillText(`${S.lang==='en'?'Lv.':'第'}${run.lv}${S.lang==='en'?'':'关'} · ${L().runBiomes[(run.lv-1)%5]}`,W/2,19);
+    ctx.textAlign='right';ctx.fillStyle='#7ef6ff';
+    ctx.fillText(`💎 ${run.cr}/${run.need}`,W-12,19);
+
+    if(run.ban.t>0&&run.st==='play'){
+      ctx.textAlign='center';ctx.font='900 22px system-ui,"Microsoft YaHei"';
+      ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=4;
+      ctx.strokeText(run.ban.txt,W/2,76);ctx.fillText(run.ban.txt,W/2,76);
+    }
+    if(tb.t>0){
+      ctx.fillStyle='rgba(255,224,102,.96)';ctx.beginPath();ctx.roundRect(W/2-125,34,250,26,8);ctx.fill();
+      ctx.fillStyle='#2c1e00';ctx.textAlign='center';ctx.font='900 13.5px system-ui,"Microsoft YaHei"';
+      ctx.fillText('⚡ '+tb.txt,W/2,52);
+    }
+    if(run.st==='menu')overlay(tr('runMenuT'),tr('runMenuS'));
+    else if(run.st==='pause')overlay(tr('gpPauseT'),tr('gpPauseS'));
+    else if(run.st==='over')overlay(tr('runOverT'),tr('runOverS',{lv:Math.max(rBest,run.lv)}));
+    else if(run.st==='lvup')overlay(tr('gpClearT',{lv:run.lv}),tr('gpClearS'));
+  }
+
+  function setMode(m){
+    gmode=m==='run'?'run':'ship';
+    if(gmode==='run'&&st==='play')st='pause';
+    if(gmode==='ship'&&run.st==='play')run.st='pause';
+    $('#gpTabShip').classList.toggle('active',gmode==='ship');
+    $('#gpTabRun').classList.toggle('active',gmode==='run');
+    $('#gpBar').classList.toggle('no-nova',gmode==='run');
+    $('#gpTip').textContent=gmode==='run'?tr('runTip'):tr('gpTip');
+    updateNovaBtn();
+  }
+
   function sizeCanvas(){
     const d=Math.min(2,window.devicePixelRatio||1),r=cv.clientWidth;if(!r)return;
     const w=Math.round(r*d),h=Math.round(r*9/16*d);
@@ -3350,8 +3960,14 @@ const game=(()=>{
     if(!open){raf=0;return;}
     const dt=last?Math.min(2.6,(ts-last)/16.667):1;last=ts;
     if(!canOpen()){hide(true);raf=0;return;}
-    sizeCanvas();update(dt);draw();
-    $('#gpBest').textContent=best.lv?tr('gpBest',{lv:best.lv,sc:best.sc}):tr('gpNoBest');
+    sizeCanvas();
+    if(gmode==='run'){
+      rUpdate(dt);rDraw();
+      $('#gpBest').textContent=rBest?tr('runBest',{lv:rBest}):tr('runNoBest');
+    }else{
+      update(dt);draw();
+      $('#gpBest').textContent=best.lv?tr('gpBest',{lv:best.lv,sc:best.sc}):tr('gpNoBest');
+    }
     raf=requestAnimationFrame(loop);
   }
   function show(asDemo=false){
@@ -3362,12 +3978,12 @@ const game=(()=>{
       return;
     }
     open=true;unlockAudio();panel.classList.add('show');$('#btnGame').classList.remove('glow');
-    updateNovaBtn();last=0;if(!raf)raf=requestAnimationFrame(loop);
+    setMode(gmode);last=0;if(!raf)raf=requestAnimationFrame(loop);
   }
   function hide(auto){
     if(auto&&open)toast(tr('gpRestEnd'));
     open=false;demoMode=false;panel.classList.remove('show');
-    if(st==='play')st='pause';
+    if(st==='play')st='pause';if(run.st==='play')run.st='pause';
   }
   function pointerPos(e){
     const r=cv.getBoundingClientRect();
@@ -3377,6 +3993,7 @@ const game=(()=>{
   }
   cv.addEventListener('pointerdown',e=>{
     e.preventDefault();unlockAudio();
+    if(gmode==='run'){rJump();return;}
     if(st==='menu'||st==='over'){startNew();return;}
     if(st==='win'){startLevel(6);return;}
     if(st==='pause'){st='play';return;}
@@ -3384,23 +4001,40 @@ const game=(()=>{
     const[x,y]=pointerPos(e);pl.tx=x;pl.ty=y;
   });
   cv.addEventListener('pointermove',e=>{
-    if(!pl.dragging||st!=='play')return;
+    if(gmode!=='ship'||!pl.dragging||st!=='play')return;
     const[x,y]=pointerPos(e);pl.tx=x;pl.ty=y;
   });
   ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{pl.dragging=false;}));
   document.addEventListener('keydown',e=>{
     if(!open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
     keys[e.code]=true;
+    if(gmode==='run'){
+      if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();rJump();}
+      if(e.code==='KeyP'&&run.st==='play')run.st='pause';
+      return;
+    }
     if(e.code==='Space'){e.preventDefault();if(st==='menu'||st==='over')startNew();else if(st==='play')triggerNova();}
     if(e.code==='KeyP'&&st==='play')st='pause';
   });
   document.addEventListener('keyup',e=>{keys[e.code]=false;});
   novaBtn.onclick=triggerNova;
+  $('#gpTabShip').onclick=()=>setMode('ship');
+  $('#gpTabRun').onclick=()=>setMode('run');
   $('#btnGame').onclick=()=>open?hide():show(false);
   $('#gpClose').onclick=()=>hide();
-  $('#gpPause').onclick=()=>{if(st==='play')st='pause';else if(st==='pause')st='play';};
+  $('#gpPause').onclick=()=>{
+    if(gmode==='run'){if(run.st==='play')run.st='pause';else if(run.st==='pause')run.st='play';}
+    else{if(st==='play')st='pause';else if(st==='pause')st='play';}
+  };
   $('#gpExpand').onclick=()=>{expanded=!expanded;panel.classList.toggle('expanded',expanded);};
-  return{show,hide,banner(txt){tb={t:2.2,txt};}};
+  return{
+    show,hide,banner(txt){tb={t:2.2,txt};},
+    refreshLang(){
+      $('#gpTabShip').textContent=tr('gpTabShip');
+      $('#gpTabRun').textContent=tr('gpTabRun');
+      $('#gpTip').textContent=gmode==='run'?tr('runTip'):tr('gpTip');
+    }
+  };
 })();
 
 /* ================= 主动画循环 + 彩带特效 ================= */
@@ -3563,7 +4197,7 @@ function applyLang(){
   $('#bossHpName').textContent=tr('bossHpName');
   $('#calTitle').textContent=tr('calTitle');$('#stChecked').textContent=tr('stChecked');$('#stStreak').textContent=tr('stStreak');$('#stLeft').textContent=tr('stLeft');
   $('#footerTxt').textContent=tr('footer');
-  $('#gpTitle').textContent=tr('gpTitle');$('#gpTip').textContent=tr('gpTip');
+  game.refreshLang();
   // 家长设置弹窗文本
   const mapTxt={
     setTitle:'setTitle',setTipsTxt:'setTips',btnTestSound:'btnTestSound',btnDemoGame:'btnDemoGame',
