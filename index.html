@@ -1024,6 +1024,9 @@ const I18N={
     camWarnFlexStr:'⚠️ 伸得还不够直 (最直 {max}°)，再往前推直！',
     camWarnRot:'⚠️ 没检测到足够旋转 ({rot}°)，请转动前臂手腕！',
     camWarnOut:'⚠️ 没看清手臂，坐正或稍微退后一点',
+    camOutR:'👉 往右边挪一点点',camOutL:'👈 往左边挪一点点',camOutB:'👆 手臂抬高一点，或坐远一点',camOutFar:'↔️ 太近啦，坐远一点点',camOutHid:'👀 手臂被挡住了，露出来给我看',
+    camLoading:'📷 正在下载动作识别 {p}%（只有第一次）',
+    camSteady:'🌱 身体先坐稳，手臂慢慢做',camVoiceSteady:['身体先坐稳，像石甲卫士一样稳稳的，手臂慢慢做。','小屁股坐稳哦，我们只动手臂！'],
     camWarnOfflineStill:'⚠️ 记得跟着节奏动起来哦',
     camGoodOffline:'✅ 监测到稳定动作，继续加油！',
     camVoiceStr:['左胳膊再伸直一点哦，像石甲卫士一样直直的！','加油，把左臂尽量伸直，坚持住！'],
@@ -1216,6 +1219,9 @@ const I18N={
     camWarnFlexStr:'⚠️ Extend straighter (max {max}°)—push forward!',
     camWarnRot:'⚠️ Rotate forearms more ({rot}°)—turn back & forth!',
     camWarnOut:'⚠️ Arm out of frame—sit centered',
+    camOutR:'👉 Move a little to your right',camOutL:'👈 Move a little to your left',camOutB:'👆 Lift your arm or sit back a bit',camOutFar:'↔️ Too close—sit back a little',camOutHid:'👀 Your arm is hidden—show me!',
+    camLoading:'📷 Downloading motion tracker {p}% (first time only)',
+    camSteady:'🌱 Sit steady, move only your arm',camVoiceSteady:['Sit nice and steady like a Stone Guardian, and move your arm slowly.','Keep your body still. Only your arm moves!'],
     camWarnOfflineStill:'⚠️ Keep moving with {coach}!',
     camGoodOffline:'✅ Active motion detected—keep it up!',
     camVoiceStr:['Straighten your left arm a bit more, like a Stone Guardian!','Nice effort! Stretch your left arm straighter!'],
@@ -1616,6 +1622,10 @@ const camMonitor=(()=>{
   let active=false,starting=false,stream=null,landmarker=null,mode='loading',mirrored=true,zoomed=false,gpuTried=false,detectErrs=0;
   let raf=0,lastDetect=0,lastVideoTime=-1,smoothAngle=null,smoothRawAngle=null,smoothRot=null;
   let angBuf=[],calTask=null;
+  // 防抖稳定层：骨骼点滤波、短暂遮挡保持、身体晃动判断、画面跟随
+  const HOLD_MS=800;
+  let filt={},seen={},prevMid=null,bodyW=0,frameAt=0,poseAt=0,wiggle=0,moving=false,movingSince=0;
+  let clasped=false,claspAt=0,claspOff=null,poseOk=false,shown=null,pend=null,goodMs=0,roiAt=0,panX=.5,panY=.5,detCost=30;
   let badSince=0,lastVoiceAt=0,phaseWarnCount=0;
   let angleWin=[],rotWin=[],handPatchPrev=null,bgPatchPrev=null,handEnergyWin=[];
   // 自适应头部与上身动作跟踪框（平滑跟随孩子位置与远近，不死板固定）
@@ -1637,7 +1647,82 @@ const camMonitor=(()=>{
 
   function resetPhase(){
     badSince=0;phaseWarnCount=0;angleWin=[];rotWin=[];motionWin=[];handEnergyWin=[];handPatchPrev=null;bgPatchPrev=null;smoothRot=null;angBuf=[];
+    poseOk=false;shown=null;pend=null;goodMs=0;
   }
+  function resetTrack(){filt={};seen={};prevMid=null;bodyW=0;wiggle=0;moving=false;movingSince=0;clasped=false;claspOff=null;panX=panY=.5;video.style.objectPosition='';}
+
+  // 自适应低通滤波：手不动时压住抖动，手动得快时几乎不延迟
+  function euro(key,v,dt,min,beta){
+    const f=filt[key];if(!f){filt[key]={x:v,d:0};return v;}
+    const al=c=>{const r=6.2832*c*dt;return r/(r+1);};
+    f.d+=((v-f.x)/dt-f.d)*al(1);f.x+=(v-f.x)*al(min+beta*Math.abs(f.d));
+    return f.x;
+  }
+  // 输入模型原始点位，输出稳定后的点位；held=短暂看不清、按身体位置推算；lost=真的看不到
+  function stabilize(raw,raw3,now){
+    const asp=(video.videoHeight||480)/(video.videoWidth||640),gap=now-frameAt,dt=clamp(gap/1000,.02,.3);frameAt=now;
+    const a=raw[11],b=raw[12],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,sw=Math.max(.05,Math.hypot(a.x-b.x,(a.y-b.y)*asp));
+    // 侧身时肩宽会变窄，所以变宽跟得快、变窄跟得慢
+    bodyW=bodyW?bodyW+(sw-bodyW)*(sw>bodyW?.4:.05):sw;
+    // 隔太久或整个人瞬间换了位置：直接重新对准，不拖着旧位置慢慢追
+    if(gap>700||(prevMid&&Math.hypot(mx-prevMid.rx,(my-prevMid.ry)*asp)>bodyW*.8)){filt={};prevMid=null;}
+    const fx=euro('mx',mx,dt,1.4,6),fy=euro('my',my,dt,1.4,6);
+    if(prevMid){
+      const sp=Math.hypot(fx-prevMid.x,(fy-prevMid.y)*asp)/bodyW/dt;
+      wiggle+=(sp-wiggle)*(1-Math.exp(-dt/.45));
+      const was=moving;moving=wiggle>(was?.38:.7);if(moving&&!was)movingSince=now;
+    }
+    prevMid={x:fx,y:fy,rx:mx,ry:my};
+    const lm=raw.map((q,i)=>{
+      const v=q.visibility==null?1:q.visibility,arm=i>=11&&i<=16;
+      if(i>22)return q;
+      const inF=q.x>.004&&q.x<.996&&q.y>.004&&q.y<.996,pv=seen[i],live=pv&&now-pv.t<300;
+      if(arm&&!(inF&&v>(live?.25:.42))){
+        if(pv&&now-pv.t<HOLD_MS)return{x:fx+pv.dx,y:fy+pv.dy,z:q.z,visibility:.5,held:true};
+        delete filt['x'+i];delete filt['y'+i];
+        return{x:q.x,y:q.y,z:q.z,visibility:0,rawVis:v,lost:true};
+      }
+      const m=v<.55?.8:1.7,x=euro('x'+i,q.x,dt,m,7),y=euro('y'+i,q.y,dt,m,7);
+      if(arm)seen[i]={t:now,dx:x-fx,dy:y-fy};
+      return{x,y,z:q.z,visibility:v};
+    });
+    const lm3=raw3&&raw3.map((q,i)=>i<11||i>22?q:{x:euro('X'+i,q.x,dt,1.6,3),y:euro('Y'+i,q.y,dt,1.6,3),z:euro('Z'+i,q.z||0,dt,1.1,2),visibility:q.visibility});
+    return{lm,lm3,dt};
+  }
+  // 双手合握时常会互相挡住：刚刚还握着，就让看不清的那只手跟着看得清的那只手
+  function mendClasp(lm,wrI,oWrI,now){
+    const p=lm[wrI],q=lm[oWrI];if(!clasped||!claspOff||now-claspAt>2500)return;
+    const bad=z=>z.lost||z.held;
+    if(bad(q)&&!bad(p))lm[oWrI]={x:p.x-claspOff.x,y:p.y-claspOff.y,z:p.z,visibility:.5,held:true};
+    else if(bad(p)&&!bad(q))lm[wrI]={x:q.x+claspOff.x,y:q.y+claspOff.y,z:q.z,visibility:.5,held:true};
+  }
+  // 状态提示去抖：变成「做对了」很快，变成「要改正」要持续一下才算
+  function settle(st,msg,vk,now){
+    const key=st+'|'+noDeg(msg);
+    if(!shown||shown.key===key){shown={key,st,msg,vk};pend=null;return shown;}
+    if(!pend||pend.key!==key)pend={key,at:now};
+    if(now-pend.at>=(st==='warn'?550:st==='good'?120:250)){shown={key,st,msg,vk};pend=null;}
+    return shown;
+  }
+  // 手臂出画面时，告诉孩子该往哪边挪（按孩子自己的左右）
+  function outHint(lm,ids){
+    if(bodyW>.6)return'Far';
+    const q=ids.map(i=>lm[i]).find(z=>z.lost);if(!q)return'';
+    const x=1-q.x;
+    return x<.03?'R':x>.97?'L':q.y>.96?'B':q.y<.03?'Far':'Hid';
+  }
+  const outMsg=d=>d?tr('camOut'+d):tr('camWarnOut');
+  // 画面跟着人走：在裁切掉的范围内平移，让孩子尽量保持在中间
+  function followPan(lm,w,h,dt){
+    const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+    const pts=[0,11,12,13,14,15,16].map(i=>lm[i]).filter(q=>q&&!q.lost);if(!pts.length)return;
+    const mid=k=>(Math.min(...pts.map(q=>q[k]))+Math.max(...pts.map(q=>q[k])))/2;
+    const k=Math.max(w/vw,h/vh),dw=vw*k,dh=vh*k,cx=mirrored?1-mid('x'):mid('x'),e=1-Math.exp(-dt/.5);
+    const tx=w-dw<-2?clamp((w/2-cx*dw)/(w-dw),0,1):.5,ty=h-dh<-2?clamp((h/2-mid('y')*dh)/(h-dh),0,1):.5;
+    panX+=(tx-panX)*e;panY+=(ty-panY)*e;
+    video.style.objectPosition=`${((mirrored?1-panX:panX)*100).toFixed(1)}% ${(panY*100).toFixed(1)}%`;
+  }
+  const pctl=(arr,p)=>{const q=[...arr].sort((x,y)=>x-y);return q[Math.round((q.length-1)*p)];};
 
   // 画面上不显示角度数字（角度只在程序内部判断用）
   const noDeg=s=>String(s).replace(/\s*[（(][^（()）]*°[^（()）]*[)）]/g,'').replace(/[·\s]*[^\s·：:，,]*\s?(-?\d+|--)°/g,'').replace(/\s+([，,])/g,'$1').trim();
@@ -1715,14 +1800,14 @@ const camMonitor=(()=>{
   }
 
   function checkCalTimeout(now){
-    if(calTask&&now-calTask.startedAt>6000){
+    if(calTask&&now-calTask.startedAt>12000){
       calTask=null;syncCalUI();toast(tr('camCalTimeout'));
     }
   }
 
-  // 5 帧中值滤波，滤除单帧骨骼跳点毛刺
+  // 3 帧中值滤波，滤除单帧骨骼跳点毛刺（点位本身已先经过防抖）
   function medianPush(v){
-    angBuf.push(v);if(angBuf.length>5)angBuf.shift();
+    angBuf.push(v);if(angBuf.length>3)angBuf.shift();
     const s=[...angBuf].sort((a,b)=>a-b);
     return s[s.length>>1];
   }
@@ -1770,7 +1855,33 @@ const camMonitor=(()=>{
     bR.textContent=tr('btnCalRst');
   }
 
-  async function loadMediaPipe(forceCpu=false){
+  // 模型只下载一次并存进浏览器（下次秒开）；网速慢没关系，超过 20 秒完全没有数据才放弃
+  async function getModel(url){
+    let store=null;
+    try{store=await caches.open('kmtc-pose-v1');const hit=await store.match(url);if(hit)return new Uint8Array(await hit.arrayBuffer());}catch(e){}
+    const ac=new AbortController();let tm=setTimeout(()=>ac.abort(),20000);
+    try{
+      const res=await fetch(url,{signal:ac.signal});if(!res.ok)throw new Error('http '+res.status);
+      const total=+res.headers.get('content-length')||9.4e6,rd=res.body.getReader(),parts=[];let got=0,lastP=-1;
+      for(;;){
+        const{done,value}=await rd.read();if(done)break;
+        clearTimeout(tm);tm=setTimeout(()=>ac.abort(),20000);
+        parts.push(value);got+=value.length;
+        const pc=Math.min(99,Math.round(got/total*100));
+        if(pc!==lastP){lastP=pc;if(active&&mode==='loading'&&!errEl.classList.contains('show'))setStatus(tr('camLoading',{p:pc}),'idle');}
+      }
+      const buf=new Uint8Array(got);let o=0;for(const q of parts){buf.set(q,o);o+=q.length;}
+      if(store)try{await store.put(url,new Response(buf.slice()));}catch(e){}
+      return buf;
+    }finally{clearTimeout(tm);}
+  }
+  let loadJob=null;
+  function loadMediaPipe(forceCpu=false){
+    if(!forceCpu&&loadJob)return loadJob; // 下载途中关掉再开，接着用同一次下载
+    const job=doLoad(forceCpu);loadJob=job;
+    return job.finally(()=>{if(loadJob===job)loadJob=null;});
+  }
+  async function doLoad(forceCpu){
     if(landmarker&&!forceCpu){mode='ai';return true;}
     if(forceCpu&&landmarker){try{landmarker.close();}catch(e){}landmarker=null;}
     const cdns=[
@@ -1783,17 +1894,19 @@ const camMonitor=(()=>{
       'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
     ];
     const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+    const bufs={};
     for(const base of cdns){
       try{
-        const mod=await withTimeout(import(base+'/vision_bundle.mjs'),8000);
-        const vision=await withTimeout(mod.FilesetResolver.forVisionTasks(base+'/wasm'),8000);
+        const mod=await withTimeout(import(base+'/vision_bundle.mjs'),15000);
+        const vision=await withTimeout(mod.FilesetResolver.forVisionTasks(base+'/wasm'),15000);
         for(const modelUrl of models){
           try{
+            const buf=bufs[modelUrl]||(bufs[modelUrl]=await getModel(modelUrl));
             const mk=del=>withTimeout(mod.PoseLandmarker.createFromOptions(vision,{
-              baseOptions:{modelAssetPath:modelUrl,delegate:del},
+              baseOptions:{modelAssetBuffer:buf.slice(),delegate:del},
               runningMode:'VIDEO',numPoses:1,
-              minPoseDetectionConfidence:0.48,minPosePresenceConfidence:0.48,minTrackingConfidence:0.5
-            }),12000);
+              minPoseDetectionConfidence:0.48,minPosePresenceConfidence:0.48,minTrackingConfidence:0.45
+            }),45000);
             if(!forceCpu){
               try{landmarker=await mk('GPU');gpuTried=true;}
               catch(gpuErr){landmarker=await mk('CPU');gpuTried=false;}
@@ -1815,8 +1928,8 @@ const camMonitor=(()=>{
     const vw=video.videoWidth,vh=video.videoHeight;
     if(!vw||!vh)return{sx:w,sy:h,ox:0,oy:0};
     const vr=vw/vh,cr=w/h;
-    if(vr>cr){const dw=h*vr;return{sx:dw,sy:h,ox:(w-dw)/2,oy:0};}
-    const dh=w/vr;return{sx:w,sy:dh,ox:0,oy:(h-dh)/2};
+    if(vr>cr){const dw=h*vr;return{sx:dw,sy:h,ox:(w-dw)*panX,oy:0};}
+    const dh=w/vr;return{sx:w,sy:dh,ox:0,oy:(h-dh)*panY};
   }
   function mapPt(x,y,w,h,xf){
     const f=xf||coverXf(w,h);
@@ -1860,12 +1973,12 @@ const camMonitor=(()=>{
     const by0=clamp(Math.min(...allY)-padY,0.04,0.72);
     const by1=clamp(Math.max(...allY)+padY,0.32,0.96);
 
-    const k=guide.has?0.2:0.55;
+    const k=guide.has?0.5:0.8; // 点位已防抖，框可以跟紧一点
     guide.has=true;guide.seenAt=now;
     guide.hx=lerp(guide.hx,tx,k);guide.hy=lerp(guide.hy,ty,k);guide.hr=lerp(guide.hr,hrRaw,k);
     guide.x0=lerp(guide.x0,bx0,k);guide.y0=lerp(guide.y0,by0,k);
     guide.x1=lerp(guide.x1,bx1,k);guide.y1=lerp(guide.y1,by1,k);
-    guide.dist=shW>0.64?'far':shW<0.16?'near':'ok';
+    const bw=bodyW||shW;guide.dist=bw>0.64?'far':bw<0.15?'near':'ok';
   }
 
   function drawCornerRect(ctx,x,y,rw,rh,len){
@@ -1893,6 +2006,7 @@ const camMonitor=(()=>{
       ctx.beginPath();ctx.ellipse(hx,hy,hr*.95,hr*1.12,0,0,Math.PI*2);ctx.stroke();
       ctx.setLineDash([]);
       // 距离与跟踪状态小标签
+      if(guide.out){ctx.restore();return;} // 已经用大箭头提示往哪挪，就不再叠加远近提示
       const lbl=guide.dist==='far'?tr('camDistFar'):guide.dist==='near'?tr('camDistNear'):tr('camDistOk');
       ctx.font='800 10px system-ui,"Microsoft YaHei"';
       const tw=ctx.measureText(lbl).width+12;
@@ -1986,16 +2100,20 @@ const camMonitor=(()=>{
     }catch(e){return 0;}
   }
 
-  function evaluatePose(lm2d,lm3d,w,h){
+  function evaluatePose(raw2d,raw3d,w,h){
+    const nowT=Date.now(),st0=stabilize(raw2d,raw3d,nowT),lm2d=st0.lm,lm3d=st0.lm3,dt=st0.dt;poseAt=nowT;
     const isLeft=S.camArm!=='right';
     const shI=isLeft?11:12,elI=isLeft?13:14,wrI=isLeft?15:16;
     const oShI=isLeft?12:11,oElI=isLeft?14:13,oWrI=isLeft?16:15;
+    mendClasp(lm2d,wrI,oWrI,nowT);
     const pSh=lm2d[shI],pEl=lm2d[elI],pWr=lm2d[wrI];
     const oSh=lm2d[oShI],oEl=lm2d[oElI],oWr=lm2d[oWrI];
-    const vis=p=>p&&((p.visibility==null?1:p.visibility)>0.38)&&p.x>0.01&&p.x<0.99&&p.y>0.01&&p.y<0.99;
+    const vis=p=>p&&!p.lost;
     const armVisible=vis(pSh)&&vis(pEl)&&vis(pWr);
     const otherArmVis=vis(oSh)&&vis(oEl)&&vis(oWr);
     const otherWrVis=vis(oWr);
+    const armHeld=armVisible&&(pSh.held||pEl.held||pWr.held);
+    followPan(lm2d,w,h,dt);
     const xf=coverXf(w,h);
     updateAdaptiveGuide(lm2d,w,h,xf);
 
@@ -2010,14 +2128,14 @@ const camMonitor=(()=>{
     const evalDelay=Math.max(4200,Math.round(winMs*0.72));
 
     // 1) 计算抗畸变混合左肘角（像素宽高比 2D + 阻尼 3D + 5 帧中值滤波 + 个人校准映射）
-    if(armVisible){
+    if(armVisible&&(!armHeld||smoothRawAngle==null)){
       const rawHybrid=computeElbowAngle(lm2d,lm3d,shI,elI,wrI,oShI);
       const med=medianPush(rawHybrid);
-      smoothRawAngle=smoothRawAngle==null?med:smoothRawAngle*0.62+med*0.38;
-      // 若正在执行一键校准采样，采集 8 帧稳态均值写入个人校准基准
+      smoothRawAngle=smoothRawAngle==null?med:smoothRawAngle+(med-smoothRawAngle)*(1-Math.exp(-dt/.14));
+      // 若正在执行一键校准采样，要连续 8 帧都稳住才采用，晃动中的数值不算
       if(calTask){
-        calTask.vals.push(smoothRawAngle);
-        if(calTask.vals.length>=8){
+        calTask.vals.push(smoothRawAngle);if(calTask.vals.length>8)calTask.vals.shift();
+        if(calTask.vals.length>=8&&Math.max(...calTask.vals)-Math.min(...calTask.vals)<7){
           const avg=Math.round(calTask.vals.reduce((s,v)=>s+v,0)/calTask.vals.length);
           const nextCal=Object.assign({sRef:null,bRef:null},S.camCal);
           if(calTask.type==='str')nextCal.sRef=avg;else nextCal.bRef=avg;
@@ -2031,7 +2149,7 @@ const camMonitor=(()=>{
         }
       }
       smoothAngle=mapCalAngle(smoothRawAngle);
-    }else{
+    }else if(!armVisible){
       smoothAngle=null;smoothRawAngle=null;angBuf=[];
     }
     const ang=smoothAngle!=null?Math.round(smoothAngle):null;
@@ -2041,29 +2159,31 @@ const camMonitor=(()=>{
     const shW=(pSh&&oSh)?(Math.hypot(pSh.x-oSh.x,pSh.y-oSh.y)||0.24):0.24;
     const shWPx=(pSh&&oSh)?(Math.hypot((pSh.x-oSh.x)*vw,(pSh.y-oSh.y)*vh)||(vw*0.24)):(vw*0.24);
     const wrDistPx=(armVisible&&otherWrVis)?Math.hypot((pWr.x-oWr.x)*vw,(pWr.y-oWr.y)*vh):9999;
-    const handsClasped=armVisible&&otherWrVis&&(wrDistPx/shWPx<=pr.claspRatio);
+    // 已经握住后放宽一点才算分开，避免在临界距离来回跳
+    const bodyPx=Math.max(shWPx,bodyW*vw*.85),handsClasped=armVisible&&otherWrVis&&(wrDistPx/bodyPx<=pr.claspRatio*(clasped?1.22:1));
+    clasped=handsClasped;
+    if(handsClasped&&!pWr.held&&!oWr.held){claspAt=now;claspOff={x:pWr.x-oWr.x,y:pWr.y-oWr.y};}
 
     // 3) 滑动窗口：项目2伸屈幅度 & 项目3旋转幅度（预览和训练中均实时更新！）
-    if(smoothAngle!=null){
+    if(smoothAngle!=null&&!armHeld){
       angleWin.push({t:now,a:smoothAngle});
       angleWin=angleWin.filter(x=>now-x.t<=winMs);
     }
     const aVals=angleWin.map(x=>x.a);
-    const flexMin=aVals.length?Math.round(Math.min(...aVals)):ang;
-    const flexMax=aVals.length?Math.round(Math.max(...aVals)):ang;
+    const flexMin=aVals.length?Math.round(pctl(aVals,.04)):ang;
+    const flexMax=aVals.length?Math.round(pctl(aVals,.96)):ang;
     const flexSpan=aVals.length>=3?Math.round(flexMax-flexMin):0;
 
     let rotCur=0,rotSwing=0,roiAvg=0;
     if(projIdx===2&&armVisible){
       const rawRot=computeRotationDeg(lm2d,lm3d,isLeft);
-      smoothRot=smoothRot==null?rawRot:smoothRot*0.72+rawRot*0.28;
+      smoothRot=smoothRot==null?rawRot:smoothRot+(rawRot-smoothRot)*(1-Math.exp(-dt/.24));
       rotCur=Math.round(smoothRot);
-      rotWin.push({t:now,r:smoothRot});
+      if(!moving&&!armHeld)rotWin.push({t:now,r:smoothRot}); // 身体在晃时不当成转手腕
       rotWin=rotWin.filter(x=>now-x.t<=winMs);
       const rVals=rotWin.map(x=>x.r);
-      rotSwing=rVals.length>=3?Math.round(Math.max(...rVals)-Math.min(...rVals)):0;
-      const eNow=sampleHandRoiEnergy(pWr,otherWrVis?oWr:null,shW,pSh,oSh);
-      handEnergyWin.push({t:now,e:eNow});
+      rotSwing=rVals.length>=3?Math.round(pctl(rVals,.96)-pctl(rVals,.04)):0;
+      if(now-roiAt>=95){roiAt=now;const eNow=sampleHandRoiEnergy(pWr,otherWrVis?oWr:null,shW,pSh,oSh);if(!moving)handEnergyWin.push({t:now,e:eNow});}
       handEnergyWin=handEnergyWin.filter(x=>now-x.t<=winMs);
       roiAvg=handEnergyWin.reduce((s,x)=>s+x.e,0)/(handEnergyWin.length||1);
     }
@@ -2082,7 +2202,8 @@ const camMonitor=(()=>{
     }
 
     // 4) 动作到位评估（预览期即区分 3 个项目实时演示；训练中严格纠偏与语音提醒）
-    let state='idle',msg='',voiceKey=null;
+    let state='idle',msg='',voiceKey=null,skipStat=false;
+    const outDir=armVisible?'':outHint(lm2d,[shI,elI,wrI]);
     const grace=now-phaseStartedAt<2600;
     const elapsedPhase=now-phaseStartedAt;
 
@@ -2090,7 +2211,7 @@ const camMonitor=(()=>{
     else if(c.kind==='rest'){state='idle';msg=tr('camRest');badSince=0;}
     else if(!running||c.kind==='ready'){
       badSince=0;
-      if(!armVisible){state='idle';msg=tr('camWarnOut');}
+      if(!armVisible){state='idle';msg=outMsg(outDir);}
       else if(projIdx===0){
         const hanging=isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI);
         const stTxt=hanging?tr('camPoseHang'):smoothAngle>=pr.straight?tr('camPoseStr'):smoothAngle<=pr.bent?tr('camPoseBent'):tr('camPoseMid');
@@ -2105,13 +2226,13 @@ const camMonitor=(()=>{
     }else{
       // 正在进行康复训练！
       if(!armVisible){
-        state='warn';msg=tr('camWarnOut');voiceKey='camVoiceOut';
+        state='warn';msg=outMsg(outDir);voiceKey='camVoiceOut';
       }else if(c.pose==='straight'){
         if(isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI)){state='warn';msg=tr('camWarnHang');voiceKey='camVoiceHang';}
-        else if(smoothAngle>=pr.straight){state='good';msg=tr('camGoodStr',{a:ang});}
+        else if(smoothAngle>=pr.straight-(poseOk?8:0)){state='good';msg=tr('camGoodStr',{a:ang});}
         else{state='warn';msg=tr('camWarnStr',{a:ang,t:pr.straight});voiceKey='camVoiceStr';}
       }else if(c.pose==='bent'){
-        if(smoothAngle<=pr.bent){state='good';msg=tr('camGoodBent',{a:ang});}
+        if(smoothAngle<=pr.bent+(poseOk?8:0)){state='good';msg=tr('camGoodBent',{a:ang});}
         else{state='warn';msg=tr('camWarnBent',{a:ang,t:pr.bent});voiceKey='camVoiceBent';}
       }else if(c.pose==='flex'){
         const tol=pr.flexTol||12;
@@ -2129,10 +2250,18 @@ const camMonitor=(()=>{
         else{state='good';msg=tr('camGoodRot',{rot:rotSwing});}
       }
 
-      // 统计动作达标率（跳过前 2.8 秒换动作过渡期）
-      if(!grace){
-        const p=P_();p.camTot=(p.camTot||0)+1;
-        if(state==='good')p.camOk=(p.camOk||0)+1;
+      if(c.pose==='straight'||c.pose==='bent')poseOk=state==='good';
+      // 身体在晃：姿势对就照样算对；不对时先请他坐稳，5 秒内不扣分、不催
+      if(state==='warn'&&armVisible&&moving){
+        const long=now-movingSince>5000;
+        state=long?'warn':'idle';msg=tr('camSteady');voiceKey=long?'camVoiceSteady':null;skipStat=!long;
+      }
+      const s1=settle(state,msg,voiceKey,now);state=s1.st;msg=s1.msg;voiceKey=s1.vk;
+      if(state==='good')goodMs+=dt*1000;
+      // 统计动作达标率（跳过换动作过渡期；按时间累计，和每秒检测几次无关）
+      if(!grace&&!skipStat){
+        const p=P_(),u=clamp(dt*10,.2,3);p.camTot=(p.camTot||0)+u;
+        if(state==='good')p.camOk=(p.camOk||0)+u;
       }
       // 持续不到位超过 3.2 秒才触发语音提醒（防瞬时微调误报，绝不啰嗦）
       if(state==='warn'&&!grace){
@@ -2147,7 +2276,7 @@ const camMonitor=(()=>{
 
     // 5) 绘制项目专属可视化骨骼 & 仪表叠加层（使用 coverTransform 与视频 1:1 对齐）
     octx.clearRect(0,0,w,h);
-    drawGuide(octx,w,h);
+    guide.out=!!outDir;drawGuide(octx,w,h);
     const pt=p=>mapPt(p.x,p.y,w,h,xf);
     const mainCol=state==='warn'&&(!running||!grace)?'#ffb84d':state==='good'?'#5cf29a':'#4ce8ff';
     octx.lineCap='round';octx.lineJoin='round';
@@ -2181,6 +2310,22 @@ const camMonitor=(()=>{
         octx.fillStyle=idx===1?'#fff':mainCol;
         octx.beginPath();octx.arc(x,y,idx===1?6:4.5,0,Math.PI*2);octx.fill();
       });
+      // 保持类动作：手肘外圈随「做对的时间」慢慢填满
+      if(running&&c&&(c.pose==='straight'||c.pose==='bent')){
+        const f=clamp(goodMs/(c.dur*800),0,1);octx.shadowBlur=0;octx.lineWidth=4;
+        octx.strokeStyle='rgba(10,14,38,.45)';octx.beginPath();octx.arc(ex,ey,14,0,7);octx.stroke();
+        if(f>0){octx.strokeStyle='#ffe066';octx.beginPath();octx.arc(ex,ey,14,-Math.PI/2,-Math.PI/2+f*Math.PI*2);octx.stroke();}
+        // 还没到位时，用虚线画出前臂该去的位置
+        const uL=Math.hypot(ex-sx,ey-sy),shPx=Math.hypot(...pt(pSh).map((v,i)=>v-pt(oSh)[i]))||1;
+        if(state==='warn'&&!grace&&!moving&&uL>shPx*.35){
+          const ux=(ex-sx)/uL,uy=(ey-sy)/uL,fL=Math.max(Math.hypot(wx-ex,wy-ey),uL*.8);let tx=ux,ty=uy;
+          if(c.pose==='bent'){const sg=(-ux*(wy-ey)+uy*(wx-ex))>=0?1:-1,q=sg*.85,cs=Math.cos(q),sn=Math.sin(q);tx=-ux*cs+uy*sn;ty=-ux*sn-uy*cs;}
+          const gx=ex+tx*fL,gy=ey+ty*fL,an=Math.atan2(ty,tx),pu=.55+.35*Math.sin(now/220);
+          octx.strokeStyle=`rgba(255,255,255,${pu})`;octx.lineWidth=5;octx.setLineDash([9,8]);
+          octx.beginPath();octx.moveTo(ex+tx*18,ey+ty*18);octx.lineTo(gx,gy);octx.stroke();octx.setLineDash([]);
+          octx.beginPath();octx.moveTo(gx+Math.cos(an+2.5)*13,gy+Math.sin(an+2.5)*13);octx.lineTo(gx,gy);octx.lineTo(gx+Math.cos(an-2.5)*13,gy+Math.sin(an-2.5)*13);octx.stroke();
+        }
+      }
       if(false&&ang!=null&&projIdx!==2){ // 红线：画面不显示角度数字
         octx.shadowBlur=0;
         octx.font='900 13px system-ui,"Microsoft YaHei"';
@@ -2223,6 +2368,14 @@ const camMonitor=(()=>{
         octx.beginPath();octx.moveTo(wx1,wy1);octx.lineTo(wx2,wy2);octx.stroke();
       }
       octx.restore();
+    }
+
+    // 出画面时的大箭头：孩子不用看字也知道往哪边挪
+    if(outDir==='L'||outDir==='R'||outDir==='B'){
+      const d=outDir==='B'?0:(outDir==='R')===mirrored?1:-1,b=6*Math.sin(now/180),ax=d?(d>0?w-46:46)+d*b:w/2,ay=d?h*.5:56-b;
+      octx.save();octx.strokeStyle='#ffe066';octx.lineWidth=9;octx.shadowColor='rgba(0,0,0,.55)';octx.shadowBlur=8;
+      octx.beginPath();if(d){octx.moveTo(ax-d*13,ay-24);octx.lineTo(ax+d*13,ay);octx.lineTo(ax-d*13,ay+24);}else{octx.moveTo(ax-24,ay+13);octx.lineTo(ax,ay-13);octx.lineTo(ax+24,ay+13);}
+      octx.stroke();octx.restore();
     }
 
     // 项目2 底部伸屈幅度实时滑条
@@ -2277,19 +2430,22 @@ const camMonitor=(()=>{
     if(!active){raf=0;return;}
     raf=requestAnimationFrame(loop);
     if(document.hidden||video.readyState<2)return;
-    if(ts-lastDetect<95)return; // ~10.5 FPS，流畅且 iPad 不发烫
+    if(ts-lastDetect<(mode==='ai'?clamp(detCost*2.4,58,130):95))return; // 设备快就每秒看约 16 次，慢或发热就自动放慢
     lastDetect=ts;
     const w=ov.clientWidth||240,h=ov.clientHeight||240;
-    if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h;}
+    const dp=Math.min(2,window.devicePixelRatio||1),ow=Math.round(w*dp),oh=Math.round(h*dp);
+    if(ov.width!==ow||ov.height!==oh){ov.width=ow;ov.height=oh;}
+    octx.setTransform(dp,0,0,dp,0,0);
     if(mode==='ai'&&landmarker){
       if(video.currentTime===lastVideoTime)return;
       lastVideoTime=video.currentTime;
       try{
-        const res=landmarker.detectForVideo(video,performance.now());
-        detectErrs=0;
+        const t0=performance.now(),res=landmarker.detectForVideo(video,t0);
+        detCost+=(performance.now()-t0-detCost)*.15;detectErrs=0;
         if(res&&res.landmarks&&res.landmarks[0]){
           evaluatePose(res.landmarks[0],res.worldLandmarks&&res.worldLandmarks[0],w,h);
-        }else{
+        }else if(Date.now()-poseAt>HOLD_MS){ // 只是一瞬间没认出来就先保持原样
+          shown=null;clasped=false;
           checkCalTimeout(Date.now());
           updateAdaptiveGuide(null,w,h);
           octx.clearRect(0,0,w,h);drawGuide(octx,w,h);
@@ -2331,7 +2487,7 @@ const camMonitor=(()=>{
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
     const tries=[
-      {video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}},audio:false},
+      {video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false},
       {video:{facingMode:{ideal:'user'}},audio:false},
       {video:true,audio:false}
     ];
@@ -2434,7 +2590,7 @@ const camMonitor=(()=>{
     $('#camCalBar').classList.remove('show');
     btn.classList.remove('on');
     $('#btnCamLbl').textContent=tr('camBtn');
-    smoothAngle=null;smoothRawAngle=null;smoothRot=null;angBuf=[];badSince=0;phaseWarnCount=0;prevFrame=null;handPatchPrev=null;bgPatchPrev=null;handEnergyWin=[];guide.has=false;
+    smoothAngle=null;smoothRawAngle=null;smoothRot=null;angBuf=[];badSince=0;phaseWarnCount=0;prevFrame=null;handPatchPrev=null;bgPatchPrev=null;handEnergyWin=[];guide.has=false;resetTrack();
     syncCalUI();
   }
 
