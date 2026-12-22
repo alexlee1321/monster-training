@@ -1856,9 +1856,16 @@ const camMonitor=(()=>{
   }
 
   // 模型只下载一次并存进浏览器（下次秒开）；网速慢没关系，超过 20 秒完全没有数据才放弃
-  async function getModel(url){
-    let store=null;
-    try{store=await caches.open('kmtc-pose-v1');const hit=await store.match(url);if(hit)return new Uint8Array(await hit.arrayBuffer());}catch(e){}
+  async function getModel(urls){
+    let store=null,err=null;
+    try{
+      store=await caches.open('kmtc-pose-v1');
+      for(const u of urls){const hit=await store.match(u);if(hit)return new Uint8Array(await hit.arrayBuffer());}
+    }catch(e){}
+    for(const u of urls){try{return await download(u,store);}catch(e){err=e;}}
+    throw err;
+  }
+  async function download(url,store){
     const ac=new AbortController();let tm=setTimeout(()=>ac.abort(),20000);
     try{
       const res=await fetch(url,{signal:ac.signal});if(!res.ok)throw new Error('http '+res.status);
@@ -1872,6 +1879,7 @@ const camMonitor=(()=>{
       }
       const buf=new Uint8Array(got);let o=0;for(const q of parts){buf.set(q,o);o+=q.length;}
       if(store)try{await store.put(url,new Response(buf.slice()));}catch(e){}
+      if(active&&mode==='loading'&&!errEl.classList.contains('show'))setStatus(tr('camInit'),'idle');
       return buf;
     }finally{clearTimeout(tm);}
   }
@@ -1884,14 +1892,16 @@ const camMonitor=(()=>{
   async function doLoad(forceCpu){
     if(landmarker&&!forceCpu){mode='ai';return true;}
     if(forceCpu&&landmarker){try{landmarker.close();}catch(e){}landmarker=null;}
+    // 先用本网站自己的 pose/ 文件夹，外部来源只当备援
     const cdns=[
+      new URL('pose',document.baseURI).href,
       'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
       'https://unpkg.com/@mediapipe/tasks-vision@0.10.14'
     ];
     // 优先加载精度更高的 Full 模型（近距上身肘腕点位显著更稳），超时或失败自动降级 Lite 模型
     const models=[
-      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
-      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+      [new URL('pose/pose_landmarker_full.task',document.baseURI).href,'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'],
+      [new URL('pose/pose_landmarker_lite.task',document.baseURI).href,'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task']
     ];
     const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
     const bufs={};
@@ -1899,9 +1909,9 @@ const camMonitor=(()=>{
       try{
         const mod=await withTimeout(import(base+'/vision_bundle.mjs'),15000);
         const vision=await withTimeout(mod.FilesetResolver.forVisionTasks(base+'/wasm'),15000);
-        for(const modelUrl of models){
+        for(const urls of models){
           try{
-            const buf=bufs[modelUrl]||(bufs[modelUrl]=await getModel(modelUrl));
+            const buf=bufs[urls[0]]||(bufs[urls[0]]=await getModel(urls));
             const mk=del=>withTimeout(mod.PoseLandmarker.createFromOptions(vision,{
               baseOptions:{modelAssetBuffer:buf.slice(),delegate:del},
               runningMode:'VIDEO',numPoses:1,
