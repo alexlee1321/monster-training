@@ -431,7 +431,7 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
 /* ---------- 小游戏面板（保持原窗口大小，不放大） ---------- */
 .game-panel{
   position:fixed;right:max(18px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 72px);
-  z-index:45;width:460px;max-width:calc(100vw - 24px);padding:12px;display:none;
+  z-index:56;width:460px;max-width:calc(100vw - 24px);padding:12px;display:none;
   transform-origin:top right;background:linear-gradient(145deg,rgba(26,22,74,.95),rgba(10,12,38,.96));
   border-color:rgba(120,230,255,.45);box-shadow:0 24px 64px rgba(0,0,0,.6),0 0 30px rgba(56,214,255,.22);
 }
@@ -610,6 +610,8 @@ button.coach-name:active{transform:translateX(-50%) scale(.95)}
   .stat{padding:4px 3px}.stat b{font-size:14px}.stat span{font-size:9.5px;letter-spacing:-.1px}
   .badge{padding:5px 3px;gap:3px}.badge span{font-size:15px}.badge b{font-size:10px;letter-spacing:-.2px}
 }
+@media (orientation:landscape) and (min-width:901px) and (max-width:1060px) and (min-height:540px){.badges{gap:4px}.badge{padding:5px 1px;gap:2px}.badge span{font-size:13px}.badge b{font-size:9.5px;letter-spacing:-.35px}}
+@media(max-width:400px){.logo{display:none}}
 .stage.cam-on button.coach-name{font-size:9.5px;padding:5px 6px;bottom:5px;letter-spacing:-.2px;max-width:98%}
 </style>
 </head>
@@ -973,16 +975,16 @@ const I18N={
     doneAllText:'{kid}太厉害了！{boss}被打败啦！{check}',doneAllCheck:'快去打卡吧～',
     doneProjText:'{line} {boss}已经掉了 {dmg}% 的血！先休息 3～5 分钟、喝口水，再打下一关吧。',
     goCheck:'📅 马上打卡',goNextProj:'▶ 去做项目 {n}',restThenStart:'休息好了就点「开始」！',
-    voiceReadyReps:'{kid}，双手握住，跟着我数，每组{r}下',
+    voiceReadyReps:'{kid}，双手握住，弯一弯再伸直，跟着我数，每组{r}下',voiceReadyRot:'{kid}，双手握住，一起转过去再转回来，跟着我数，每组{r}下',
     voiceReady:'{kid}，准备好了吗？{name}，马上开始！',
     voiceStr1:'第1组，左臂伸直，坚持{t}',voiceStrN:'第{g}组，伸直',
     voiceBent:'弯曲',voiceSetGo:'第{g}组，开始',
     voiceRest1:'太棒了！完成{g}组，休息{t}',voiceRest2:'完成第{g}组，休息{t}',
     voiceLastRep:'{n}，最后一下！',
     voice1m:'还剩一分钟，加油！',voice30s:'还剩30秒，坚持住！',voice10s:'最后10秒！',voice5sRest:'准备，马上开始',
-    voiceAllDone:'太棒了！今天的训练全部完成！{kid}是真正的屠龙大师！记得去打卡哦',
+    voiceAllDone:'太棒了！今天的训练全部完成！{kid}打败了{boss}！记得去打卡哦',
     voiceProjDone:'{name}，完成！你太厉害了！',
-    canPlayRest:' 可以玩一局 🚀',
+    canPlayRest:' 可以玩一局 🎮',
     calNeedDate:'家长请在设置里填写打卡日期',
     calTomorrow:'🌟 明天（{d}）开始打卡！今天可以先练习一下～',
     calFutureStart:'🌟 {d} 开始打卡',
@@ -1014,6 +1016,7 @@ const I18N={
     camGoodBent:'✅ 左臂弯曲很到位！({a}°)',
     camGoodFlex:'✅ 双手握紧伸屈很标准！(幅度 {sp}°)',
     camGoodRot:'✅ 双手旋转节奏很到位！(转幅 {rot}°)',
+    camGoRot:'🔄 双手一起转，让指针碰到亮区！',
     camWarnStr:'⚠️ 左臂再伸直一点 ({a}° / 目标≥{t}°)',
     camWarnHang:'⚠️ 左臂垂在身侧了，请往前或抬起伸直！',
     camWarnBent:'⚠️ 左臂再弯起来一点 ({a}° / 目标≤{t}°)',
@@ -1022,7 +1025,7 @@ const I18N={
     camWarnRange:'⚠️ 伸屈幅度太小 ({sp}°)，跟着节拍弯和伸！',
     camWarnFlexBent:'⚠️ 弯得还不够深 (最弯 {min}°)，再往胸口拉近！',
     camWarnFlexStr:'⚠️ 伸得还不够直 (最直 {max}°)，再往前推直！',
-    camWarnRot:'⚠️ 没检测到足够旋转 ({rot}°)，请转动前臂手腕！',
+    camWarnRot:'⚠️ 再多转一点，让指针碰到亮区！',
     camWarnOut:'⚠️ 没看清手臂，坐正或稍微退后一点',
     camOutR:'👉 往右边挪一点点',camOutL:'👈 往左边挪一点点',camOutB:'👆 手臂抬高一点，或坐远一点',camOutFar:'↔️ 太近啦，坐远一点点',camOutHid:'👀 手臂被挡住了，露出来给我看',
     camLoading:'📷 正在下载动作识别 {p}%（只有第一次）',
@@ -1166,7 +1169,7 @@ const I18N={
     doneAllText:'Way to go, {kid}! The {boss} is defeated! {check}',doneAllCheck:'Time to check in!',
     doneProjText:'{line} The {boss} lost {dmg}% HP! Rest 3–5 mins, drink water, then hit the next task.',
     goCheck:'📅 Check In Now',goNextProj:'▶ Start Task {n}',restThenStart:'Tap Start when you\'re ready!',
-    voiceReadyReps:'{kid}, clasp both hands together and count with me, {r} reps per set!',
+    voiceReadyReps:'{kid}, clasp both hands, bend and stretch, and count with me, {r} reps per set!',voiceReadyRot:'{kid}, clasp both hands, turn them over and back, and count with me, {r} reps per set!',
     voiceReady:'{kid}, ready? {name} starts now!',
     voiceStr1:'Set 1, straighten your left arm for {t}',voiceStrN:'Set {g}, straighten',
     voiceBent:'Bend arm',voiceSetGo:'Set {g}, go!',
@@ -1207,6 +1210,7 @@ const I18N={
     camGoodBent:'✅ Great elbow bend! ({a}°)',
     camGoodFlex:'✅ Great clasped bend & extend! (Span {sp}°)',
     camGoodRot:'✅ Great forearm rotation! (Spin {rot}°)',
+    camGoRot:'🔄 Turn both hands until the needle hits the bright zone!',
     camWarnStr:'⚠️ Straighten left arm more ({a}° / ≥{t}°)',
     camWarnHang:'⚠️ Arm hanging down—lift or reach forward straight!',
     camWarnBent:'⚠️ Bend left arm more ({a}° / ≤{t}°)',
@@ -1215,7 +1219,7 @@ const I18N={
     camWarnRange:'⚠️ Movement too small ({sp}°)—bend & extend!',
     camWarnFlexBent:'⚠️ Bend deeper (min {min}°)—pull toward chest!',
     camWarnFlexStr:'⚠️ Extend straighter (max {max}°)—push forward!',
-    camWarnRot:'⚠️ Rotate forearms more ({rot}°)—turn back & forth!',
+    camWarnRot:'⚠️ Turn a bit more—reach the bright zone!',
     camWarnOut:'⚠️ Arm out of frame—sit centered',
     camOutR:'👉 Move a little to your right',camOutL:'👈 Move a little to your left',camOutB:'👆 Lift your arm or sit back a bit',camOutFar:'↔️ Too close—sit back a little',camOutHid:'👀 Your arm is hidden—show me!',
     camLoading:'📷 Downloading motion tracker {p}% (first time only)',
@@ -1508,7 +1512,7 @@ function start(){
   const fresh=p.remain==null||p.remain>=c.dur*1000;
   endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;lastBeat=-1;lastTickAt=Date.now();phaseStartedAt=Date.now();
   camMonitor.resetPhase();
-  if(fresh)announce(c);else{speak(tr('resumeVoice'));sfx('go');}
+  if(fresh)announce(c);else{speak(tr('resumeVoice'));sfx('go');syncBubble();}
   requestWake();render();
 }
 function pause(silent){
@@ -1565,7 +1569,7 @@ function cues(c,sec){
 }
 function announce(c){
   if(!c)return;let t='';const P=S['p'+(day.cur+1)],pName=projDisp(day.cur);
-  if(c.kind==='ready')t=P.reps?tr('voiceReadyReps',{kid:kidDisp(),r:P.reps}):tr('voiceReady',{kid:kidDisp(),name:pName});
+  if(c.kind==='ready')t=P.reps?tr(day.cur===2?'voiceReadyRot':'voiceReadyReps',{kid:kidDisp(),r:P.reps}):tr('voiceReady',{kid:kidDisp(),name:pName});
   else if(c.pose==='straight')t=c.group===1?tr('voiceStr1',{t:durText(c.dur)}):tr('voiceStrN',{g:c.group});
   else if(c.pose==='bent')t=tr('voiceBent');
   else if(c.reps)t=tr('voiceSetGo',{g:c.group});
@@ -1610,6 +1614,38 @@ function skip(){
   toast(tr('skipToast'));
 }
 
+/* ================= 转动仪表：半圆刻度 + 指针，两侧亮区 = 要转到的位置（不显示角度数字） ================= */
+// a：现在的转动角（0=正中，正数=往画面右边倒）；T：转到多少算到位；hit：[左边到过,右边到过]；half：0=该转过去 1=该转回来 null=不提示；sides：[显示左,显示右]
+function drawTurnGauge(ctx,x,y,r,o){
+  const M=82,D=Math.PI/180,A=d=>(d-90)*D,a=clamp(o.a,-M,M),lw=Math.max(5,r*.17),pu=.5+.5*Math.sin(Date.now()/170),sd=o.sides||[true,true];
+  const lo=sd[0]?-M:-10,hi=sd[1]?M:10,arc=(f,t,w,c)=>{ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();ctx.arc(x,y,r,A(Math.min(f,t)),A(Math.max(f,t)));ctx.stroke();};
+  ctx.save();ctx.globalAlpha=o.dim?.55:1;ctx.lineCap='round';ctx.shadowBlur=0;
+  arc(lo,hi,lw+5,'rgba(10,12,40,.78)');arc(lo,hi,lw,'rgba(255,255,255,.3)');
+  [-1,1].forEach((g,i)=>{
+    if(!sd[i])return;const on=o.hit[i],now=a*g>=o.T;
+    if(!on&&o.half===0)arc(g*o.T,g*M,lw+4+3*pu,`rgba(255,214,80,${.25+.4*pu})`);
+    arc(g*o.T,g*M,now?lw+3:lw,on?'#3df08c':'#ffb63d');
+    const m=A(g*(o.T+M)/2),q=r+lw*.5+Math.max(9,r*.2),px=x+Math.cos(m)*q,py=y+Math.sin(m)*q,z=Math.max(5,r*.12);
+    ctx.lineWidth=Math.max(3,r*.075);ctx.lineJoin='round';
+    const mark=c=>{ctx.strokeStyle=c;ctx.beginPath();
+      if(on){ctx.moveTo(px-z,py);ctx.lineTo(px-z*.2,py+z*.8);ctx.lineTo(px+z,py-z*.8);}
+      else{const t=m+g*Math.PI/2,c1=Math.cos(t)*z,s1=Math.sin(t)*z;ctx.moveTo(px-c1*.7-s1*.9,py-s1*.7+c1*.9);ctx.lineTo(px+c1,py+s1);ctx.lineTo(px-c1*.7+s1*.9,py-s1*.7-c1*.9);ctx.closePath();ctx.fillStyle=c;ctx.fill();}
+      ctx.stroke();};
+    ctx.save();ctx.lineWidth+=4;mark('rgba(10,12,40,.78)');ctx.restore();mark(on?'#7dffb8':'#ffd766');
+  });
+  if(!o.dim&&Math.abs(a)>3)arc(0,a,lw*.5,'#5fe9ff');
+  // 正中刻度：该转回来时闪亮
+  const c=A(0),mid=o.half===1;ctx.lineWidth=mid?5+2*pu:3;ctx.strokeStyle=mid?`rgba(125,240,255,${.65+.35*pu})`:'rgba(255,255,255,.85)';
+  ctx.beginPath();ctx.moveTo(x+Math.cos(c)*(r-lw*.8),y+Math.sin(c)*(r-lw*.8));ctx.lineTo(x+Math.cos(c)*(r+lw*.8),y+Math.sin(c)*(r+lw*.8));ctx.stroke();
+  // 指针
+  if(!o.dim){
+    const n=A(a),cx=Math.cos(n),sy=Math.sin(n);
+    for(const[w,k]of[[Math.max(8,r*.17),'rgba(10,12,40,.8)'],[Math.max(4,r*.09),'#fff']]){ctx.lineWidth=w;ctx.strokeStyle=k;ctx.beginPath();ctx.moveTo(x+cx*r*.34,y+sy*r*.34);ctx.lineTo(x+cx*(r-lw*.2),y+sy*(r-lw*.2));ctx.stroke();}
+    ctx.fillStyle=Math.abs(a)>=o.T?'#3df08c':'#fff';ctx.strokeStyle='rgba(10,12,40,.85)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x+cx*r,y+sy*r,lw*.72,0,7);ctx.fill();ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /* ================= iPad 摄像头动作监测（左臂优先，支持 40cm 桌面姿态） ================= */
 const camMonitor=(()=>{
   const video=$('#camVideo'),ov=$('#camOverlay'),octx=ov.getContext('2d');
@@ -1620,6 +1656,8 @@ const camMonitor=(()=>{
   let angBuf=[],calTask=null;
   // 防抖稳定层：骨骼点滤波、短暂遮挡保持、身体晃动判断、画面跟随
   const HOLD_MS=800;
+  // 项目3：双手一起转了多少（以两只手腕的连线为主，拇指方向为辅）
+  let tilt=0,tiltBase=0,tiltOff=null,tiltWin=[],tiltAt=0,turnHit=[false,false],turnRep=-1,dial={x:.5,y:.66,r:0,seen:0};
   let filt={},seen={},prevMid=null,bodyW=0,frameAt=0,poseAt=0,wiggle=0,moving=false,movingSince=0;
   let clasped=false,claspAt=0,claspOff=null,poseOk=false,shown=null,pend=null,goodMs=0,roiAt=0,panX=.5,panY=.5,detCost=30;
   let badSince=0,lastVoiceAt=0,phaseWarnCount=0;
@@ -1635,17 +1673,17 @@ const camMonitor=(()=>{
   let prevFrame=null,motionWin=[];
 
   const PRESETS={
-    relaxed:{straight:135,bent:105,flexRange:24,flexTol:18,claspRatio:0.78,rotDeg:14,roiEnergy:5.2},
-    standard:{straight:148,bent:88,flexRange:34,flexTol:12,claspRatio:0.64,rotDeg:20,roiEnergy:6.5},
-    strict:{straight:160,bent:72,flexRange:44,flexTol:8,claspRatio:0.54,rotDeg:28,roiEnergy:8.0}
+    relaxed:{straight:135,bent:105,flexRange:24,flexTol:18,claspRatio:0.78,rotDeg:14,turn:24,roiEnergy:5.2},
+    standard:{straight:148,bent:88,flexRange:34,flexTol:12,claspRatio:0.64,rotDeg:20,turn:34,roiEnergy:6.5},
+    strict:{straight:160,bent:72,flexRange:44,flexTol:8,claspRatio:0.54,rotDeg:28,turn:46,roiEnergy:8.0}
   };
   const cfg=()=>PRESETS[S.camSens]||PRESETS.standard;
 
   function resetPhase(){
     badSince=0;phaseWarnCount=0;angleWin=[];rotWin=[];motionWin=[];handEnergyWin=[];handPatchPrev=null;bgPatchPrev=null;smoothRot=null;angBuf=[];
-    poseOk=false;shown=null;pend=null;goodMs=0;
+    poseOk=false;shown=null;pend=null;goodMs=0;tiltWin=[];turnHit=[false,false];turnRep=-1;
   }
-  function resetTrack(){filt={};seen={};prevMid=null;bodyW=0;wiggle=0;moving=false;movingSince=0;clasped=false;claspOff=null;panX=panY=.5;video.style.objectPosition='';}
+  function resetTrack(){filt={};seen={};prevMid=null;bodyW=0;wiggle=0;moving=false;movingSince=0;clasped=false;claspOff=null;tilt=tiltBase=0;tiltOff=null;tiltWin=[];tiltAt=0;dial={x:.5,y:.66,r:0,seen:0};panX=panY=.5;video.style.objectPosition='';}
 
   // 自适应低通滤波：手不动时压住抖动，手动得快时几乎不延迟
   function euro(key,v,dt,min,beta){
@@ -1687,7 +1725,7 @@ const camMonitor=(()=>{
   }
   // 双手合握时常会互相挡住：刚刚还握着，就让看不清的那只手跟着看得清的那只手
   function mendClasp(lm,wrI,oWrI,now){
-    const p=lm[wrI],q=lm[oWrI];if(!clasped||!claspOff||now-claspAt>2500)return;
+    const p=lm[wrI],q=lm[oWrI];if(!clasped||!claspOff||now-claspAt>(day.cur===2?4000:2500))return;
     const bad=z=>z.lost||z.held;
     if(bad(q)&&!bad(p))lm[oWrI]={x:p.x-claspOff.x,y:p.y-claspOff.y,z:p.z,visibility:.5,held:true};
     else if(bad(p)&&!bad(q))lm[wrI]={x:q.x+claspOff.x,y:q.y+claspOff.y,z:q.z,visibility:.5,held:true};
@@ -2071,6 +2109,21 @@ const camMonitor=(()=>{
     return clamp(palm*0.65+wristTilt*0.55+foreRoll*0.25,-95,95);
   }
 
+  // 双手握着一起转：直接量画面里两只手腕连线歪了多少（相对肩膀，身体歪不算）；
+  // 一只手被挡住时，改用看得见的那只手的拇指方向接着算。返回 null = 这一刻看不出来
+  const wrapDeg=d=>((d+540)%360)-180;
+  function measureTurn(lm,bodyPx,vw,vh){
+    const a=lm[15],b=lm[16],sL=lm[11],sR=lm[12],ok=z=>z&&!z.lost&&!z.held;
+    const lean=ok(sL)&&ok(sR)?clamp(Math.atan2((sL.y-sR.y)*vh,Math.abs(sL.x-sR.x)*vw)*57.3,-30,30):0;
+    let th=null,cw=0,ph=null,hx=0,hy=0;
+    if(ok(a)&&ok(b)){const dx=(a.x-b.x)*vw,dy=(a.y-b.y)*vh;cw=clamp((Math.hypot(dx,dy)/bodyPx-.07)/.13,0,1);th=Math.atan2(dy,dx)*57.3;}
+    [[a,17],[b,18]].forEach(([w,i])=>{if(!ok(w))return;const p=lm[i],q=lm[i+4],x=lm[i+2];if(!p||!q||!x||(q.visibility??1)<.3)return;hx+=(q.x+x.x-2*p.x)*vw;hy+=(q.y+x.y-2*p.y)*vh;});
+    if(Math.hypot(hx,hy)>bodyPx*.06)ph=Math.atan2(hx,-hy)*57.3;
+    if(cw>.6&&ph!=null){const d=wrapDeg(ph-th);tiltOff=tiltOff==null?d:wrapDeg(tiltOff+wrapDeg(d-tiltOff)*.06);}
+    const v=ph!=null&&tiltOff!=null?wrapDeg(ph-tiltOff):null;
+    if(cw>.25)return wrapDeg((v!=null?th+wrapDeg(v-th)*(1-cw)*.6:th)-lean);
+    return v!=null?wrapDeg(v-lean):null;
+  }
   // 采样双手握持区局部 28×28 画面纹理变化，并扣除肩胸背景块整体晃动，辅助验证真实手腕转动
   function sampleHandRoiEnergy(pWr,oWr,shW,pSh,oSh){
     try{
@@ -2119,6 +2172,7 @@ const camMonitor=(()=>{
     const otherArmVis=vis(oSh)&&vis(oEl)&&vis(oWr);
     const otherWrVis=vis(oWr);
     const armHeld=armVisible&&(pSh.held||pEl.held||pWr.held);
+    const armOK=day.cur===2?vis(pSh)&&vis(pWr):armVisible; // 转手只要看得到肩膀和手，手肘出画面没关系
     followPan(lm2d,w,h,dt);
     const xf=coverXf(w,h);
     updateAdaptiveGuide(lm2d,w,h,xf);
@@ -2164,9 +2218,9 @@ const camMonitor=(()=>{
     const vw=video.videoWidth||640,vh=video.videoHeight||480;
     const shW=(pSh&&oSh)?(Math.hypot(pSh.x-oSh.x,pSh.y-oSh.y)||0.24):0.24;
     const shWPx=(pSh&&oSh)?(Math.hypot((pSh.x-oSh.x)*vw,(pSh.y-oSh.y)*vh)||(vw*0.24)):(vw*0.24);
-    const wrDistPx=(armVisible&&otherWrVis)?Math.hypot((pWr.x-oWr.x)*vw,(pWr.y-oWr.y)*vh):9999;
+    const wrDistPx=(armOK&&otherWrVis)?Math.hypot((pWr.x-oWr.x)*vw,(pWr.y-oWr.y)*vh):9999;
     // 已经握住后放宽一点才算分开，避免在临界距离来回跳
-    const bodyPx=Math.max(shWPx,bodyW*vw*.85),handsClasped=armVisible&&otherWrVis&&(wrDistPx/bodyPx<=pr.claspRatio*(clasped?1.22:1));
+    const bodyPx=Math.max(shWPx,bodyW*vw*.85),handsClasped=armOK&&otherWrVis&&(wrDistPx/bodyPx<=pr.claspRatio*(clasped?1.22:1));
     clasped=handsClasped;
     if(handsClasped&&!pWr.held&&!oWr.held){claspAt=now;claspOff={x:pWr.x-oWr.x,y:pWr.y-oWr.y};}
 
@@ -2180,18 +2234,33 @@ const camMonitor=(()=>{
     const flexMax=aVals.length?Math.round(pctl(aVals,.96)):ang;
     const flexSpan=aVals.length>=3?Math.round(flexMax-flexMin):0;
 
-    let rotCur=0,rotSwing=0,roiAvg=0;
-    if(projIdx===2&&armVisible){
+    let rotSwing=0,roiAvg=0,turnSwing=0,turnA=0;
+    if(projIdx===2&&armOK){
       const rawRot=computeRotationDeg(lm2d,lm3d,isLeft);
       smoothRot=smoothRot==null?rawRot:smoothRot+(rawRot-smoothRot)*(1-Math.exp(-dt/.24));
-      rotCur=Math.round(smoothRot);
-      if(!moving&&!armHeld)rotWin.push({t:now,r:smoothRot}); // 身体在晃时不当成转手腕
+      if(!moving&&!pSh.held&&!pWr.held)rotWin.push({t:now,r:smoothRot}); // 身体在晃时不当成转手腕
       rotWin=rotWin.filter(x=>now-x.t<=winMs);
       const rVals=rotWin.map(x=>x.r);
       rotSwing=rVals.length>=3?Math.round(pctl(rVals,.96)-pctl(rVals,.04)):0;
       if(now-roiAt>=95){roiAt=now;const eNow=sampleHandRoiEnergy(pWr,otherWrVis?oWr:null,shW,pSh,oSh);if(!moving)handEnergyWin.push({t:now,e:eNow});}
       handEnergyWin=handEnergyWin.filter(x=>now-x.t<=winMs);
       roiAvg=handEnergyWin.reduce((s,x)=>s+x.e,0)/(handEnergyWin.length||1);
+      const mt=handsClasped?measureTurn(lm2d,bodyPx,vw,vh):null;
+      if(mt!=null){
+        tilt=now-tiltAt>1200?mt:wrapDeg(tilt+wrapDeg(mt-tilt)*(1-Math.exp(-dt/.11)));tiltAt=now;
+        tiltWin.push({t:now,a:tilt});
+      }
+      tiltWin=tiltWin.filter(x=>now-x.t<=winMs);
+      // 还没开始时双手握好不动，就把那个样子当成「正中」
+      if((!running||!c||c.kind!=='work')&&mt!=null){
+        const q=tiltWin.filter(x=>now-x.t<900).map(x=>x.a);
+        if(q.length>5&&now-tiltWin[0].t>850&&Math.max(...q)-Math.min(...q)<12)tiltBase=clamp(q.reduce((s,v)=>s+v,0)/q.length,-75,75);
+      }
+      turnA=clamp(wrapDeg(tilt-tiltBase),-110,110)*(mirrored?-1:1);
+      const tv=tiltWin.map(x=>wrapDeg(x.a-tiltBase));turnSwing=tv.length>=5?pctl(tv,.96)-pctl(tv,.04):0;
+      const rep=running&&c&&c.reps?repState(c,remainOf(day.cur)).n:0;
+      if(rep!==turnRep){turnRep=rep;turnHit=[false,false];}
+      if(now-tiltAt<400){if(turnA<=-pr.turn)turnHit[0]=true;if(turnA>=pr.turn)turnHit[1]=true;}
     }
 
     // 顶部模式专属实时数据胶囊（带已校准标识）
@@ -2203,13 +2272,13 @@ const camMonitor=(()=>{
       const cl=handsClasped?`🤝${tr('camTagClasp')}`:`👐${tr('camTagApart')}`;
       angEl.textContent=`${tr('camTagFlex')} · ${cl}${calMark}`;
     }else{
-      const cl=handsClasped?`🤝${tr('camTagClasp')}`:`👐${tr('camTagApart')}`;
+      const cl=handsClasped?`🤝${tr('camTagClasp')}`:otherWrVis&&armOK?`👐${tr('camTagApart')}`:'👀';
       angEl.textContent=`🔄 · ${cl}`;
     }
 
     // 4) 动作到位评估（预览期即区分 3 个项目实时演示；训练中严格纠偏与语音提醒）
     let state='idle',msg='',voiceKey=null,skipStat=false;
-    const outDir=armVisible?'':outHint(lm2d,[shI,elI,wrI]);
+    const outDir=armOK?'':outHint(lm2d,projIdx===2?[shI,wrI]:[shI,elI,wrI]);
     const grace=now-phaseStartedAt<2600;
     const elapsedPhase=now-phaseStartedAt;
 
@@ -2217,21 +2286,21 @@ const camMonitor=(()=>{
     else if(c.kind==='rest'){state='idle';msg=tr('camRest');badSince=0;}
     else if(!running||c.kind==='ready'){
       badSince=0;
-      if(!armVisible){state='idle';msg=outMsg(outDir);}
+      if(!armOK){state='idle';msg=outMsg(outDir);}
       else if(projIdx===0){
         const hanging=isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI);
         const stTxt=hanging?tr('camPoseHang'):smoothAngle>=pr.straight?tr('camPoseStr'):smoothAngle<=pr.bent?tr('camPoseBent'):tr('camPoseMid');
         state=hanging?'warn':'good';msg=tr('camReadyPreview',{a:ang,st:stTxt});
       }else if(projIdx===1){
         state=handsClasped?'good':'warn';
-        msg=tr('camReadyPreview2',{clasp:handsClasped?tr('camClaspOk'):tr('camClaspNo'),a:ang,sp:flexSpan});
+        msg=tr('camReadyPreview2',{clasp:handsClasped?tr('camClaspOk'):tr('camClaspNo'),a:ang,sp:flexSpan});if(!handsClasped)msg=msg.replace('✅','👐');
       }else{
         state=handsClasped?'good':'warn';
-        msg=tr('camReadyPreview3',{clasp:handsClasped?tr('camClaspOk'):tr('camClaspNo'),rot:rotSwing});
+        msg=tr('camReadyPreview3',{clasp:handsClasped?tr('camClaspOk'):tr('camClaspNo'),rot:rotSwing});if(!handsClasped)msg=msg.replace('✅','👐');
       }
     }else{
       // 正在进行康复训练！
-      if(!armVisible){
+      if(!armOK){
         state='warn';msg=outMsg(outDir);voiceKey='camVoiceOut';
       }else if(c.pose==='straight'){
         if(isArmHanging(lm2d,lm3d,shI,elI,wrI,oShI)){state='warn';msg=tr('camWarnHang');voiceKey='camVoiceHang';}
@@ -2249,16 +2318,16 @@ const camMonitor=(()=>{
         else if(elapsedPhase>winMs&&flexMax<pr.straight-tol){state='warn';msg=tr('camWarnFlexStr',{max:flexMax});voiceKey='camVoiceFlexStr';}
         else{state='good';msg=tr('camGoodFlex',{sp:flexSpan});}
       }else if(c.pose==='rotate'){
-        const rotOk=rotSwing>=pr.rotDeg||(rotSwing>=pr.rotDeg*.62&&roiAvg>=pr.roiEnergy);
+        const rotOk=turnSwing>=pr.turn||rotSwing>=pr.rotDeg||(rotSwing>=pr.rotDeg*.62&&roiAvg>=pr.roiEnergy);
         if(!otherWrVis){state='warn';msg=tr('camWarnOtherHand');voiceKey='camVoiceOtherHand';}
         else if(!handsClasped){state='warn';msg=tr('camWarnClasp');voiceKey='camVoiceClasp';}
         else if(elapsedPhase>evalDelay&&!rotOk){state='warn';msg=tr('camWarnRot',{rot:rotSwing});voiceKey='camVoiceRot';}
-        else{state='good';msg=tr('camGoodRot',{rot:rotSwing});}
+        else{state='good';msg=rotOk?tr('camGoodRot',{rot:rotSwing}):tr('camGoRot');}
       }
 
       if(c.pose==='straight'||c.pose==='bent')poseOk=state==='good';
       // 身体在晃：姿势对就照样算对；不对时先请他坐稳，5 秒内不扣分、不催
-      if(state==='warn'&&armVisible&&moving){
+      if(state==='warn'&&armOK&&moving){
         const long=now-movingSince>5000;
         state=long?'warn':'idle';msg=tr('camSteady');voiceKey=long?'camVoiceSteady':null;skipStat=!long;
       }
@@ -2347,33 +2416,33 @@ const camMonitor=(()=>{
     }
 
     // 项目2 & 项目3 专属双手握持连线 / 握紧光环
-    if(isTwoHand&&armVisible&&otherWrVis){
+    if(isTwoHand&&armOK&&otherWrVis){
       const [wx1,wy1]=pt(pWr),[wx2,wy2]=pt(oWr);
       const mx=(wx1+wx2)/2,my=(wy1+wy2)/2;
       octx.save();
       if(handsClasped){
         // 握紧光圈
         octx.strokeStyle='#5cf29a';octx.lineWidth=2.5;octx.shadowColor='#5cf29a';octx.shadowBlur=10;
-        octx.beginPath();octx.arc(mx,my,projIdx===2?22:15,0,Math.PI*2);octx.stroke();
-        // 项目3：在握紧的双手中心绘制实时旋转角度指针盘！
-        if(projIdx===2){
-          const rad=rotCur*Math.PI/180;
-          octx.shadowBlur=0;
-          octx.strokeStyle='rgba(255,224,102,.92)';octx.lineWidth=3;
-          octx.beginPath();octx.arc(mx,my,22,-Math.PI/2,rad-Math.PI/2,rad<0);octx.stroke();
-          octx.strokeStyle='#fff';octx.lineWidth=2.2;
-          octx.beginPath();octx.moveTo(mx-Math.cos(rad)*16,my-Math.sin(rad)*16);octx.lineTo(mx+Math.cos(rad)*16,my+Math.sin(rad)*16);octx.stroke();
-          octx.font='900 10.5px system-ui,"Microsoft YaHei"';octx.fillStyle='#ffe066';octx.textAlign='center';
-          octx.strokeStyle='rgba(10,12,34,.88)';octx.lineWidth=3;
-          const rl='↻';
-          octx.strokeText(rl,mx,my-27);octx.fillText(rl,mx,my-27);
-        }
+        if(projIdx!==2){octx.beginPath();octx.arc(mx,my,15,0,Math.PI*2);octx.stroke();}
+        else{octx.lineWidth=6;octx.beginPath();octx.moveTo(wx1,wy1);octx.lineTo(wx2,wy2);octx.stroke();}
       }else{
         // 双手分开警示虚线
         octx.strokeStyle='#ffb84d';octx.lineWidth=2.5;octx.setLineDash([5,4]);
         octx.beginPath();octx.moveTo(wx1,wy1);octx.lineTo(wx2,wy2);octx.stroke();
       }
       octx.restore();
+    }
+
+    // 项目3：跟着双手走的转动仪表（一直都在；手没看清时停在原处变淡）
+    if(projIdx===2&&!outDir&&c&&c.kind!=='rest'){
+      const see=[pWr,oWr].filter(vis),live=handsClasped&&now-tiltAt<700,m=Math.min(w,h);
+      if(see.length){
+        const q=see.map(pt),near=handsClasped||q.length<2,tx=near?q.reduce((v,z)=>v+z[0],0)/q.length/w:.5,ty=near?q.reduce((v,z)=>v+z[1],0)/q.length/h:.8; // 双手分开时退到画面下方，不挡脸
+        const k=!dial.seen||now-dial.seen>1500?1:1-Math.exp(-dt/.16);dial.x=lerp(dial.x,tx,k);dial.y=lerp(dial.y,ty,k);dial.seen=now;
+      }
+      const tr0=clamp(Math.max(bodyW*xf.sx*.5,m*.2),m*.17,m*.27);dial.r=dial.r?lerp(dial.r,tr0,1-Math.exp(-dt/.4)):tr0;
+      const R=dial.r,pad=R*1.45,rs=running&&c&&c.reps?repState(c,remainOf(day.cur)):null;
+      drawTurnGauge(octx,clamp(dial.x*w,pad,w-pad),clamp(dial.y*h,R*1.4+30,h-R*.25),R,{a:turnA,T:pr.turn,hit:turnHit,half:rs&&live?(rs.half?1:0):null,dim:!live});
     }
 
     // 出画面时的大箭头：孩子不用看字也知道往哪边挪
@@ -3184,7 +3253,8 @@ function drawCoach(t,dt){
   const K=kidItems(skinParts(curSkin().id),coach,t,bob),items=[{part:themeParts(ti).isle,bev:.16,T:[0,Math.sin(t*.9)*.12,0]},...K.items.map(i=>coach.hop>0?i:i)];
   if(pose==='flex')items.push({part:PROPS.gem,s:.26,R:M.ry(t*1.6),T:add(K.mid,[0,2.5,0]),glow:1,noShadow:true});
   if(pose==='rotate')items.push({part:PROPS.wheel,s:.3,R:M.rz(K.ang),T:add(K.mid,[0,0,1.6]),glow:1.1,noShadow:true});
-  R3.render(ctx,w,h,items,sc);drawMotes(ctx,w,h,th,t,14);
+  const prj=R3.render(ctx,w,h,items,sc);drawMotes(ctx,w,h,th,t,14);
+  if(pose==='rotate'){const q=prj(add(K.mid,[0,0,1.6])),a=-K.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*4,{a,T:45,hit:[a<=-45,false],half:rs?(rs.half?1:0):null,sides:[true,false]});}
 }
 
 /* --- 每日 Boss 战斗画面 --- */
