@@ -975,7 +975,7 @@ const I18N={
     doneAllText:'{kid}太厉害了！{boss}被打败啦！{check}',doneAllCheck:'快去打卡吧～',
     doneProjText:'{line} {boss}已经掉了 {dmg}% 的血！先休息 3～5 分钟、喝口水，再打下一关吧。',
     goCheck:'📅 马上打卡',goNextProj:'▶ 去做项目 {n}',restThenStart:'休息好了就点「开始」！',
-    voiceReadyReps:'{kid}，双手握住，弯一弯再伸直，跟着我数，每组{r}下',voiceReadyRot:'{kid}，双手握住，一起转过去再转回来，跟着我数，每组{r}下',
+    voiceReadyReps:'{kid}，双手握住，弯一弯再伸直，跟着我数，每组{r}下',voiceReadyRot:'{kid}，双手握住，左边一下、右边一下轮流转，跟着我数，每组{r}下',
     voiceReady:'{kid}，准备好了吗？{name}，马上开始！',
     voiceStr1:'第1组，左臂伸直，坚持{t}',voiceStrN:'第{g}组，伸直',
     voiceBent:'弯曲',voiceSetGo:'第{g}组，开始',
@@ -1040,7 +1040,7 @@ const I18N={
     camVoiceRange:['动作幅度可以再大一点哦，慢慢弯再慢慢伸直！','加油，跟着节拍把手臂弯起来再伸直！'],
     camVoiceFlexBent:['弯曲的时候再往胸口多弯一点哦！','双手握紧，再往怀里弯深一点！'],
     camVoiceFlexStr:['伸直的时候再往前多推直一点哦！','加油，双手一起把胳膊再伸直一点！'],
-    camVoiceRot:['双手握紧慢慢转动前臂和手腕哦，转过去再转回来！','加油，手腕和前臂要像方向盘一样转起来哦！'],
+    camVoiceRot:['双手握紧慢慢转动前臂和手腕哦，左右轮流转！','加油，手腕和前臂要像方向盘一样转起来哦！'],
     camVoiceOut:['摄像头没看清左胳膊哦，坐正一点对着屏幕！','稍微往后坐一点，让手臂完整出现在画面里哦！'],
     camVoiceOffline:['跟着教练的节奏继续坚持哦，加油！'],
     camErrHttps:'iPad / 浏览器需要通过 HTTPS 网址（如 GitHub Pages）或本机 localhost 才能开启摄像头。',
@@ -1112,7 +1112,7 @@ const I18N={
       straight:['左臂伸直，像石甲卫士一样强壮！','伸直伸直，正在给信标充能！','坚持住，你是最棒的方块勇士！','手臂直直的，像一把钻石剑 ⚔️'],
       bent:['弯起来～练出方块小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！举起能量钻石 💎'],
       flex:['双手握紧，跟着我一起数！','慢慢弯，慢慢伸直～','石甲卫士正在充能 ⚡','{boss}快顶不住啦！'],
-      rotate:['双手握紧，一起转一转！','慢慢转，不着急～','转得像红石风车一样 🌀','信标光波准备发射 ⚡'],
+      rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','转得像红石风车一样 🌀','信标光波准备发射 ⚡'],
       rest:['休息一下，喝口水 💧','甩甩手，放松一下～','太厉害了！给你点个大大的赞 👍'],
       done:['你是真正的怪兽克星！','今天又变强了一级 💪','教练和石甲卫士为你骄傲！']
     }
@@ -1169,7 +1169,7 @@ const I18N={
     doneAllText:'Way to go, {kid}! The {boss} is defeated! {check}',doneAllCheck:'Time to check in!',
     doneProjText:'{line} The {boss} lost {dmg}% HP! Rest 3–5 mins, drink water, then hit the next task.',
     goCheck:'📅 Check In Now',goNextProj:'▶ Start Task {n}',restThenStart:'Tap Start when you\'re ready!',
-    voiceReadyReps:'{kid}, clasp both hands, bend and stretch, and count with me, {r} reps per set!',voiceReadyRot:'{kid}, clasp both hands, turn them over and back, and count with me, {r} reps per set!',
+    voiceReadyReps:'{kid}, clasp both hands, bend and stretch, and count with me, {r} reps per set!',voiceReadyRot:'{kid}, clasp both hands, turn left, then right, taking turns, and count with me, {r} reps per set!',
     voiceReady:'{kid}, ready? {name} starts now!',
     voiceStr1:'Set 1, straighten your left arm for {t}',voiceStrN:'Set {g}, straighten',
     voiceBent:'Bend arm',voiceSetGo:'Set {g}, go!',
@@ -1234,7 +1234,7 @@ const I18N={
     camVoiceRange:['Make the movement bigger—bend and extend with the beat!','Try bending and straightening smoothly!'],
     camVoiceFlexBent:['Bend your elbows deeper toward your chest!','Pull your clasped hands closer to your chest!'],
     camVoiceFlexStr:['Push your clasped hands further out to straighten!','Stretch your arms straighter on the extend!'],
-    camVoiceRot:['Rotate your forearms and wrists smoothly—turn over and turn back!','Keep hands clasped and twist like turning a steering wheel!'],
+    camVoiceRot:['Rotate your forearms and wrists smoothly, one side, then the other!','Keep hands clasped and twist like turning a steering wheel!'],
     camVoiceOut:['I cannot see your arm clearly. Sit slightly back facing the iPad!','Move your arms into the camera view!'],
     camVoiceOffline:['Keep moving smoothly with {coach}!'],
     camErrHttps:'iPad Safari requires an HTTPS URL (like GitHub Pages) or localhost to access the camera.',
@@ -1306,7 +1306,7 @@ const I18N={
       straight:['Straighten your left arm like a Stone Guardian!','Nice and straight—charging the Beacon!','Hold strong, Block Hero!','Straight as a Diamond Sword ⚔️'],
       bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up like lifting a Diamond 💎'],
       flex:['Clasp both hands and count with me!','Slow bend, slow stretch!','Stone Guardian is charging ⚡','{boss} can\'t stop you!'],
-      rotate:['Clasp hands tight and rotate!','Smooth and steady turns!','Spin like a Redstone windmill 🌀','Beacon beam charging ⚡'],
+      rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Spin like a Redstone windmill 🌀','Beacon beam charging ⚡'],
       rest:['Take a breather & sip some water 💧','Shake your arm loose and relax!','Awesome work! Big thumbs up 👍'],
       done:['You are a true Monster Buster!','Level up! Stronger every day 💪','{coach} & the Stone Guardian are proud of you!']
     }
@@ -1615,7 +1615,8 @@ function skip(){
 }
 
 /* ================= 转动仪表：半圆刻度 + 指针，两侧亮区 = 要转到的位置（不显示角度数字） ================= */
-// a：现在的转动角（0=正中，正数=往画面右边倒）；T：转到多少算到位；hit：[左边到过,右边到过]；half：0=该转过去 1=该转回来 null=不提示；sides：[显示左,显示右]
+// a：现在的转动角（0=正中，正数=往画面右边倒）；T：转到多少算到位；hit：[左边到过,右边到过]；half：0=该转过去 1=该转回来 null=不提示；go：这一下轮到哪边（-1左 1右）；sides：[显示左,显示右]
+const turnSide=n=>n%2?-1:1; // 左右轮流：单数下往画面左边，双数下往右边（教练示范与摄像头提示共用）
 function drawTurnGauge(ctx,x,y,r,o){
   const M=82,D=Math.PI/180,A=d=>(d-90)*D,a=clamp(o.a,-M,M),lw=Math.max(5,r*.17),pu=.5+.5*Math.sin(Date.now()/170),sd=o.sides||[true,true];
   const lo=sd[0]?-M:-10,hi=sd[1]?M:10,arc=(f,t,w,c)=>{ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();ctx.arc(x,y,r,A(Math.min(f,t)),A(Math.max(f,t)));ctx.stroke();};
@@ -1623,7 +1624,7 @@ function drawTurnGauge(ctx,x,y,r,o){
   arc(lo,hi,lw+5,'rgba(10,12,40,.78)');arc(lo,hi,lw,'rgba(255,255,255,.3)');
   [-1,1].forEach((g,i)=>{
     if(!sd[i])return;const on=o.hit[i],now=a*g>=o.T;
-    if(!on&&o.half===0)arc(g*o.T,g*M,lw+4+3*pu,`rgba(255,214,80,${.25+.4*pu})`);
+    if(!on&&o.half===0&&(!o.go||o.go===g))arc(g*o.T,g*M,lw+4+3*pu,`rgba(255,214,80,${.25+.4*pu})`);
     arc(g*o.T,g*M,now?lw+3:lw,on?'#3df08c':'#ffb63d');
     const m=A(g*(o.T+M)/2),q=r+lw*.5+Math.max(9,r*.2),px=x+Math.cos(m)*q,py=y+Math.sin(m)*q,z=Math.max(5,r*.12);
     ctx.lineWidth=Math.max(3,r*.075);ctx.lineJoin='round';
@@ -2442,7 +2443,7 @@ const camMonitor=(()=>{
       }
       const tr0=clamp(Math.max(bodyW*xf.sx*.5,m*.2),m*.17,m*.27);dial.r=dial.r?lerp(dial.r,tr0,1-Math.exp(-dt/.4)):tr0;
       const R=dial.r,pad=R*1.45,rs=running&&c&&c.reps?repState(c,remainOf(day.cur)):null;
-      drawTurnGauge(octx,clamp(dial.x*w,pad,w-pad),clamp(dial.y*h,R*1.4+30,h-R*.25),R,{a:turnA,T:pr.turn,hit:turnHit,half:rs&&live?(rs.half?1:0):null,dim:!live});
+      drawTurnGauge(octx,clamp(dial.x*w,pad,w-pad),clamp(dial.y*h,R*1.4+30,h-R*.25),R,{a:turnA,T:pr.turn,hit:turnHit,half:rs&&live?(rs.half?1:0):null,go:rs?turnSide(rs.n):0,dim:!live});
     }
 
     // 出画面时的大箭头：孩子不用看字也知道往哪边挪
@@ -2991,13 +2992,13 @@ function armIK(sh,tg,pole){
   return{Ru:limb(sub3(e,sh)),e,Rf:limb(sub3(hand,e)),hand};
 }
 /* 返回 [左手, 右手, 肘朝向(左,右同式), 道具] */
-function kidPose(pose,t,f){
+function kidPose(pose,t,f,g=1){
   const y=SH_Y;
   switch(pose){
     case'straight':return[[4.1,y,8.7],[-4.1,y,8.7],[0,-1,.1]];
     case'bent':return[[4.1,y+4.75,4],[-4.1,y+4.75,4],[0,-.7,1]];
     case'flex':{const k=.5-.5*Math.cos(2*Math.PI*f);return[[.95,y-.2+k*.7,7.6-k*3],[-.95,y-.2+k*.7,7.6-k*3],[.8,-1,0]];}
-    case'rotate':{const a=1.3*Math.sin(Math.PI*f),c=Math.cos(a)*1.05,s=Math.sin(a)*1.05;return[[c,y-.2+s,7.5],[-c,y-.2-s,7.5],[.5,-1,0]];}
+    case'rotate':{const a=1.3*Math.sin(Math.PI*f)*g,c=Math.cos(a)*1.05,s=Math.sin(a)*1.05;return[[c,y-.2+s,7.5],[-c,y-.2-s,7.5],[.5,-1,0]];}
     case'cheer':{const w=Math.sin(t*7);return[[7+w*.8,y+6.6,1.4],[-7+w*.8,y+6.6,1.4],[1,-.3,0]];}
     case'rest':{const w=Math.sin(t*2)*.8;return[[5.4,y-8.2,.8+w],[-5.4,y-8.2,.8-w],[.4,0,-1]];}
     default:return[[5.3,y-8.4,.9],[-5.3,y-8.4,.9],[.4,0,-1]];
@@ -3240,11 +3241,12 @@ function fit(cv){
 const ccv=$('#coachCanvas');const coach={l:[5.3,.4,.9],r:[-5.3,.4,.9],p:[.4,0,-1],hop:0};
 function coachPose(){
   const c=curPh(),pose=!c?'cheer':c.kind==='ready'?'down':c.kind==='rest'?'rest':c.pose;
-  return[pose,c&&c.reps&&running?repState(c,remainOf(day.cur)).f:0];
+  const rs=c&&c.reps&&running?repState(c,remainOf(day.cur)):null;
+  return[pose,rs?rs.f:0,rs?-turnSide(rs.n):1];
 }
 function drawCoach(t,dt){
   const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];
-  const[pose,fr]=coachPose(),[l,r,p]=kidPose(pose,t,fr),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
+  const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
   coach.hop=Math.max(0,coach.hop-dt*1.8);
   const bob=Math.sin(t*2.2)*.12+(pose==='cheer'?Math.abs(Math.sin(t*7))*1:0)+Math.sin((1-coach.hop)*Math.PI)*(coach.hop>0?2.4:0),work=pose==='straight'||pose==='bent'||pose==='flex'||pose==='rotate';
@@ -3254,7 +3256,7 @@ function drawCoach(t,dt){
   if(pose==='flex')items.push({part:PROPS.gem,s:.26,R:M.ry(t*1.6),T:add(K.mid,[0,2.5,0]),glow:1,noShadow:true});
   if(pose==='rotate')items.push({part:PROPS.wheel,s:.3,R:M.rz(K.ang),T:add(K.mid,[0,0,1.6]),glow:1.1,noShadow:true});
   const prj=R3.render(ctx,w,h,items,sc);drawMotes(ctx,w,h,th,t,14);
-  if(pose==='rotate'){const q=prj(add(K.mid,[0,0,1.6])),a=-K.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*4,{a,T:45,hit:[a<=-45,false],half:rs?(rs.half?1:0):null,sides:[true,false]});}
+  if(pose==='rotate'){const q=prj(add(K.mid,[0,0,1.6])),a=-K.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*4,{a,T:45,hit:[a<=-45,a>=45],half:rs?(rs.half?1:0):null,go:rs?turnSide(rs.n):0});}
 }
 
 /* --- 每日 Boss 战斗画面 --- */
