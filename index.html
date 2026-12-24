@@ -1528,6 +1528,7 @@ let autoPaused=false;
 function onHide(){if(running){pause(true);autoPaused=true;}game.hide();}
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){onHide();return;}
+  rollDay();
   camMonitor.onVisible();
   if(autoPaused){autoPaused=false;toast(tr('autoPauseToast'));coachSay(tr('welcomeBack'));speak(tr('autoPauseVoice'));}
 });
@@ -4302,6 +4303,7 @@ function applySkip(){
   $('#controls').classList.toggle('no-skip',!S.showSkip);
 }
 $('#btnStart').onclick=async()=>{
+  if(rollDay())return;
   const c=curPh();
   if(!c&&day.cur===0){const n=setsDone(0);if(await ask(tr('moreAsk',{n,g:n+1}),tr('moreOk'),tr('againCancel')))p1More();return;}
   if(!c){if(await ask(tr('againAsk'),tr('againOk'),tr('againCancel')))resetProj(day.cur);return;}
@@ -4397,11 +4399,13 @@ document.querySelectorAll('.tilt').forEach(el=>{
 })();
 
 /* ================= 跨天检测与启动 ================= */
-setInterval(()=>{
-  const k=dkey(new Date());
-  if(k!==TODAY&&!running){TODAY=k;day=newDay();saveDay();battle.dead=false;battle.disp=null;blocksKey='';applyLang();dispatchEvent(new Event('newday'));}
-  else if(p1SkipOldRest())render();
-},30000);
+// 到了新的一天：所有项目从头开始（组数只在当天累计）。亮屏、按「开始」和每 30 秒都会检查
+function rollDay(){
+  const k=dkey(new Date());if(k===TODAY||running)return false;
+  TODAY=k;day=newDay();saveDay();autoPaused=false;battle.dead=false;battle.disp=null;blocksKey='';applyLang();dispatchEvent(new Event('newday'));
+  return true;
+}
+setInterval(()=>{if(!rollDay()&&p1SkipOldRest())render();},30000);
 
 document.addEventListener('pointerdown',()=>{
   unlockAudio();if('speechSynthesis' in window&&(!zhVoice||!enVoice))pickVoices();
