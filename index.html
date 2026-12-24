@@ -941,7 +941,7 @@ const I18N={
     coachName:'{coachIc} {coach} · 换装',
     projPrefix:'项目',
     blocksTitle:'每完成一组，就放上一块草方块',
-    btnReset:'↺ 重来',btnStart:'▶ 开始',btnResume:'▶ 继续',btnPause:'⏸ 暂停',btnAgain:'🔁 再练一次',btnSkip:'⏭ 长按跳过',
+    btnReset:'↺ 重来',btnStart:'▶ 开始',btnResume:'▶ 继续',btnPause:'⏸ 暂停',btnAgain:'🔁 再练一次',btnMore:'➕ 接着练',btnSkip:'⏭ 长按跳过',
     skipTitle:'长按跳过这一段',
     battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是充能攻击！',
     bossHpName:'{bossIc} {boss} HP',
@@ -970,6 +970,7 @@ const I18N={
     soundOn:'🔊 声音已打开',soundOff:'🔇 声音已关闭',
     switchAsk:'正在训练中，要暂停并换到别的项目吗？',switchOk:'换项目',switchCancel:'继续练',
     againAsk:'这个项目已经完成啦，要再练一次吗？',againOk:'再练一次',againCancel:'不用了',
+    moreAsk:'今天已经做了 {n} 组。要从第 {g} 组接着练吗？',moreOk:'接着练',resetAsk1:'今天已经做了 {n} 组。从头开始会清掉，从第 1 组重新数，确定吗？',welcomeBack1:'欢迎回来！已做 {n} 组，从第 {g} 组接着练～',
     resetAsk:'要把「{name}」从头开始吗？',resetOk:'从头开始',cancel:'取消',ok:'确定',later:'好的',
     doneAllTitle:'🏆 今天全部完成！',doneProjTitle:'🎉 项目 {n} 完成！',
     doneAllText:'{kid}太厉害了！{boss}被打败啦！{check}',doneAllCheck:'快去打卡吧～',
@@ -1135,7 +1136,7 @@ const I18N={
     coachName:'{coachIc} {coach} · Change',
     projPrefix:'Task',
     blocksTitle:'Each completed set places a grass block',
-    btnReset:'↺ Reset',btnStart:'▶ Start',btnResume:'▶ Resume',btnPause:'⏸ Pause',btnAgain:'🔁 Practice Again',btnSkip:'⏭ Hold Skip',
+    btnReset:'↺ Reset',btnStart:'▶ Start',btnResume:'▶ Resume',btnPause:'⏸ Pause',btnAgain:'🔁 Practice Again',btnMore:'➕ Keep Going',btnSkip:'⏭ Hold Skip',
     skipTitle:'Hold to skip this step',
     battleTitle:'⚔️ Boss of the Day',battleSub:'Training powers the beam!',
     bossHpName:'{bossIc} {boss} HP',
@@ -1164,6 +1165,7 @@ const I18N={
     soundOn:'🔊 Sound ON',soundOff:'🔇 Sound OFF',
     switchAsk:'Training is running. Pause and switch tasks?',switchOk:'Switch',switchCancel:'Keep Going',
     againAsk:'This task is already complete. Practice again?',againOk:'Go Again',againCancel:'No Thanks',
+    moreAsk:'You have done {n} sets today. Keep going from set {g}?',moreOk:'Keep Going',resetAsk1:'You have done {n} sets today. Restarting clears them and counts from set 1. Are you sure?',welcomeBack1:'Welcome back! {n} sets done. Continue from set {g}!',
     resetAsk:'Restart "{name}" from the beginning?',resetOk:'Restart',cancel:'Cancel',ok:'Confirm',later:'OK',
     doneAllTitle:'🏆 All Tasks Complete!',doneProjTitle:'🎉 Task {n} Complete!',
     doneAllText:'Way to go, {kid}! The {boss} is defeated! {check}',doneAllCheck:'Time to check in!',
@@ -1377,11 +1379,11 @@ function buildPhases(i){
   const out=[];const r=Math.max(0,S.ready|0);
   if(r)out.push({kind:'ready',label:tr('ready'),pose:'down',dur:r,sub:tr('readySub')});
   if(i===0){
-    const P=S.p1;
-    for(let g=1;g<=P.groups;g++){
-      out.push({kind:'work',label:tr('straight'),pose:'straight',dur:P.straight,group:g,unit:g,sub:tr('groupStr',{g,n:P.groups})});
-      out.push({kind:'work',label:tr('bent'),pose:'bent',dur:P.bent,group:g,unit:g,unitEnd:true,sub:tr('groupBent',{g,n:P.groups})});
-      if(P.restEvery>0&&g%P.restEvery===0&&g<P.groups&&P.rest>0)
+    const P=S.p1,N=p1Total();
+    for(let g=1;g<=N;g++){
+      out.push({kind:'work',label:tr('straight'),pose:'straight',dur:P.straight,group:g,unit:g,sub:tr('groupStr',{g,n:N})});
+      out.push({kind:'work',label:tr('bent'),pose:'bent',dur:P.bent,group:g,unit:g,unitEnd:true,sub:tr('groupBent',{g,n:N})});
+      if(P.restEvery>0&&g%P.restEvery===0&&g<N&&P.rest>0)
         out.push({kind:'rest',label:tr('rest'),pose:'rest',dur:P.rest,group:g,sub:tr('groupRest1',{g})});
     }
   }else{
@@ -1394,14 +1396,40 @@ function buildPhases(i){
   }
   return out.filter(p=>p.dur>0);
 }
-let PH=[0,1,2].map(buildPhases);
 
 let TODAY=dkey(new Date());
 const newDay=()=>({date:TODAY,v:2,cur:0,prog:[0,1,2].map(()=>({idx:0,remain:null,done:false,camOk:0,camTot:0}))});
 let day=store.get('day',null);if(!day||day.date!==TODAY||!Array.isArray(day.prog)||day.prog.length!==3)day=newDay();
 if(day.v!==2){[1,2].forEach(i=>{if(!day.prog[i].done)day.prog[i]={idx:0,remain:null,done:false,camOk:0,camTot:0};});day.v=2;}
 day.prog.forEach(p=>{if(p.camOk==null)p.camOk=0;if(p.camTot==null)p.camTot=0;});
-const saveDay=()=>store.set('day',day);
+const saveDay=()=>{day.at=Date.now();store.set('day',day);};
+/* 项目 1 当天累计：goal=今天要数到第几组（加练后变大），met=今天的目标已经达成过（加练时不收回） */
+function p1Total(){return Math.max(S.p1.groups,day.prog[0].goal||0);}
+let PH=[0,1,2].map(buildPhases);
+const setsDone=i=>PH[i].reduce((n,x,k)=>n+(x.unitEnd&&k<day.prog[i].idx?1:0),0);
+const p1Seek=n=>{const p=day.prog[0];p.idx=n>0?PH[0].findIndex(x=>x.pose==='straight'&&x.group===n+1):0;p.remain=null;};
+const isMet=p=>p.done||!!p.met;
+// 停在组间休息就离开、隔 10 分钟以上才回来：已经休息够了，直接进下一组
+function p1SkipOldRest(){
+  const p=day.prog[0],c=curPh(0);
+  if(running||!c||c.kind!=='rest'||Date.now()-(day.at||0)<600000)return false;
+  p1Seek(setsDone(0));saveDay();blocksKey='';return true;
+}
+// 今天做完后接着练：组数继续往后数，不从第 1 组重来
+function p1More(){
+  const p=day.prog[0],n=setsDone(0);
+  p.goal=n+S.p1.groups;p.met=true;p.done=false;PH[0]=buildPhases(0);p1Seek(n);
+  saveDay();blocksKey='';camMonitor.resetPhase();syncBubble();render();
+}
+// 家长改了项目 1 的设置：已经做完的组数保留，从下一组接着数
+function p1Refit(n,had){
+  const p=day.prog[0];
+  if(n<S.p1.groups){p.goal=0;p.met=p.done=false;}
+  else if(p.done)p.goal=n;
+  else p.goal=p.met?Math.max(had,n+1):n+1;
+  PH[0]=buildPhases(0);
+  if(p.done)p.idx=PH[0].length;else p1Seek(n);
+}
 let hist=store.get('hist',{}),checks=store.get('checks',{});
 let running=false,endAt=0,lastSec=-1,phaseStartedAt=0;
 
@@ -1412,7 +1440,7 @@ const workTotal=i=>PH[i].reduce((s,p)=>s+(p.kind==='work'?p.dur*1000:0),0);
 function workDone(i){const p=day.prog[i];if(p.done)return workTotal(i);let s=0;for(let k=0;k<p.idx&&k<PH[i].length;k++)if(PH[i][k].kind==='work')s+=PH[i][k].dur*1000;const c=curPh(i);if(c&&c.kind==='work')s+=c.dur*1000-remainOf(i);return s;}
 const projTotal=i=>PH[i].reduce((s,p)=>s+p.dur*1000,0);
 function projRemain(i){const p=day.prog[i];if(p.done)return 0;let s=remainOf(i);for(let k=p.idx+1;k<PH[i].length;k++)s+=PH[i][k].dur*1000;return s;}
-const allDone=()=>day.prog.every(p=>p.done);
+const allDone=()=>day.prog.every(isMet);
 function repState(c,rem){const pm=c.pace*1000,el=clamp(c.dur*1000-rem,0,c.dur*1000-1),n=Math.min(c.reps,Math.floor(el/pm)+1),f=(el%pm)/pm;return{n,f,half:f>=.5};}
 
 /* ================= 声音与双语语音引擎 ================= */
@@ -1508,6 +1536,7 @@ window.addEventListener('pagehide',()=>{onHide();camMonitor.stop();});
 /* ================= 计时引擎 ================= */
 function start(){
   unlockAudio();primeVoice();
+  p1SkipOldRest();
   const p=P_(),c=curPh();if(!c)return;
   const fresh=p.remain==null||p.remain>=c.dur*1000;
   endAt=Date.now()+remainOf(day.cur);running=true;lastSec=-1;lastBeat=-1;lastTickAt=Date.now();phaseStartedAt=Date.now();
@@ -1603,7 +1632,7 @@ function projectDone(i){
 }
 function resetProj(i){
   if(i===day.cur&&running){running=false;releaseWake();}
-  day.prog[i]={idx:0,remain:null,done:false,camOk:0,camTot:0};
+  day.prog[i]={idx:0,remain:null,done:false,camOk:0,camTot:0};if(i===0)PH[0]=buildPhases(0);
   saveDay();blocksKey='';camMonitor.resetPhase();syncBubble();render();
 }
 function skip(){
@@ -3262,7 +3291,7 @@ function drawCoach(t,dt){
 /* --- 每日 Boss 战斗画面 --- */
 const bcv=$('#battleCanvas');
 const battle={beam:0,kind:0,hitDone:true,flash:0,shake:0,disp:null,dead:false,sparks:[],boom:[],roar:0,nextRoar:4,bolt:0,fire(){this.beam=1.25;this.kind=(this.kind+1)%2;this.hitDone=false;}};
-function hpNow(){let tot=0,done=0;for(let i=0;i<3;i++){tot+=workTotal(i);done+=workDone(i);}return tot?clamp(1-done/tot,0,1):1;}
+function hpNow(){let tot=0,done=0;for(let i=0;i<3;i++){const w=workTotal(i);tot+=w;done+=day.prog[i].met?w:workDone(i);}return tot?clamp(1-done/tot,0,1):1;}
 function renderHP(){
   const hp=hpNow();
   $('#hpFill').style.width=(hp*100)+'%';
@@ -3373,7 +3402,7 @@ function renderTimer(){
   const i=day.cur,p=P_(),c=curPh();let frac;
   if(!c){
     frac=1;$('#phLabel').textContent=tr('doneLabel');$('#phTime').textContent='✔';$('#phSub').textContent=tr('doneSub');
-    const n=day.prog.findIndex(x=>!x.done);
+    const n=day.prog.findIndex(x=>!isMet(x));
     $('#nextTxt').textContent=n>=0?tr('nextProj',{n:n+1,name:projDisp(n)}):tr('allDoneNext');
     setColor('done');
   }else{
@@ -3393,12 +3422,12 @@ function renderTimer(){
   }
   ringEl.style.strokeDashoffset=ringC*(1-clamp(frac,0,1));
   const b=$('#btnStart');
-  const txt=!c?tr('btnAgain'):running?tr('btnPause'):(p.idx>0||p.remain!=null)?tr('btnResume'):tr('btnStart');
+  const txt=!c?tr(i===0?'btnMore':'btnAgain'):running?tr('btnPause'):(p.idx>0||p.remain!=null)?tr('btnResume'):tr('btnStart');
   if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('pause',running);
   const trRem=projRemain(i),tt=projTotal(i)||1;
   $('#projBar').style.width=((1-trRem/tt)*100)+'%';
   $('#projInfo').textContent=!c?tr('projDoneInfo'):tr('projRemainInfo',{t:fmtLong(trRem)});
-  const dn=day.prog.filter(x=>x.done).length;$('#dayInfo').textContent=tr('dayInfo',{n:dn});
+  const dn=day.prog.filter(isMet).length;$('#dayInfo').textContent=tr('dayInfo',{n:dn});
   const hud=$('#camTimerHud');
   if(hud)hud.textContent=`${$('#phLabel').textContent} · ${$('#phTime').textContent}`;
 }
@@ -3458,7 +3487,7 @@ function showDone(i,all){
     ?tr('doneAllText',{kid:kidDisp(),check:(inRange(TODAY)&&!checks[TODAY])?tr('doneAllCheck'):''})
     :tr('doneProjText',{line:fill(pick(L().lines.done)),dmg:100-Math.ceil(hpNow()*100)});
   $('#doneLater').textContent=tr('later');
-  const n=day.prog.findIndex(p=>!p.done),go=$('#doneGo'),btns=$('#doneBtns');
+  const n=day.prog.findIndex(p=>!isMet(p)),go=$('#doneGo'),btns=$('#doneBtns');
   if(all){
     if(inRange(TODAY)&&!checks[TODAY]){
       go.style.display='';btns.classList.remove('one');go.textContent=tr('goCheck');
@@ -4176,11 +4205,12 @@ function saveSettings(){
   S.camSens=['relaxed','standard','strict'].includes(F('camSens').value)?F('camSens').value:'standard';
   S.camCool=clamp(parseInt(F('camCool').value,10)||18,10,45);
   S.camVoice=F('camVoice').checked;S.camGuide=F('camGuide').checked;
+  const p1Key=()=>[S.p1.straight,S.p1.bent,S.p1.groups,S.p1.restEvery,S.p1.rest,S.ready].join(),oldKey=p1Key(),n1=setsDone(0),had=p1Total();
   S.p1={name:F('p1_name').value.trim()||DEF_TEXT[S.lang].p1,straight:num('p1_straight',5,600,30),bent:num('p1_bent',5,600,30),groups:num('p1_groups',1,100,30),restEvery:num('p1_restEvery',0,100,5),rest:num('p1_rest',0,600,60)};
   [2,3].forEach(n=>{const k='p'+n;S[k]={name:F(k+'_name').value.trim()||DEF_TEXT[S.lang][k],reps:num(k+'_reps',1,200,20),sets:num(k+'_sets',1,50,5),rest:num(k+'_rest',0,600,15),pace:numf(k+'_pace',1,20,4)};});
   S.start=ds;S.end=de;S.reward=F('reward').value.trim();
   store.set('settings',S);
-  PH=[0,1,2].map(buildPhases);
+  PH=[0,1,2].map(buildPhases);if(p1Key()!==oldKey)p1Refit(n1,had);
   day.prog.forEach((p,i)=>{if(p.idx>=PH[i].length&&!p.done)p.idx=Math.max(0,PH[i].length-1);if(p.done)p.idx=PH[i].length;p.remain=null;});
   saveDay();blocksKey='';applyLang();closeDlg($('#setModal'));toast(tr('savedToast'));
 }
@@ -4188,7 +4218,7 @@ $('#setSave').onclick=saveSettings;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDlg(b.closest('dialog')));
 $('#setResetDay').onclick=async()=>{
   if(await ask(tr('resetDayAsk'),tr('resetDayOk'),tr('cancel'))){
-    running=false;releaseWake();day=newDay();saveDay();blocksKey='';battle.dead=false;render();renderCal();toast(tr('resetDayToast'));
+    running=false;releaseWake();day=newDay();PH=[0,1,2].map(buildPhases);saveDay();blocksKey='';battle.dead=false;render();renderCal();toast(tr('resetDayToast'));
   }
 };
 $('#setClear').onclick=async()=>{
@@ -4273,11 +4303,13 @@ function applySkip(){
 }
 $('#btnStart').onclick=async()=>{
   const c=curPh();
+  if(!c&&day.cur===0){const n=setsDone(0);if(await ask(tr('moreAsk',{n,g:n+1}),tr('moreOk'),tr('againCancel')))p1More();return;}
   if(!c){if(await ask(tr('againAsk'),tr('againOk'),tr('againCancel')))resetProj(day.cur);return;}
   running?pause():start();
 };
 $('#btnReset').onclick=async()=>{
-  if(await ask(tr('resetAsk',{name:projDisp(day.cur)}),tr('resetOk'),tr('cancel')))resetProj(day.cur);
+  const n=day.cur===0?setsDone(0):0;
+  if(await ask(n?tr('resetAsk1',{n}):tr('resetAsk',{name:projDisp(day.cur)}),tr('resetOk'),tr('cancel')))resetProj(day.cur);
 };
 function updateSoundBtn(){$('#btnSound').textContent=(S.sound||S.voice)?'🔊':'🔇';}
 $('#btnSound').onclick=()=>{
@@ -4368,15 +4400,17 @@ document.querySelectorAll('.tilt').forEach(el=>{
 setInterval(()=>{
   const k=dkey(new Date());
   if(k!==TODAY&&!running){TODAY=k;day=newDay();saveDay();battle.dead=false;battle.disp=null;blocksKey='';applyLang();dispatchEvent(new Event('newday'));}
+  else if(p1SkipOldRest())render();
 },30000);
 
 document.addEventListener('pointerdown',()=>{
   unlockAudio();if('speechSynthesis' in window&&(!zhVoice||!enVoice))pickVoices();
 },{once:true,capture:true});
 
+p1SkipOldRest();
 buildTabs();
 applyLang();
-if(day.prog.some(p=>p.idx>0||p.remain!=null)&&!allDone())coachSay(tr('welcomeBack'));
+if(day.prog.some(p=>p.idx>0||p.remain!=null)&&!allDone()){const n=day.cur===0&&curPh()?setsDone(0):0;coachSay(n?tr('welcomeBack1',{n,g:n+1}):tr('welcomeBack'));}
 drawCoach(1,.016);drawBattle(1,.016); // 先画一帧，避免打开时空白
 setInterval(tick,100);
 requestAnimationFrame(frame);
