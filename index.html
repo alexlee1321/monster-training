@@ -924,6 +924,7 @@ const WK_EN3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 const I18N={
   zh:{
+    heroes:['石甲卫士','烈焰狮王','激浪鲨侠','疾风飞鹰','钻地机甲'],
     bosses:['熔岩魔龙','冰原雪怪','深海巨章','雷霆暴龙','水晶蝎王'],
     skins:{coach:'方块教练',ninja:'影子忍者',astro:'星际宇航员',mecha:'机甲阿力',dino:'恐龙小子'},
     skinTitle:'选一个训练伙伴',skinUsing:'✓ 正在陪你',skinPick:'选这个',skinLock:'🔒 再打卡 {n} 天',skinTitleBtn:'换一个训练伙伴',
@@ -933,7 +934,7 @@ const I18N={
     twPerfect:'完美',twMiss:'没放到，再来！',twGold:'金砖！+1 ♥',twFloor:'{n} 层',twOver:'盖了 {n} 层！',twRec:'🏆 新纪录：{n} 层！',twOverS:'最高 {n} 层 · 点一下再盖一次',
     zones:['小镇上空','云海','晚霞天际','平流层','太空站','银河深处'],
     appTitle:'方块勇士训练营',
-    brandSub:'{coach} × 石甲卫士 陪你打败{boss}',
+    brandSub:'{coach} × {hero} 陪你打败{boss}',
     langToggle:'EN',langTitle:'切换为英文 / Switch to English',
     camBtn:'监测',camBtnOn:'监测中',camTitle:'开启或关闭 iPad 摄像头动作监测',
     gameBtn:'小游戏',gameTitle:'小游戏：云端方块塔 / 弹弓攻城',
@@ -945,9 +946,9 @@ const I18N={
     skipTitle:'长按跳过这一段',
     battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是充能攻击！',
     bossHpName:'{bossIc} {boss} HP',
-    battleTipWork:'每坚持完一段，石甲卫士就攻击一次！做完今天 3 个项目就能打败{boss}。',
+    battleTipWork:'每坚持完一段，{hero}就攻击一次！做完今天 3 个项目就能打败{boss}。',
     battleTipDone:'🏆 今天的{boss}被打败啦！明天来的是「{nextBoss}」，准备好哦～',
-    heroName:'石甲卫士',bossName:'{boss}',victoryCanvas:'🏆 打赢啦！',
+    heroName:'{hero}',bossName:'{boss}',victoryCanvas:'🏆 打赢啦！',
     calTitle:'📅 打卡日历',stChecked:'已打卡（天）',stStreak:'🔥 连续天数',stLeft:'还剩（天）',
     footer:'家长：按住右上角 ⚙️ 1 秒打开设置、摄像头参数与康复记录 · 动作要领以医生指导为准',
     ready:'准备',readySub:'马上开始，放松肩膀',
@@ -1030,10 +1031,10 @@ const I18N={
     camWarnOut:'⚠️ 没看清手臂，坐正或稍微退后一点',
     camOutR:'👉 往右边挪一点点',camOutL:'👈 往左边挪一点点',camOutB:'👆 手臂抬高一点，或坐远一点',camOutFar:'↔️ 太近啦，坐远一点点',camOutHid:'👀 手臂被挡住了，露出来给我看',
     camLoading:'📷 正在下载动作识别 {p}%（只有第一次）',
-    camSteady:'🌱 身体先坐稳，手臂慢慢做',camVoiceSteady:['身体先坐稳，像石甲卫士一样稳稳的，手臂慢慢做。','小屁股坐稳哦，我们只动手臂！'],
+    camSteady:'🌱 身体先坐稳，手臂慢慢做',camVoiceSteady:['身体先坐稳，像{hero}一样稳稳的，手臂慢慢做。','小屁股坐稳哦，我们只动手臂！'],
     camWarnOfflineStill:'⚠️ 记得跟着节奏动起来哦',
     camGoodOffline:'✅ 监测到稳定动作，继续加油！',
-    camVoiceStr:['左胳膊再伸直一点哦，像石甲卫士一样直直的！','加油，把左臂尽量伸直，坚持住！'],
+    camVoiceStr:['左胳膊再伸直一点哦，像{hero}一样直直的！','加油，把左臂尽量伸直，坚持住！'],
     camVoiceHang:['左胳膊不要垂在身侧哦，往前伸直或轻轻抬起来！','把左臂往前伸直，像举着钻石剑一样哦！'],
     camVoiceBent:['左胳膊再弯起来一点哦，慢慢弯过来！','加油，左手往肩膀方向再弯一点！'],
     camVoiceClasp:['双手要握在一起哦，右手帮左手一起做！','两只手握紧在一起再做哦！'],
@@ -1110,15 +1111,16 @@ const I18N={
     clearAsk2:'真的确定吗？最后确认一次。',clearOk2:'确定清除',clearNo2:'不要了',
     lines:{
       ready:['准备好了吗？{coach}陪你开练！','深呼吸，放松肩膀，对着屏幕坐正～','打开钻石能量，出发！'],
-      straight:['左臂伸直，像石甲卫士一样强壮！','伸直伸直，正在给信标充能！','坚持住，你是最棒的方块勇士！','手臂直直的，像一把钻石剑 ⚔️'],
+      straight:['左臂伸直，像{hero}一样强壮！','伸直伸直，正在给信标充能！','坚持住，你是最棒的方块勇士！','手臂直直的，像一把钻石剑 ⚔️'],
       bent:['弯起来～练出方块小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！举起能量钻石 💎'],
-      flex:['双手握紧，跟着我一起数！','慢慢弯，慢慢伸直～','石甲卫士正在充能 ⚡','{boss}快顶不住啦！'],
+      flex:['双手握紧，跟着我一起数！','慢慢弯，慢慢伸直～','{hero}正在充能 ⚡','{boss}快顶不住啦！'],
       rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','转得像红石风车一样 🌀','信标光波准备发射 ⚡'],
       rest:['休息一下，喝口水 💧','甩甩手，放松一下～','太厉害了！给你点个大大的赞 👍'],
-      done:['你是真正的怪兽克星！','今天又变强了一级 💪','教练和石甲卫士为你骄傲！']
+      done:['你是真正的怪兽克星！','今天又变强了一级 💪','教练和{hero}为你骄傲！']
     }
   },
   en:{
+    heroes:['Stone Guardian','Blaze Lion','Wave Shark','Storm Hawk','Drill Bot'],
     bosses:['Lava Dragon','Frost Yeti','Deep Kraken','Thunder Rex','Crystal Scorpion'],
     skins:{coach:'Coach Cube',ninja:'Shadow Ninja',astro:'Star Astronaut',mecha:'Mecha Bolt',dino:'Dino Buddy'},
     skinTitle:'Pick your training buddy',skinUsing:'✓ With you',skinPick:'Choose',skinLock:'🔒 Check in {n}× more',skinTitleBtn:'Change training buddy',
@@ -1128,7 +1130,7 @@ const I18N={
     twPerfect:'PERFECT',twMiss:'Missed! Try again',twGold:'GOLD! +1 ♥',twFloor:'Floor {n}',twOver:'{n} floors!',twRec:'🏆 New record: {n} floors!',twOverS:'Best: {n} floors · Tap to build again',
     zones:['Above the Town','Sea of Clouds','Sunset Sky','Stratosphere','Space Station','Deep Galaxy'],
     appTitle:'Block Hero Rehab Camp',
-    brandSub:'{coach} × Stone Guardian vs. {boss}',
+    brandSub:'{coach} × {hero} vs. {boss}',
     langToggle:'中文',langTitle:'切换为简体中文',
     camBtn:'Cam',camBtnOn:'Live',camTitle:'Toggle iPad Camera Posture Coach',
     gameBtn:'Games',gameTitle:'Mini-games: Sky Tower / Castle Smash',
@@ -1142,7 +1144,7 @@ const I18N={
     bossHpName:'{bossIc} {boss} HP',
     battleTipWork:'Every finished set is an attack! Finish all 3 tasks to defeat the {boss}.',
     battleTipDone:'🏆 {boss} defeated! Tomorrow: {nextBoss}. Get ready!',
-    heroName:'Stone Guardian',bossName:'{boss}',victoryCanvas:'🏆 VICTORY!',
+    heroName:'{hero}',bossName:'{boss}',victoryCanvas:'🏆 VICTORY!',
     calTitle:'📅 Check-In Calendar',stChecked:'Checked',stStreak:'🔥 Streak',stLeft:'Days Left',
     footer:'Parents: Hold ⚙️ for 1s for settings, camera coach & doctor records · Always follow your doctor\'s guidance',
     ready:'Get Ready',readySub:'Relax shoulders & face the screen',
@@ -1225,10 +1227,10 @@ const I18N={
     camWarnOut:'⚠️ Arm out of frame—sit centered',
     camOutR:'👉 Move a little to your right',camOutL:'👈 Move a little to your left',camOutB:'👆 Lift your arm or sit back a bit',camOutFar:'↔️ Too close—sit back a little',camOutHid:'👀 Your arm is hidden—show me!',
     camLoading:'📷 Downloading motion tracker {p}% (first time only)',
-    camSteady:'🌱 Sit steady, move only your arm',camVoiceSteady:['Sit nice and steady like a Stone Guardian, and move your arm slowly.','Keep your body still. Only your arm moves!'],
+    camSteady:'🌱 Sit steady, move only your arm',camVoiceSteady:['Sit nice and steady like {hero}, and move your arm slowly.','Keep your body still. Only your arm moves!'],
     camWarnOfflineStill:'⚠️ Keep moving with {coach}!',
     camGoodOffline:'✅ Active motion detected—keep it up!',
-    camVoiceStr:['Straighten your left arm a bit more, like a Stone Guardian!','Nice effort! Stretch your left arm straighter!'],
+    camVoiceStr:['Straighten your left arm a bit more, like {hero}!','Nice effort! Stretch your left arm straighter!'],
     camVoiceHang:['Lift your left arm or reach it straight forward instead of hanging down!','Stretch your left arm forward like holding a diamond sword!'],
     camVoiceBent:['Bend your left arm a bit more, nice and slow!','Bring your left hand closer toward your shoulder!'],
     camVoiceClasp:['Keep both hands clasped together to help your left arm!','Hold both hands together while moving!'],
@@ -1305,12 +1307,12 @@ const I18N={
     clearAsk2:'Are you sure? This cannot be undone.',clearOk2:'Yes, Erase',clearNo2:'Keep Data',
     lines:{
       ready:['Ready? {coach} is with you!','Deep breath, relax shoulders, face the screen!','Power up your Diamond energy!'],
-      straight:['Straighten your left arm like a Stone Guardian!','Nice and straight—charging the Beacon!','Hold strong, Block Hero!','Straight as a Diamond Sword ⚔️'],
+      straight:['Straighten your left arm like {hero}!','Nice and straight—charging the Beacon!','Hold strong, Block Hero!','Straight as a Diamond Sword ⚔️'],
       bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up like lifting a Diamond 💎'],
-      flex:['Clasp both hands and count with me!','Slow bend, slow stretch!','Stone Guardian is charging ⚡','{boss} can\'t stop you!'],
+      flex:['Clasp both hands and count with me!','Slow bend, slow stretch!','{hero} is charging ⚡','{boss} can\'t stop you!'],
       rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Spin like a Redstone windmill 🌀','Beacon beam charging ⚡'],
       rest:['Take a breather & sip some water 💧','Shake your arm loose and relax!','Awesome work! Big thumbs up 👍'],
-      done:['You are a true Monster Buster!','Level up! Stronger every day 💪','{coach} & the Stone Guardian are proud of you!']
+      done:['You are a true Monster Buster!','Level up! Stronger every day 💪','{coach} & {hero} are proud of you!']
     }
   }
 };
@@ -1345,7 +1347,7 @@ function tr(key,vars){
 /* 自动带入：今天的 Boss、明天的 Boss、现在的训练伙伴 */
 function fill(s){
   if(typeof s!=='string'||s.indexOf('{')<0)return s;
-  return s.replace(/\{(boss|bossIc|nextBoss|coach|coachIc)\}/g,(m,k)=>k==='boss'?L().bosses[bossIdx()]:k==='bossIc'?BOSS[bossIdx()].ic:k==='nextBoss'?L().bosses[nextBossIdx()]:k==='coach'?L().skins[curSkin().id]:curSkin().ic);
+  return s.replace(/\{(hero|boss|bossIc|nextBoss|coach|coachIc)\}/g,(m,k)=>k==='hero'?L().heroes[bossIdx()]:k==='boss'?L().bosses[bossIdx()]:k==='bossIc'?BOSS[bossIdx()].ic:k==='nextBoss'?L().bosses[nextBossIdx()]:k==='coach'?L().skins[curSkin().id]:curSkin().ic);
 }
 function isDefaultStr(val,field){return val===DEF_TEXT.zh[field]||val===DEF_TEXT.en[field]||val==='手臂伸直 + 弯曲';}
 function dispName(field,curVal){return isDefaultStr(curVal,field)?DEF_TEXT[S.lang][field]:curVal;}
@@ -1813,7 +1815,7 @@ const camMonitor=(()=>{
     if(now-lastVoiceAt<coolMs)return;
     lastVoiceAt=now;phaseWarnCount++;
     const list=L()[key];
-    if(Array.isArray(list)&&list.length)speak(pick(list),'cam');
+    if(Array.isArray(list)&&list.length)speak(fill(pick(list)),'cam');
   }
 
   function angle3D(a,b,c){
@@ -3049,26 +3051,6 @@ const PROPS=(()=>{
   return{gem:gem.bake(),wheel:wheel.bake()};
 })();
 
-/* ================= 战斗英雄：石甲卫士 ================= */
-const GUARD=(()=>{
-  const A='#93a9cf',B='#6d82ab',G='#ffc845',C='#5df4ff',moss=(x,y,z)=>hash(x>>1,(y+40)>>1,z>>1)<.1?'#6fbf73':null;
-  const b=new Part();
-  b.rbox(2,8,0,9,-4,4,1,B).box(1,9,0,1,-5,5,G).box(2,8,6,7,4,5,G);b.mir();
-  b.rbox(-9,9,9,14,-4,4,1,B).rbox(-11,11,13,24,-6,5,2,A).box(-8,8,10,10,4,5,G);
-  b.tint(moss);
-  for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const r=Math.abs(x)+Math.abs(y);if(r<=4)b.set(x,18+y,6,r===4?G:C,r===4?null:{glow:1,flat:true});if(r<=2)b.set(x,18+y,7,'#d8fdff',{glow:1,flat:true});}
-  b.box(-10,-6,22,23,6,6,G).box(6,10,22,23,6,6,G);
-  [[-6,24,-5,6],[0,24,-6,9],[6,24,-5,6],[-3,24,-4,4],[3,24,-4,4]].forEach(([x,y,z,n])=>{for(let k=0;k<n;k++){const r=k<n*.5?1:0;b.box(x-r,x+r,y+k,y+k,z-r-(k>>1),z+r-(k>>1),k%2?C:'#9ff9ff',{glow:.75});}});
-  const h=new Part().rbox(-5,5,0,9,-4,5,1,A).box(-6,6,7,8,-5,6,G).box(-1,1,8,13,3,6,G).box(-4,4,3,5,6,6,'#26314d').box(-4,-2,4,5,7,7,C,{glow:1,flat:true}).box(2,4,4,5,7,7,C,{glow:1,flat:true}).box(-3,3,0,1,5,6,B).tint((x,y,z)=>y<7?moss(x,y,z):null);
-  const arm=new Part().rbox(-5,5,-4,5,-5,5,2,G).rbox(-4,4,-3,6,-4,4,2,A).box(-3,3,-9,-4,-3,3,B).rbox(-5,5,-19,-9,-5,5,2,A).box(-5,5,-12,-11,-5,5,C,{glow:.8}).rbox(-5,5,-24,-18,-5,5,1,B).tint((x,y,z)=>y<-19&&z===5&&x%3===0?'#51648a':null);
-  return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),arm:arm.bake()};
-})();
-function guardItems(t,st){
-  const g=st.charge,R=M.id(),b=Math.sin(t*2.1)*.12;
-  return[{part:GUARD.body,s:.48,T:[0,b*.4,0],glow:g,bev:.07},{part:GUARD.head,s:.48,R:M.ry(.14*Math.sin(t*.8)),T:[0,11.9+b,.4],glow:g,bev:.07},
-    {part:GUARD.arm,s:.48,R:M.mul(M.rz(.12),M.rx(st.armL)),T:[7.4,10.3+b,0],glow:g,bev:.07},{part:GUARD.arm,s:.48,R:M.mul(M.rz(-.12),M.rx(st.armR)),T:[-7.4,10.3+b,0],glow:g,bev:.07}];
-}
-
 /* ================= 每日轮换 Boss（5 只，全部原创造型） ================= */
 const spike=(p,x,y,z,n,c,g,dy=1,dz=0)=>{for(let k=0;k<n;k++){const r=k<n*.35?1:0;p.box(x-r,x+r,Math.round(y+k*dy),Math.round(y+k*dy),Math.round(z+k*dz)-r,Math.round(z+k*dz)+r,c,g?{glow:g}:null);}};
 const seg=(r,len,c,c2,top)=>{const p=new Part().ell(0,0,-len/2,r,r,len*.72,(x,y)=>y<-r*.35?c2:c);if(top)spike(p,0,r,-len/2,Math.max(2,Math.round(r)),top,.5);return p.cracks(.3).bake();};
@@ -3164,6 +3146,120 @@ const BOSS=[
 ];
 const bossCache={};
 const bossParts=i=>bossCache[i]||(bossCache[i]=BOSS[i].mk());
+/* ================= 战斗伙伴（5 位，跟着当天的 Boss 一起换；同一副骨架，外形与光束颜色不同） ================= */
+// mk：造型零件；extra：会动的附加零件（尾巴、翅膀、下巴、钻头）；ray：光束颜色 [外,中,芯]；gem：能量块颜色
+const HERO_S=.48;
+const diamond=(b,y,z,c1,c2,rim)=>{for(let j=-4;j<=4;j++)for(let x=-4;x<=4;x++){const r=Math.abs(x)+Math.abs(j);if(r<=4)b.set(x,y+j,z,r===4?rim:c1,r===4?null:{glow:1,flat:true});if(r<=2)b.set(x,y+j,z+1,c2,{glow:1,flat:true});}};
+const sym=(p,x0,x1,...a)=>{for(const s of[-1,1])p.box(Math.min(x0*s,x1*s),Math.max(x0*s,x1*s),...a);return p;};
+const HERO=[
+  { // 石甲卫士
+    ray:['60,200,255','110,240,255','245,255,255'],gem:[1,1,1],
+    mk(){
+      const A='#93a9cf',B='#6d82ab',G='#ffc845',C='#5df4ff',moss=(x,y,z)=>hash(x>>1,(y+40)>>1,z>>1)<.1?'#6fbf73':null;
+      const b=new Part();
+      b.rbox(2,8,0,9,-4,4,1,B).box(1,9,0,1,-5,5,G).box(2,8,6,7,4,5,G);b.mir();
+      b.rbox(-9,9,9,14,-4,4,1,B).rbox(-11,11,13,24,-6,5,2,A).box(-8,8,10,10,4,5,G);
+      b.tint(moss);diamond(b,18,6,C,'#d8fdff',G);
+      b.box(-10,-6,22,23,6,6,G).box(6,10,22,23,6,6,G);
+      [[-6,24,-5,6],[0,24,-6,9],[6,24,-5,6],[-3,24,-4,4],[3,24,-4,4]].forEach(([x,y,z,n])=>{for(let k=0;k<n;k++){const r=k<n*.5?1:0;b.box(x-r,x+r,y+k,y+k,z-r-(k>>1),z+r-(k>>1),k%2?C:'#9ff9ff',{glow:.75});}});
+      const h=new Part().rbox(-5,5,0,9,-4,5,1,A).box(-6,6,7,8,-5,6,G).box(-1,1,8,13,3,6,G).box(-4,4,3,5,6,6,'#26314d').box(-4,-2,4,5,7,7,C,{glow:1,flat:true}).box(2,4,4,5,7,7,C,{glow:1,flat:true}).box(-3,3,0,1,5,6,B).tint((x,y,z)=>y<7?moss(x,y,z):null);
+      const arm=new Part().rbox(-5,5,-4,5,-5,5,2,G).rbox(-4,4,-3,6,-4,4,2,A).box(-3,3,-9,-4,-3,3,B).rbox(-5,5,-19,-9,-5,5,2,A).box(-5,5,-12,-11,-5,5,C,{glow:.8}).rbox(-5,5,-24,-18,-5,5,1,B).tint((x,y,z)=>y<-19&&z===5&&x%3===0?'#51648a':null).bake();
+      return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),L:arm,R:arm};
+    }
+  },
+  { // 烈焰狮王
+    ray:['255,110,30','255,190,70','255,250,225'],gem:[1.6,.62,.2],
+    mk(){
+      const A='#ffa53c',A2='#f08a28',M1='#d93a2b',M2='#ff6a24',M3='#ffc23d',N='#4a2348',W='#fff3da',G='#ffd34d',C='#ff8a2e',b=new Part();
+      b.rbox(2,8,0,9,-4,4,2,A2).rbox(2,8,0,2,-4,6,1,A);for(const x of[3,5,7])b.box(x,x,0,1,7,7,W);b.box(2,8,6,7,3,5,N);b.mir();
+      b.rbox(-9,9,9,14,-4,4,2,A2).rbox(-11,11,13,24,-6,5,3,A).box(-9,9,9,11,-4,5,N).box(-2,2,9,11,6,6,G).rbox(-6,6,12,16,5,6,1,W);
+      b.box(-11,-8,13,20,-5,5,N).box(8,11,13,20,-5,5,N).box(-11,-11,16,17,-4,4,G,{glow:.5}).box(11,11,16,17,-4,4,G,{glow:.5});
+      diamond(b,18,6,C,'#fff0b0',G);
+      const h=new Part();
+      for(let x=-14;x<=14;x++)for(let y=-8;y<=18;y++){const d=Math.hypot(x,(y-4.5)*.98),a=Math.atan2(y-4.5,x),R=11+1.8*Math.abs(Math.sin(a*6));if(d>R)continue;for(let z=-4;z<=2;z++){if(d>R-(z===2||z===-4?1.4:0))continue;h.set(x,y,z,d>R-1.5?M3:d>R-3.4?M2:M1,d>R-1.5?{glow:.5}:null);}}
+      h.rbox(-6,6,-1,9,-3,5,2,A).rbox(-3,3,-1,3,6,8,1,W).box(-1,1,3,3,8,9,N).box(0,0,1,2,9,9,N).box(-2,2,-1,-1,8,8,'#c9476a');
+      sym(h,2,4,5,6,6,6,'#7df6ff',{glow:1,flat:true});sym(h,1,5,7,7,6,6,N);sym(h,4,6,10,12,2,3,A);sym(h,5,5,10,11,4,4,'#ff9fa8');h.box(-1,1,8,9,4,6,G);
+      const arm=new Part().rbox(-5,5,-3,6,-5,5,2,N).box(-6,6,1,2,-6,6,G).rbox(-4,4,-9,-3,-4,4,2,A).rbox(-5,5,-18,-9,-5,5,2,A2).box(-5,5,-12,-11,-5,5,M3,{glow:.8}).rbox(-5,5,-24,-18,-5,6,2,A);
+      for(const x of[-4,0,4])arm.box(x,x,-26,-23,6,7,W);
+      const a=arm.bake(),tl=[2,1.8,1.6,1.6].map(r=>seg(r,6,A2,A)),tuft=new Part().ell(0,0,-3,3.4,3.4,4.4,(x,y,z)=>z<-4?M3:M2,{glow:.6}).bake();
+      return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),L:a,R:a,tl:[...tl,tuft]};
+    },
+    extra(P,o,t){chain(o,P.tl,M.id(),[0,5.4,-2.4],5,HERO_S,i=>[i?.24:-.25,.3*Math.sin(t*2.4-i*.7)]);}
+  },
+  { // 激浪鲨侠
+    ray:['30,230,190','110,255,225','240,255,252'],gem:[.7,1.3,1],
+    mk(){
+      const A='#2f86c9',A2='#2568a6',W='#f3fbff',R='#ff5f6d',N='#16324f',C='#4dffd2',b=new Part();
+      b.rbox(2,8,0,9,-4,4,2,A2).rbox(1,9,0,1,-4,8,1,N);b.mir();sym(b,9,10,4,8,-4,-1,A);
+      b.rbox(-9,9,9,14,-4,4,2,A2).rbox(-11,11,12,25,-6,5,4,A).tint((x,y,z)=>z>=3&&Math.abs(x)<=7&&y>8?W:null);b.box(-9,9,9,10,-4,5,N).box(-2,2,9,10,6,6,C,{glow:.8});
+      for(const y of[14,17,20])sym(b,11,11,y,y,-2,2,N);diamond(b,18,6,C,'#eafffb',N);
+      for(let k=0;k<11;k++)b.box(-1,1,13+k,13+k,-7-Math.round((10-k)*.75)+(k>7?-2:0),-6,A2);
+      const h=new Part().rbox(-7,7,1,9,-6,5,3,A).ell(0,5,7,6,3.6,7,A).tint((x,y,z)=>y<=3&&z>-3?W:null);
+      sym(h,6,6,5,7,3,5,W);sym(h,7,7,5,6,4,5,'#0c1420');sym(h,7,7,6,6,5,5,C,{glow:1,flat:true});sym(h,5,6,8,8,3,6,N);
+      for(let k=0;k<8;k++)h.box(-1,1,9+k,9+k,-5-Math.floor(k*.4),2-k,A2);for(const x of[-2,2])h.set(x,6,13,N);for(let x=-5;x<=5;x+=2)h.set(x,1,8+(Math.abs(x)<4?2:0),W);
+      h.box(-4,4,1,1,2,9,R,{glow:.3});
+      const j=new Part().rbox(-5,5,-2,-1,-2,9,2,W).box(-4,4,0,0,0,8,R,{glow:.35});for(let x=-4;x<=4;x+=2)j.box(x,x,1,1,8,8,W);
+      const arm=new Part().rbox(-5,5,-3,6,-5,5,3,A).box(-5,5,-1,-1,-5,5,C,{glow:.7}).rbox(-4,4,-9,-3,-4,4,2,A2).rbox(-5,5,-18,-9,-5,5,2,A).tint((x,y,z)=>z>=4&&y<-8?W:null).rbox(-5,5,-24,-18,-5,5,2,N).box(-5,5,-19,-18,-5,5,C,{glow:.8});
+      for(let k=0;k<7;k++)arm.box(-1,1,-9-k,-9-k,-6-(6-k),-5,A2);
+      const a=arm.bake(),tl=[3,2.5,2].map(r=>seg(r,6,A,W)),fin=new Part();
+      for(let y=-8;y<=9;y++){const w=Math.max(1,4-Math.round(Math.abs(y)*.35)),z=-2-Math.round(Math.abs(y)*.6);fin.box(-1,1,y,y,z-w,z,A2);}
+      return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),j:j.bake(),L:a,R:a,tl:[...tl,fin.bake()]};
+    },
+    extra(P,o,t,st){
+      const H=o[1];o.push({part:P.j,s:HERO_S,R:M.mul(H.R,M.rx(.1+.13*(1+Math.sin(t*2.6))+(st.fire?.35:0))),T:add(H.T,M.ap(H.R,[0,.3,.5])),bev:.07});
+      chain(o,P.tl,M.id(),[0,4.6,-2],5,HERO_S,i=>[i?.05:-.1,.34*Math.sin(t*3.2-i*.8)]);
+    }
+  },
+  { // 疾风飞鹰
+    ray:['255,205,40','255,236,110','255,255,240'],gem:[1.6,1.15,.25],
+    mk(){
+      const A='#3d5fe0',A2='#2b429f',W='#f6f9ff',Y='#ffcb2e',N='#1c2650',C='#fff06a',b=new Part();
+      b.rbox(3,7,2,10,-3,3,1,W).box(4,6,0,3,-1,1,Y).box(3,3,0,0,1,6,Y).box(5,5,0,0,1,7,Y).box(7,7,0,0,1,6,Y).box(5,5,0,0,-5,-1,Y);b.mir();
+      b.rbox(-7,7,9,14,-4,4,2,A2).rbox(-10,10,13,24,-5,5,3,A).tint((x,y,z)=>z>=4&&Math.abs(x)<=Math.max(2,(y-8)*.55)?W:null);
+      for(let y=9;y<=13;y++)for(let x=-6;x<=6;x++)if((x+y)%3===0&&b.has(x,y,4))b.set(x,y,5,W);
+      diamond(b,18,6,C,'#ffffff',Y);b.box(-10,-5,23,24,3,6,Y).box(5,10,23,24,3,6,Y).box(-7,7,9,9,-4,4,Y);
+      for(let k=0;k<9;k++){const w=2+(k>>1);b.box(-w,w,9-Math.round(k*.5),9-Math.round(k*.5),-5-k,-5-k,k>6?Y:k%3?A2:A);}
+      const h=new Part().rbox(-5,5,0,9,-5,5,2,W).tint((x,y,z)=>y>=7||z<-1?A:null);
+      for(let k=0;k<6;k++){const w=k<3?2:k<5?1:0;h.box(-w,w,3-(k>3?k-3:0),5-(k>>1),5+k,5+k,k>4?'#f09a1e':Y);}h.box(-1,1,1,1,5,7,'#f09a1e');
+      sym(h,3,5,5,6,5,5,N);sym(h,3,4,5,6,6,6,C,{glow:1,flat:true});sym(h,2,5,7,7,5,6,A2);
+      for(const[x,n]of[[0,9],[-2,6],[2,6]])for(let k=0;k<n;k++)h.box(x,x+(x?0:0),9+Math.round(k*.75),10+Math.round(k*.75),1-k,2-k,k>n-3?C:Y,k>n-3?{glow:.7}:null);
+      const arm=new Part().rbox(-4,4,-3,5,-4,4,2,A).box(-5,5,3,4,-5,5,Y).box(-2,2,-9,-3,-2,2,W).rbox(-4,4,-18,-9,-4,4,2,A2).box(-4,4,-12,-11,-4,4,C,{glow:.8}).rbox(-3,3,-22,-18,-3,3,1,Y);
+      for(const x of[-3,0,3])arm.box(x,x,-25,-22,2,3,N);
+      const a=arm.bake(),wing=s=>{ // 一层层羽毛，越靠外越长
+        const p=new Part();for(let x=0;x<=24;x++){const top=Math.round(x*.62+3*Math.sin(x/24*Math.PI)),f=x>>2,len=6+f*1.7-(x%4===3?3:x%4===0?1:0);for(let k=0;k<=len;k++)p.set(x*s,top-k,k<3?0:-1,k<2?Y:k<5?A:k>len-2.4?C:(k>len*.62?W:A2),k>len-2.4&&k>=5?{glow:.55}:null);}
+        return p.box(Math.min(0,2*s),Math.max(0,2*s),-3,2,-1,1,N).bake();};
+      return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),L:a,R:a,wl:wing(1),wr:wing(-1)};
+    },
+    extra(P,o,t,st){const f=.12+.2*Math.sin(t*(st.fire?9:3));for(const s of[1,-1])o.push({part:s>0?P.wl:P.wr,s:HERO_S,R:M.mul(M.ry(s*.42),M.rz(s*f)),T:[s*2.2,o[0].T[1]+9.4,-2.9],glow:st.charge,bev:.07});}
+  },
+  { // 钻地机甲
+    ray:['255,150,30','255,215,90','255,252,230'],gem:[1.6,.95,.2],raise:-.95, // raise：平时把钻头抬起来，不插进地里
+    mk(){
+      const A='#ffc02e',A2='#eaa11c',N='#343a4a',S1='#c4cedd',S2='#8f9bb0',W='#fff6d8',R='#ff5a3c',b=new Part(),hz=(x,y)=>((x+y+80)%6)<3?N:A;
+      for(let z=-7;z<=7;z++)for(let y=0;y<=6;y++){if(Math.hypot(Math.max(0,Math.abs(z)-4),y-3)>3.4)continue;const rim=Math.abs(y-3)>=3||Math.abs(z)===7;b.box(3,9,y,y,z,z,rim?((z+y+20)%2?N:'#4b5266'):N);if(!rim)b.set(9,y,z,Math.hypot(z%4-(z<0?-2:2),y-3)<1.6?S1:N);}
+      b.rbox(4,8,6,10,-3,3,1,S2);b.mir();
+      b.rbox(-8,8,9,13,-4,4,1,N).rbox(-11,11,12,24,-6,5,1,A).tint((x,y,z)=>y===12||y===13?hz(x+z,y):null);b.box(-11,11,23,24,-6,5,A2);
+      for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.hypot(x,y);if(d<4.5)b.set(x,18+y,6,d>3.4?S2:W,d>3.4?null:{glow:1,flat:true});if(d<2.3)b.set(x,18+y,7,'#ffffff',{glow:1,flat:true});}
+      sym(b,7,9,15,21,6,6,N);for(const y of[16,18,20])sym(b,7,9,y,y,6,6,S1);
+      sym(b,6,8,16,28,-9,-7,S2);sym(b,6,8,27,28,-9,-7,N);sym(b,7,7,29,29,-8,-8,R,{glow:.9});b.rbox(-5,5,14,22,-9,-7,1,N);
+      const h=new Part().rbox(-6,6,0,8,-5,5,1,A).box(-6,6,0,1,-5,5,N).box(-5,5,3,6,6,6,'#1d2b3a',{flat:true});sym(h,2,4,4,5,7,7,'#7df6ff',{glow:1,flat:true});
+      h.box(-7,7,8,9,-5,8,A2).rbox(-6,6,9,12,-5,4,2,A).box(-2,2,9,11,5,6,S2).box(-1,1,9,11,7,7,W,{glow:1,flat:true}).box(-1,1,12,13,-2,0,N).box(-1,1,14,15,-2,0,R,{glow:.9});sym(h,7,8,2,6,-2,2,N);
+      const up=()=>new Part().rbox(-5,5,-4,5,-5,5,1,A).tint((x,y,z)=>y<=-3?hz(x+z,y):null).box(-3,3,-9,-4,-3,3,S2);
+      const L=up().rbox(-5,5,-18,-9,-5,5,1,A2).box(-5,5,-12,-11,-5,5,W,{glow:.8}).box(-4,4,-20,-19,-4,4,N);
+      for(let k=0;k<7;k++){const q=k<3?k:2;for(const s of[-1,1])L.box(Math.min((3+q-Math.max(0,k-4))*s,(4+q-Math.max(0,k-4))*s),Math.max((3+q-Math.max(0,k-4))*s,(4+q-Math.max(0,k-4))*s),-21-k,-21-k,-2,2,k>4?S1:S2);}
+      const Rr=up().rbox(-6,6,-15,-9,-6,6,2,N).box(-6,6,-13,-12,-6,6,R,{glow:.8});
+      const dr=new Part();for(let k=0;k<17;k++){const r=6.2*(1-k/17)+.4;for(let x=-7;x<=7;x++)for(let z=-7;z<=7;z++){const d=Math.hypot(x,z);if(d>r)continue;const g=((Math.atan2(z,x)/(Math.PI*2)*3+k*.28)%1+1)%1;if(d>r-1.6&&g<.36&&r>1.6)continue;dr.set(x,-k,z,g<.52?'#ffe07a':k>13?W:S1,g<.52?{glow:.35}:null);}}
+      return{body:b.bake(0,-.5,0),head:h.bake(0,-.5,0),L:L.bake(),R:Rr.bake(),dr:dr.bake()};
+    },
+    extra(P,o,t,st){const A=o[3];o.push({part:P.dr,s:HERO_S,R:M.mul(A.R,M.ry(t*(st.fire?22:st.work?9:2.2))),T:add(A.T,M.ap(A.R,[0,-15.5*HERO_S,0])),bev:.07});}
+  }
+];
+const heroCache={},heroParts=i=>heroCache[i]||(heroCache[i]=HERO[i].mk());
+function guardItems(t,st,i){
+  const g=st.charge,s=HERO_S,b=Math.sin(t*2.1)*.12,P=heroParts(i),q=(part,R,T)=>({part,s,R,T,glow:g,bev:.07});
+  const o=[q(P.body,M.id(),[0,b*.4,0]),q(P.head,M.ry(.14*Math.sin(t*.8)),[0,11.9+b,.4]),q(P.L,M.mul(M.rz(.12),M.rx(st.armL)),[7.4,10.3+b,0]),q(P.R,M.mul(M.rz(-.12),M.rx(st.armR>-1?st.armR+(HERO[i].raise||0):st.armR)),[-7.4,10.3+b,0])];
+  if(HERO[i].extra)HERO[i].extra(P,o,t,st);return o;
+}
 /* 今天是哪一只：按日期轮换，每天不同 */
 const bossOf=k=>{const q=/[?&]boss=(\d)/.exec(location.search);if(q)return(+q[1])%5;return Math.floor(pkey(k).getTime()/864e5+.5)%5;};
 const bossIdx=()=>bossOf(TODAY);
@@ -3310,11 +3406,11 @@ function drawBattle(t,dt){
   const c=curPh(),working=running&&c&&c.kind==='work',frac=c?1-remainOf(day.cur)/(c.dur*1000):0,fire=battle.beam>0;
   const charge=(working?.5+.6*frac:.45+.12*Math.sin(t*2))+(fire?.7:0),HT=[-gap,0,1],BT=[gap,0,0],RG=M.ry(.95),RD=M.mul(M.ry(B.yaw||-.7),M.rz(Math.sin(t*50)*.05*sh));
   const cheer=won?-2.7+.25*Math.sin(t*7):null,ga=cheer!=null?cheer:fire?(battle.kind?-1.9+Math.sin(t*16)*.5:-1.35):working?-.3-.28*Math.sin(t*4):.08*Math.sin(t*2);
-  const items=[{part:themeParts(bi).arena,bev:.14},...xf(guardItems(t,{charge,armL:ga,armR:cheer!=null?cheer:fire?ga:working?-.3+.28*Math.sin(t*4):-ga}),RG,add(HT,[0,won?Math.abs(Math.sin(t*4))*1.2:0,0]),won?.76:.88)];
+  const items=[{part:themeParts(bi).arena,bev:.14},...xf(guardItems(t,{charge,fire,work:working,armL:ga,armR:cheer!=null?cheer:fire?ga:working?-.3+.28*Math.sin(t*4):-ga},bi),RG,add(HT,[0,won?Math.abs(Math.sin(t*4))*1.2:0,0]),won?.76:.88)];
   battle.nextRoar-=dt;if(battle.nextRoar<0){battle.roar=1;battle.nextRoar=rand(6,11);}battle.roar=Math.max(0,battle.roar-dt*.75);
   if(!won)items.push(...xf(B.pose(BP,t,Math.sin(Math.min(1,battle.roar)*Math.PI)),RD,add(BT,[Math.sin(t*40)*.3*sh,0,0]),.94,{flash:battle.flash*.75,hp:battle.disp,bev:.06}));
   const hit=add(BT,M.ap(RD,mulS(B.hit,.92))),core=add(HT,M.ap(RG,[0,7.7,3.2]));
-  if(fire&&battle.kind===1)for(let i=0;i<7;i++){const q=clamp((1.25-battle.beam)*1.9-i*.13,0,1);if(q>0&&q<1){const a=add(core,mulS(sub3(hit,core),q));a[1]+=Math.sin(q*Math.PI)*(4+i%3*1.6);a[2]+=Math.sin(q*Math.PI)*(i%2?3:-2);items.push({part:PROPS.gem,s:.2,R:M.mul(M.ry(t*9+i),M.rx(t*7)),T:a,glow:1.2,noShadow:true});}}
+  if(fire&&battle.kind===1)for(let i=0;i<7;i++){const q=clamp((1.25-battle.beam)*1.9-i*.13,0,1);if(q>0&&q<1){const a=add(core,mulS(sub3(hit,core),q));a[1]+=Math.sin(q*Math.PI)*(4+i%3*1.6);a[2]+=Math.sin(q*Math.PI)*(i%2?3:-2);items.push({part:PROPS.gem,s:.2,R:M.mul(M.ry(t*9+i),M.rx(t*7)),T:a,tint:HERO[bi].gem,glow:1.2,noShadow:true});}}
   if(won)battle.boom.forEach(b=>items.push({part:UNIT,s:b.s,R:M.mul(M.ry(b.r),M.rx(b.r*1.3)),T:b.p,tint:b.c,em:.25}));
   if(won&&!battle.dead){
     battle.dead=true;for(let i=0;i<90;i++)battle.boom.push({p:add(hit,[rand(-3,3),rand(-3,5),rand(-3,3)]),v:[rand(-13,13),rand(4,20),rand(-8,12)],s:rand(.4,1.1),r:rand(0,6),c:hex01(pick([...th.orb,'#ffe066','#ffffff','#ff7ab8']))});sfx('roar');
@@ -3329,12 +3425,12 @@ function drawBattle(t,dt){
     if(battle.kind===0){
       const pr=Math.min(1,(1.25-battle.beam)/.22),a=Math.min(1,battle.beam/.3),ex=m[0]+(tg[0]-m[0])*pr,ey=m[1]+(tg[1]-m[1])*pr;
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-      [[26,'rgba(60,200,255,.28)'],[14,'rgba(110,240,255,.6)'],[5,'rgba(245,255,255,.96)']].forEach(([lw,col])=>{ctx.lineWidth=lw*(.82+.18*Math.sin(t*42))*Math.max(.2,a)*px;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(ex,ey);ctx.stroke();});ctx.restore();
+      [[26,.28],[14,.6],[5,.96]].map(([w,o],i)=>[w,`rgba(${HERO[bi].ray[i]},${o})`]).forEach(([lw,col])=>{ctx.lineWidth=lw*(.82+.18*Math.sin(t*42))*Math.max(.2,a)*px;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(ex,ey);ctx.stroke();});ctx.restore();
     }
     if((1.25-battle.beam)>(battle.kind?.55:.22)&&!won){
       if(!battle.hitDone){battle.hitDone=true;battle.flash=1;battle.shake=1;battle.roar=1;}
       const r=m[3]*4.2*Math.min(1,battle.beam/.3),g=ctx.createRadialGradient(tg[0],tg[1],0,tg[0],tg[1],Math.max(1,r));
-      g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(140,240,255,.6)');g.addColorStop(1,'rgba(120,240,255,0)');
+      g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,`rgba(${HERO[bi].ray[1]},.6)`);g.addColorStop(1,`rgba(${HERO[bi].ray[1]},0)`);
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.beginPath();ctx.arc(tg[0],tg[1],Math.max(1,r),0,Math.PI*2);ctx.fill();ctx.restore();
     }
     battle.beam-=dt;
@@ -3342,7 +3438,7 @@ function drawBattle(t,dt){
   battle.flash=Math.max(0,battle.flash-dt*3);battle.shake=Math.max(0,battle.shake-dt*2);
   if(working&&Math.random()<.6){const s=proj(add(HT,M.ap(RG,[rand(-5,5),rand(1,12),3.5])));battle.sparks.push({x:s[0],y:s[1],vy:-rand(22,54),life:1});}
   ctx.save();ctx.globalCompositeOperation='lighter';
-  battle.sparks.forEach(s=>{s.y+=s.vy*dt;s.life-=dt*1.25;ctx.fillStyle=`rgba(130,248,255,${Math.max(0,s.life)})`;ctx.fillRect(s.x-1.6,s.y-1.6,3.2,3.2);});
+  battle.sparks.forEach(s=>{s.y+=s.vy*dt;s.life-=dt*1.25;ctx.fillStyle=`rgba(${HERO[bi].ray[1]},${Math.max(0,s.life)})`;ctx.fillRect(s.x-1.6,s.y-1.6,3.2,3.2);});
   ctx.restore();battle.sparks=battle.sparks.filter(s=>s.life>0);
   drawMotes(ctx,w,h,th,t);
 
