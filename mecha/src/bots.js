@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { Kit, G } from './kit.js';
 import { suitUp } from './armor.js';
-import { buildFrame, idleFrame, solveArm, demoArms, setDemo } from './frame.js';
+import { flame3 } from './pel.js';
+import { setLod, buildFrame, idleFrame, solveArm, demoArms, setDemo } from './frame.js';
 import { mkPelican, posePelican, bld, withDet, mHero, T } from './pel.js';
 const PI = Math.PI;
 const put = (node, f) => { const k = new Kit(); f(k); const g = k.build(); suitUp(g); node.add(g); return g; };
@@ -106,7 +107,19 @@ const HEROES = [
     put(r.body, k => { k.add(G.box(0.9, 0.8, 0.42, 0.12, 4), '#2b3344', { m: M, pos: [0, 0.52, 0.66] }); for (let i = 0; i < 5; i++) k.add(G.box(0.92, 0.07, 0.44, 0.02), i % 2 ? '#2b3344' : '#ffd23c', { pos: [0, 0.22 + i * 0.15, 0.67] }); k.add(G.cyl(0.09, 0.09, 0.7, 14), '#8b97aa', { m: M, pos: [0.34, 1.05, 0.7], mirror: true }).add(G.tor(0.1, 0.03, 8, 20), '#ff9a1e', { m: GL, glow: 1.5, pos: [0.34, 1.4, 0.7], rot: [PI / 2, 0, 0], mirror: true }); }); } },
 ];
 const hc = {};
-export function partner(i) { if (hc[i]) return hc[i]; const s = HEROES[i], r = buildFrame(s, { wing: s.wing, head: s.head }); s.gear(r); return hc[i] = r; }
+export function partner(i) { if (hc[i]) return hc[i]; const s = HEROES[i], r = buildFrame(s, { wing: s.wing, head: s.head }); s.gear(r); setLod(r, true); return hc[i] = r; }
+// ---------- 天上的兩台主角：Robo Spark 和鵜鶘機甲（訓練就是幫它們充能） ----------
+const wing = {};
+export function wingman(id) {
+  if (wing[id]) return wing[id]; const g = new THREE.Group(); let r;
+  if (id === 'mecha') { const P = mkPelican(); P.setHat(0); P.root.rotation.y = PI / 2; P.root.position.y = -1.2; g.add(P.root); const f = [-0.36, 0.36].map(z => flame3(P.body, -0.95, 0.3, z, 0.8)); r = { g, pel: P, f }; }
+  else { const s = TRAIN.coach, q = buildFrame(s, { wing: 0.95 }); s.gear(q); setLod(q, true); q.root.scale.setScalar(1.05); g.add(q.root); r = { g, q }; }
+  return wing[id] = r;
+}
+export function poseWing(r, t, o) {
+  if (r.pel) { mHero.color.setScalar(1); posePelican(r.pel, { t, dt: 0.03, mouth: o.fire ? 0.7 : 0.05, en: 0.2 + 0.75 * o.energy, look: 1, flap: 1, boost: 1 }); r.pel.legs.forEach((l, i) => (l.rotation.z = -0.95 - i * 0.1)); r.f.forEach((f, i) => f.scale.set(0.62 + Math.sin(t * 38 + i) * 0.1, 0.8, 0.8)); }
+  else { idleFrame(r.q, t, 1); const f = o.fire ? 1 : 0; solveArm(r.q.arms[1], 0.3 + f * 0, 0.74, -1.12, 0.8, -0.6, 0); solveArm(r.q.arms[0], 0.95, 0.1, 0.35, 0.6, 0.2, 1); r.q.legs.forEach((l, i) => { l.leg.rotation.x = -0.5 - i * 0.18; l.shin.rotation.x = 0.5; }); r.q.mat.userData.u.uPow.value = 0.7 + o.energy * 0.9; }
+}
 // o: work 訓練中、charge 能量、fire 發射、kind、win
 export function posePartner(r, t, o) {
   const c = o.win ? 1 : 0; idleFrame(r, t, o.fire || o.win ? 1 : o.work ? 0.45 : 0.2); if (r.tail) r.tail.rotation.y = Math.sin(t * 2.4) * 0.2; if (r.drill) r.drill.rotation.y = t * (o.fire ? 30 : o.work ? 9 : 1.5);

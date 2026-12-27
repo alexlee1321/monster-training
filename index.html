@@ -679,6 +679,14 @@ button.coach-name{border-radius:8px;background:rgba(6,14,38,.82);border-color:rg
 @media (prefers-reduced-motion:reduce){.trophy svg{animation:none}}
 @media (min-width:901px) and (max-width:1100px){.stat{padding:4px 2px;gap:2px;overflow:hidden}.stat b{font-size:12.5px;white-space:nowrap}.stat span{font-size:8.6px;letter-spacing:-.25px}.checkin .card-h{font-size:14px}}
 html[lang^=en] .ph-label{font-size:clamp(12px,8.3cqw,30px)}
+.card.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.glass.train{background:var(--corner),linear-gradient(180deg,rgba(9,18,46,.84),rgba(9,18,46,.5) 20%,rgba(9,18,46,.14) 27%,rgba(9,18,46,.14) 66%,rgba(9,18,46,.72) 80%,rgba(9,18,46,.86))}
+.card.glass.battle{background:var(--corner),linear-gradient(180deg,rgba(12,22,54,.8),rgba(9,16,42,.72))}
+.card.glass.checkin{background:var(--corner),linear-gradient(180deg,rgba(12,22,54,.8),rgba(9,16,42,.64) 45%,rgba(9,16,42,.76))}
+.ring-center{background:radial-gradient(closest-side,rgba(5,12,34,.92) 76%,rgba(5,12,34,.55) 82%,transparent 82%)}
+.ring-wrap::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(5,12,34,.55) 88%,transparent 100%)}
+.next,.proj-info,.card-h small{color:#e3edff;text-shadow:0 1px 3px rgba(4,8,26,.95),0 0 8px rgba(4,8,26,.8)}
+.day:not(.today):not(.done){background:rgba(12,26,62,.74)}
 </style>
 </head>
 <body>
@@ -776,7 +784,7 @@ html[lang^=en] .ph-label{font-size:clamp(12px,8.3cqw,30px)}
 
   <!-- 战斗卡（每日 Boss） -->
   <section class="card glass battle tilt">
-    <div class="card-h"><span id="battleTitle">⚔️ 今日 Boss 战</span><small id="battleSub">训练就是帮机甲充能！</small></div>
+    <div class="card-h"><span id="battleTitle">⚔️ 今日 Boss 战</span><small id="battleSub">训练就是给两台机甲充能！</small></div>
     <canvas id="battleCanvas"></canvas>
     <div class="hp">
       <div class="hp-row"><span id="bossHpName"></span><span id="hpTxt">100%</span></div>
@@ -1010,7 +1018,7 @@ const I18N={
     blocksTitle:'每完成一组，就充满一格能量',
     btnReset:'↺ 重来',btnStart:'▶ 开始',btnResume:'▶ 继续',btnPause:'⏸ 暂停',btnAgain:'🔁 再练一次',btnMore:'➕ 接着练',btnSkip:'⏭ 长按跳过',
     skipTitle:'长按跳过这一段',
-    battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是帮机甲充能！',
+    battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是给两台机甲充能！',mxE:['Robo Spark','鹈鹕机甲'],
     bossHpName:'{bossIc} {boss} HP',
     battleTipWork:'每坚持完一段，{hero}就攻击一次！做完今天 3 个项目就能打败{boss}。',
     battleTipDone:'🏆 今天的{boss}被打败啦！明天来的是「{nextBoss}」，准备好哦～',
@@ -1177,12 +1185,12 @@ const I18N={
     clearAsk2:'真的确定吗？最后确认一次。',clearOk2:'确定清除',clearNo2:'不要了',
     lines:{
       ready:['准备好了吗？{coach}陪你开练！','深呼吸，放松肩膀，对着屏幕坐正～','机甲能量启动，出发！'],
-      straight:['左臂伸直，像{hero}一样强壮！','伸直伸直，正在给机甲充能！','坚持住，你是最棒的机甲勇士！','手臂直直的，像一把光剑 ⚔️'],
-      bent:['弯起来～练出机甲小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！举起能量核心 ⚡'],
-      flex:['双手握紧，跟着我一起数！','慢慢弯，慢慢伸直～','{hero}正在充能 ⚡','{boss}快顶不住啦！'],
-      rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','像转动机甲方向盘一样 🌀','能量光波准备发射 ⚡'],
-      rest:['休息一下，喝口水 💧','甩甩手，放松一下～','太厉害了！给你点个大大的赞 👍'],
-      done:['你是真正的怪兽克星！','今天又变强了一级 💪','教练和{hero}为你骄傲！']
+      straight:['左臂伸直，像{hero}一样强壮！','伸直伸直，正在给 Robo Spark 充能！','坚持住，你是最棒的机甲勇士！','手臂直直的，像一把光剑 ⚔️'],
+      bent:['弯起来～练出机甲小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！鹈鹕机甲的能量上来啦 ⚡'],
+      flex:['双手握紧，一起给鹈鹕机甲充能！','慢慢弯，慢慢伸直～','{hero}正在充能 ⚡','{boss}快顶不住啦！'],
+      rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','像转动机甲方向盘一样 🌀','转一下，两台机甲都多一格电 ⚡'],
+      rest:['休息一下，喝口水 💧','甩甩手，Robo Spark 和鹈鹕也歇一下～','太厉害了！给你点个大大的赞 👍'],
+      done:['你是真正的怪兽克星！','Robo Spark 和鹈鹕机甲都充到电啦 💪','教练和{hero}为你骄傲！']
     }
   },
   en:{
@@ -1206,7 +1214,7 @@ const I18N={
     blocksTitle:'Each completed set fills one energy cell',
     btnReset:'↺ Reset',btnStart:'▶ Start',btnResume:'▶ Resume',btnPause:'⏸ Pause',btnAgain:'🔁 Practice Again',btnMore:'➕ Keep Going',btnSkip:'⏭ Hold Skip',
     skipTitle:'Hold to skip this step',
-    battleTitle:'⚔️ Boss of the Day',battleSub:'Training powers the mecha!',
+    battleTitle:'⚔️ Boss of the Day',battleSub:'Training charges both mechas!',mxE:['Robo Spark','Pelican Mecha'],
     bossHpName:'{bossIc} {boss} HP',
     battleTipWork:'Every finished set is an attack! Finish all 3 tasks to defeat the {boss}.',
     battleTipDone:'🏆 {boss} defeated! Tomorrow: {nextBoss}. Get ready!',
@@ -1373,12 +1381,12 @@ const I18N={
     clearAsk2:'Are you sure? This cannot be undone.',clearOk2:'Yes, Erase',clearNo2:'Keep Data',
     lines:{
       ready:['Ready? {coach} is with you!','Deep breath, relax shoulders, face the screen!','Power up your mecha!'],
-      straight:['Straighten your left arm like {hero}!','Nice and straight—charging the mecha!','Hold strong, Mecha Hero!','Straight as a beam sword ⚔️'],
-      bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up like lifting a power core ⚡'],
-      flex:['Clasp both hands and count with me!','Slow bend, slow stretch!','{hero} is charging ⚡','{boss} can\'t stop you!'],
-      rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Steer it like a mecha wheel 🌀','Energy beam charging ⚡'],
-      rest:['Take a breather & sip some water 💧','Shake your arm loose and relax!','Awesome work! Big thumbs up 👍'],
-      done:['You are a true Monster Buster!','Level up! Stronger every day 💪','{coach} & {hero} are proud of you!']
+      straight:['Straighten your left arm like {hero}!','Nice and straight, charging Robo Spark!','Hold strong, Mecha Hero!','Straight as a beam sword ⚔️'],
+      bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up! Pelican Mecha is charging ⚡'],
+      flex:['Clasp both hands, charge Pelican Mecha!','Slow bend, slow stretch!','{hero} is charging ⚡','{boss} can\'t stop you!'],
+      rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Steer it like a mecha wheel 🌀','Every turn charges both mechas ⚡'],
+      rest:['Take a breather & sip some water 💧','Shake it loose, both mechas rest too!','Awesome work! Big thumbs up 👍'],
+      done:['You are a true Monster Buster!','Robo Spark and Pelican Mecha are charged 💪','{coach} & {hero} are proud of you!']
     }
   }
 };
@@ -3475,6 +3483,15 @@ function mxMotes(ctx,w,h,th,t,n){
   for(let i=0;i<n;i++){const sp=.05+hash(i,1,3)*.09;let y=(hash(i,3,1)+t*sp)%1;if(th.vy<0)y=1-y;const x=(hash(i,2,1)+Math.sin(t*.6+i)*.018)*w,s=u*(.18+hash(i,6,2)*.3);ctx.globalAlpha=(.3+.5*Math.abs(Math.sin(t*1.4+i)))*Math.min(1,(1-Math.abs(y*2-1))*3);ctx.fillStyle=th.orb[i%th.orb.length];ctx.beginPath();ctx.arc(x,y*h,s,0,7);ctx.fill();ctx.globalAlpha*=.28;ctx.beginPath();ctx.arc(x,y*h,s*2.6,0,7);ctx.fill();}
   ctx.restore();
 }
+/* 对话框和名字按钮以外、可以放教练的范围（按两行对话框预留，换句子时画面不跳） */
+let sfK='',sfV=null,sfT=0;
+function mxSafe(w,h){
+  const k=[w,h,S.lang,camOn()].join(),n=Date.now();if(k===sfK&&n-sfT<3000)return sfV;sfK=k;sfT=n;
+  const c=ccv.getBoundingClientRect(),q=$('#bubble').getBoundingClientRect(),m=$('#coachName').getBoundingClientRect(),z=c.height/h||1;let a=.05,b=.95;
+  if(q.height&&q.top>c.top-4&&q.top<c.top+c.height*.4)a=Math.min(.32,((q.top-c.top)/z+(parseFloat(getComputedStyle($('#bubble')).fontSize)||13)*2.7+22)/h);
+  if(m.height&&m.bottom<c.bottom+4&&m.top>c.top+c.height*.6)b=Math.max(.7,((m.top-c.top)/z-3)/h);
+  return sfV=[.03,a,.97,b];
+}
 function mxCoach(t,dt){
   const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
   const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
@@ -3482,7 +3499,7 @@ function mxCoach(t,dt){
   coach.hop=Math.max(0,coach.hop-dt*1.8);
   const bob=Math.sin(t*2.2)*.12+(pose==='cheer'?Math.abs(Math.sin(t*7))*1:0)+Math.sin((1-coach.hop)*Math.PI)*(coach.hop>0?2.4:0),work=pose==='straight'||pose==='bent'||pose==='flex'||pose==='rotate';
   const g=1-Math.exp(-dt*4),tz=work?1:0,ty=work?(pose==='rotate'?.42:pose==='flex'?1.25:.82):.42;coach.zoom=(coach.zoom||0)+(tz-(coach.zoom||0))*g;coach.yaw=(coach.yaw==null?ty:coach.yaw)+(ty-(coach.yaw==null?ty:coach.yaw))*g;
-  const M1=MX.coach(ctx,w,h,{world:ti,skin:curSkin().id,l:coach.l,r:coach.r,p:coach.p,pose,t,bob,yaw:coach.yaw+.1*Math.sin(t*.42),zoom:coach.zoom,dpr:mxDpr()});
+  const M1=MX.coach(ctx,w,h,{world:ti,skin:curSkin().id,l:coach.l,r:coach.r,p:coach.p,pose,t,bob,yaw:coach.yaw+.1*Math.sin(t*.42),zoom:coach.zoom,dpr:mxDpr(),lod:camOn()||VIEW.q<1.25,safe:mxSafe(w,h),ext:[kidPose(pose,0,0,1),kidPose(pose,0,.5,1),kidPose(pose,0,.5,-1)]});
   mxMotes(ctx,w,h,th,t,14);
   if(pose==='rotate'){const q=M1.proj(M1.mid),a=-M1.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*M1.k*4.4,{a,T:45,hit:[a<=-45,a>=45],half:rs?(rs.half?1:0):null,go:rs?turnSide(rs.n):0});}
 }
@@ -3563,7 +3580,7 @@ function mxBattle(t,dt){
   battle.nextRoar-=dt;if(battle.nextRoar<0){battle.roar=1;battle.nextRoar=rand(6,11);}battle.roar=Math.max(0,battle.roar-dt*.75);
   if(won&&!battle.dead){battle.dead=true;for(let i=0;i<90;i++)battle.boom.push({p:[(battle.at||2.6)+rand(-1,1),rand(1.4,4),rand(-1,1)],v:[rand(-5,5),rand(2,8),rand(-3,5)],s:rand(.12,.34),r:rand(0,6),c:hex01(pick([...th.orb,'#ffe066','#cfe0f4','#59677f']))});sfx('roar');}
   if(!allDone()){battle.dead=false;battle.boom=[];}
-  const V=MX.battle(ctx,w,h,{world:bi,t,work:working,charge,fire,kind:battle.kind,win:won,hp:battle.disp,hit:battle.flash,shake:battle.shake,roar:Math.sin(Math.min(1,battle.roar)*Math.PI),dpr:mxDpr(),
+  const sk=curSkin().id,wings=['mecha','coach'].filter(k=>k!==sk),energy=clamp(1-battle.disp,0,1),V=MX.battle(ctx,w,h,{wings,energy,safe:[.02,30/h,.98,1-32/h],world:bi,t,work:working,charge,fire,kind:battle.kind,win:won,hp:battle.disp,hit:battle.flash,shake:battle.shake,roar:Math.sin(Math.min(1,battle.roar)*Math.PI),dpr:mxDpr(),
     debris:won?battle.boom.map(b=>({s:b.s,R:M.mul(M.ry(b.r),M.rx(b.r*1.3)),T:b.p,tint:b.c,em:.15,pat:0,bev:.12})):null});
   battle.at=V.foe[0]-(V.me[0]+V.foe[0])/2;
   battle.boom.forEach(b=>{b.v[1]-=10*dt;b.p=add(b.p,mulS(b.v,dt));b.r+=dt*5;if(b.p[1]<.12&&b.v[1]<0){b.p[1]=.12;b.v[1]*=-.35;b.v[0]*=.6;b.v[2]*=.6;b.s-=dt*.7;}});battle.boom=battle.boom.filter(b=>b.s>.05);
@@ -3587,7 +3604,14 @@ function mxBattle(t,dt){
   if(working&&Math.random()<.6){const s=proj([V.me[0]+rand(-1,1),rand(.3,3.4),1.4]);battle.sparks.push({x:s[0],y:s[1],vy:-rand(22,54),life:1});}
   battle.sparks.forEach(s=>{s.y+=s.vy*dt;s.life-=dt*1.25;ctx.fillStyle=`rgba(${C[1]},${Math.max(0,s.life)})`;ctx.beginPath();ctx.arc(s.x,s.y,1.9,0,7);ctx.fill();});
   ctx.restore();battle.sparks=battle.sparks.filter(s=>s.life>0);
+  // 训练时能量从孩子这边流向 Robo Spark 和鹈鹕机甲
+  if(working&&!won){ctx.save();ctx.globalCompositeOperation='lighter';wings.forEach((k,i)=>{const e=proj(V.wing[i]),col=k==='mecha'?'255,190,60':'90,225,255',sx=-12,sy=h*.86,mx=e[0]*.2-10,my=e[1]+(sy-e[1])*.35;
+    for(let n=0;n<12;n++){const v=(t*.42+n/12+i*.04)%1,u=1-v,X=u*u*sx+2*u*v*mx+v*v*e[0],Y=u*u*sy+2*u*v*my+v*v*e[1];glowAt(X,Y,3+4*Math.sin(v*Math.PI),'rgba(255,255,255,.9)',`rgba(${col},.55)`);}
+    glowAt(e[0],e[1],e[3]*(.7+.08*Math.sin(t*6+i)),`rgba(${col},.22)`,`rgba(${col},.12)`);});ctx.restore();}
   mxMotes(ctx,w,h,th,t,20);
+  // 两台机甲的充能条＝今天训练完成多少
+  {const bw=(w-24)/2,nm=tr('mxE');[['90,225,255','#5df4ff'],['255,190,60','#ffb62e']].forEach(([rg,cl],i)=>{const x=8+i*(bw+8),y=7,hh=19;ctx.fillStyle='rgba(6,14,38,.78)';ctx.strokeStyle=`rgba(${rg},.7)`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+6,y);ctx.lineTo(x+bw,y);ctx.lineTo(x+bw-6,y+hh);ctx.lineTo(x,y+hh);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.font='900 11px system-ui,"Microsoft YaHei"';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText('⚡'+nm[i],x+10,y+13.5);const tx=x+16+ctx.measureText('⚡'+nm[i]).width,n=10,cw=(x+bw-10-tx)/n;for(let j=0;j<n;j++){const on=clamp(energy*n-j,0,1);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);if(on>0){ctx.fillStyle=cl;ctx.fillRect(tx+j*cw,y+5.5,(cw-2)*on,8);}else if(j===Math.floor(energy*n)&&working){ctx.fillStyle=`rgba(${rg},${.25+.25*Math.sin(t*6)})`;ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);}}});}
   if(th.rain){battle.bolt-=dt;if(battle.bolt<-6-3*hash(Math.floor(t),1,1))battle.bolt=.3;if(battle.bolt>0){ctx.fillStyle=`rgba(220,240,255,${battle.bolt*.7})`;ctx.fillRect(0,0,w,h);}}
   const tag=(txt,x,y)=>{ctx.font='900 12px system-ui,"Microsoft YaHei"';ctx.textAlign='center';const tw=ctx.measureText(txt).width+22;x=clamp(x,tw/2+5,w-tw/2-5);ctx.beginPath();ctx.moveTo(x-tw/2+7,y-15);ctx.lineTo(x+tw/2,y-15);ctx.lineTo(x+tw/2-7,y+6);ctx.lineTo(x-tw/2,y+6);ctx.closePath();ctx.fillStyle='rgba(6,14,38,.74)';ctx.fill();ctx.strokeStyle='rgba(110,220,255,.55)';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(txt,x,y);};
   tag(tr('heroName'),proj(V.me)[0],h-9);if(!won)tag(tr('bossName'),proj(V.foe)[0],h-9);
@@ -4622,12 +4646,12 @@ document.querySelectorAll('.tilt').forEach(el=>{
   function drawWorld(){
     const d=Math.min(1.5,window.devicePixelRatio||1),W=innerWidth,H=innerHeight,th=theme();
     wc.width=Math.round(W*d);wc.height=Math.round(H*d);const ctx=wc.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
-    if(isMX())MX.world(ctx,W,H,{world:bossIdx(),at:[MX.SPOT.battle[bossIdx()]-8,5.4,-20],eye:[MX.SPOT.battle[bossIdx()]-8,6.2,21],dpr:d});
+    if(isMX()){const v=[[10,8,-20,0,6,24],[10,8,-20,0,6,24],[-40,6,-14,-46,5,18],[10,8,-20,0,6,24],[-40,6,-14,-46,5,18]][bossIdx()];MX.world(ctx,W,H,{world:bossIdx(),at:v.slice(0,3),eye:v.slice(3),dpr:d});}
     else drawSky(ctx,W,H,Object.assign({},th,{cloud:'rgba(0,0,0,0)'}),3,.8);
     const at=[0,9,-6];
     if(VIEW.mode==='classic')    R3.render(ctx,W,H,[{part:themeParts(bossIdx()).arena,bev:.18}],litOf(th,{at,eye:[-6,15,38],fov:.74,fr:[54,100],cen:[0,3,-6],rad:36,bloom:.9}));
     R3.shrink();
-    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,12,52,.42)');g.addColorStop(1,'rgba(14,12,52,.24)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,0,H);if(isMX()){g.addColorStop(0,'rgba(10,14,48,.2)');g.addColorStop(.3,'rgba(10,14,48,.02)');g.addColorStop(1,'rgba(10,14,48,.16)');}else{g.addColorStop(0,'rgba(14,12,52,.42)');g.addColorStop(1,'rgba(14,12,52,.24)');}ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     document.documentElement.style.setProperty('--th1',th.sky[1]);document.documentElement.style.setProperty('--th2',th.sky[2]);
   }
   function drawClouds(){
@@ -4688,7 +4712,7 @@ requestAnimationFrame(frame);
 /* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
-  const sc=document.createElement('script');sc.src='mecha/engine.js?v=3ccf4ba75e';sc.onerror=fail;
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=9055aeafb4';sc.onerror=fail;
   sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }
