@@ -4712,7 +4712,7 @@ requestAnimationFrame(frame);
 /* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
-  const sc=document.createElement('script');sc.src='mecha/engine.js?v=9055aeafb4';sc.onerror=fail;
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=ddc5c9a7ce';sc.onerror=fail;
   sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }

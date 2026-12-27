@@ -130,7 +130,7 @@ const MX = {
     const s = o.safe || [0.04, 0.06, 0.96, 0.94], key = ['c', o.world, o.skin, o.pose, Math.round(w), Math.round(h), ...s.map(v => Math.round(v * 100))].join();
     const view = fitted(key, () => {
       const pts = []; for (const e of o.ext || [[o.l, o.r, o.p]]) { place({ l: e[0], r: e[1], p: e[2], pose: o.pose, demo: work ? 1 : 0 }, yw); gather(r.root, pts); if (work) { const m = [(e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2, (e[0][2] + e[1][2]) / 2]; if (o.pose === 'flex') pts.push(mapW([m[0], m[1] + 4.3, m[2]], yw)); if (o.pose === 'rotate') for (const [a, b] of [[-3.4, 0], [3.4, 0], [0, 3.6]]) pts.push(mapW([m[0] + a, m[1] + b, m[2] + 1.1], yw)); } }
-      pts.push([x - 1.45, 0, z], [x + 1.45, 0, z], [x, 0, z + 2.3]); return fitCam(work ? pts.filter(p => p[0] > x - 1.25) : pts, s, [0, 0.1, 1], 30, w / h); /* 示範時背後的翅膀、背包可以出框，把手臂放大 */ }, o.snap ? 1 : 0.12);
+      const bust = work && h < 240; /* 開鏡頭時畫框很小：示範時取到大腿以上，手臂才夠大 */ if (!bust) pts.push([x - 1.45, 0, z], [x + 1.45, 0, z], [x, 0, z + 2.3]); return fitCam(work ? pts.filter(p => p[0] > x - 1.25 && (!bust || p[1] > 1.7)) : pts, s, [0, 0.1, 1], 30, w / h); /* 示範時背後的翅膀、背包可以出框，把手臂放大 */ }, o.snap ? 1 : 0.12);
     place(Object.assign({ demo: o.zoom || 0, bob: o.bob, cheer: o.pose === 'cheer', mouth: o.pose === 'cheer' ? 0.6 : 0 }, o), o.yaw);
     const toW = p => mapW(p, o.yaw, o.bob), mid = [(o.l[0] + o.r[0]) / 2, (o.l[1] + o.r[1]) / 2, (o.l[2] + o.r[2]) / 2], ang = Math.atan2(o.l[1] - o.r[1], o.l[0] - o.r[0]);
     if (o.pose === 'flex') { const p = prop('cell'); p.position.set(...toW([mid[0], mid[1] + 1.9, mid[2]])); p.rotation.set(0.3, o.t * 1.6, 0); p.scale.setScalar(S); list.push(p); }
