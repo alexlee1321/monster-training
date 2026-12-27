@@ -107,14 +107,14 @@ const MX = {
   prepare(i) { setWorld(i); boss(i); partner(i); },
   // 教練示範
   coach(ctx, w, h, o) {
-    MX.tick(o.t); setWorld(o.world); haze(0.42); const x = SPOT.coach[o.world], z = 0, r = trainer(o.skin), S = 1.3, list = [r.root, pad()];
-    poseTrainer(r, o, o.t, { bob: o.bob, cheer: o.pose === 'cheer', mouth: o.pose === 'cheer' ? 0.6 : 0 });
+    MX.tick(o.t); setWorld(o.world); haze(0.42 - 0.3 * (o.zoom || 0)); const x = SPOT.coach[o.world], z = 0, r = trainer(o.skin), S = 1.3, list = [r.root, pad()];
+    poseTrainer(r, o, o.t, { demo: o.zoom || 0, bob: o.bob, cheer: o.pose === 'cheer', mouth: o.pose === 'cheer' ? 0.6 : 0 });
     r.root.rotation.set(0, PI + o.yaw, 0); r.root.scale.setScalar(S); r.root.position.set(x, r.root.position.y * S - (r.foot * S - r.foot) * 0 + 0.17, z); pad().position.set(x, 0, z);
     const cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), F = 0.15 * S, SY = r.foot * S + 0.7 * S + 0.17 + (o.bob || 0) * F;
     const toW = p => [x + (p[0] * cy + p[2] * sy) * F, SY + (p[1] - 8.75) * F, z + (-p[0] * sy + p[2] * cy) * F], mid = [(o.l[0] + o.r[0]) / 2, (o.l[1] + o.r[1]) / 2, (o.l[2] + o.r[2]) / 2], ang = Math.atan2(o.l[1] - o.r[1], o.l[0] - o.r[0]);
     if (o.pose === 'flex') { const p = prop('cell'); p.position.set(...toW([mid[0], mid[1] + 1.9, mid[2]])); p.rotation.set(0.3, o.t * 1.6, 0); p.scale.setScalar(S); list.push(p); }
     if (o.pose === 'rotate') { const p = prop('wheel'); p.position.set(...toW([mid[0], mid[1], mid[2] + 1.1])); p.rotation.set(0, o.yaw, 0); p.rotateZ(ang); p.scale.setScalar(S * 0.72); list.push(p); }
-    show(list); const zm = (o.zoom || 0) * (r.isPel ? 0.45 : 1), sw = Math.sin(o.t * 0.42) * 0.07, D = 11.6 - zm * 3, at = [x + zm * 0.62, 2.6 + zm * 0.5, z];
+    show(list); const zm = (o.zoom || 0) * (r.isPel ? 0.75 : 1), sw = Math.sin(o.t * 0.42) * 0.07, D = 11.6 - zm * 3, at = [x + zm * 0.62, 2.6 + zm * 0.5, z];
     const pr = shoot(ctx, w, h, { dpr: o.dpr, fov: 30, minAsp: 0.66, at, eye: [at[0] + Math.sin(sw) * D, at[1] + 1.4, at[2] + Math.cos(sw) * D], cen: [x, 0, z], rad: 5, fill: 1.5 });
     return { proj: pr, mid: toW([mid[0], mid[1], mid[2] + 1.1]), ang, k: F };
   },

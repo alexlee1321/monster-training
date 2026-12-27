@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Kit, G } from './kit.js';
 import { suitUp } from './armor.js';
-import { buildFrame, idleFrame, solveArm } from './frame.js';
+import { buildFrame, idleFrame, solveArm, demoArms, setDemo } from './frame.js';
 import { mkPelican, posePelican, bld, withDet, mHero, T } from './pel.js';
 const PI = Math.PI;
 const put = (node, f) => { const k = new Kit(); f(k); const g = k.build(); suitUp(g); node.add(g); return g; };
@@ -64,11 +64,12 @@ const cache = {};
 export function trainer(id) {
   if (cache[id]) return cache[id];
   let r; if (id === 'mecha') r = pelTrainer(); else { const s = TRAIN[id] || TRAIN.coach; r = buildFrame(s, { wing: s.wing === undefined ? 0.8 : s.wing, head: s.head }); s.gear(r); }
-  cuffs(r); r.root.traverse(o => { if (o.isMesh && !o.material.transparent && !o.material.isMeshBasicMaterial) o.castShadow = true; }); return cache[id] = r;
+  cuffs(r); demoArms(r); r.root.traverse(o => { if (o.isMesh && !o.material.transparent && !o.material.isMeshBasicMaterial) o.castShadow = true; }); return cache[id] = r;
 }
 // 手的位置用舊版同一套座標（示範動作的意思完全一樣）：x 左右、y 高、z 往前
 const F = 0.15;
 export function poseTrainer(r, st, t, o = {}) {
+  const dk = o.demo || 0; setDemo(r, dk); if (r.isPel) { mHero.color.setScalar(1 - dk * 0.55); r.pel.wL.visible = r.pel.wR.visible = dk < 0.5; }
   const b = o.bob || 0; if (r.isPel) { const wk = ['straight', 'bent', 'flex', 'rotate'].includes(st.pose); posePelican(r.pel, { t, dt: 0.03, mouth: o.mouth || 0, en: wk ? 0.05 : 0.8, look: 1, flap: o.cheer ? 1 : 0 }); if (wk) { r.pel.head.rotation.z += 0.42; r.pel.head.position.x = 0.02; } else r.pel.head.position.x = 0.12; /* 示範時嘴往上抬，不擋手臂 */ } else idleFrame(r, t, o.cheer ? 1 : 0);
   if (r.tail) r.tail.rotation.y = Math.sin(t * 2) * 0.18;
   [st.l, st.r].forEach((h, i) => solveArm(r.arms[i], (i ? -1 : 1) * h[0] * F, 0.7 + (h[1] - 8.75) * F, -h[2] * F, st.p[0], st.p[1], -st.p[2]));

@@ -3481,7 +3481,7 @@ function mxCoach(t,dt){
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
   coach.hop=Math.max(0,coach.hop-dt*1.8);
   const bob=Math.sin(t*2.2)*.12+(pose==='cheer'?Math.abs(Math.sin(t*7))*1:0)+Math.sin((1-coach.hop)*Math.PI)*(coach.hop>0?2.4:0),work=pose==='straight'||pose==='bent'||pose==='flex'||pose==='rotate';
-  const g=1-Math.exp(-dt*4),tz=work?1:0,ty=work?(pose==='rotate'?.42:.82):.42;coach.zoom=(coach.zoom||0)+(tz-(coach.zoom||0))*g;coach.yaw=(coach.yaw==null?ty:coach.yaw)+(ty-(coach.yaw==null?ty:coach.yaw))*g;
+  const g=1-Math.exp(-dt*4),tz=work?1:0,ty=work?(pose==='rotate'?.42:pose==='flex'?1.25:.82):.42;coach.zoom=(coach.zoom||0)+(tz-(coach.zoom||0))*g;coach.yaw=(coach.yaw==null?ty:coach.yaw)+(ty-(coach.yaw==null?ty:coach.yaw))*g;
   const M1=MX.coach(ctx,w,h,{world:ti,skin:curSkin().id,l:coach.l,r:coach.r,p:coach.p,pose,t,bob,yaw:coach.yaw+.1*Math.sin(t*.42),zoom:coach.zoom,dpr:mxDpr()});
   mxMotes(ctx,w,h,th,t,14);
   if(pose==='rotate'){const q=M1.proj(M1.mid),a=-M1.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*M1.k*4.4,{a,T:45,hit:[a<=-45,a>=45],half:rs?(rs.half?1:0):null,go:rs?turnSide(rs.n):0});}
@@ -4688,7 +4688,7 @@ requestAnimationFrame(frame);
 /* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
-  const sc=document.createElement('script');sc.src='mecha/engine.js?v=cac547ab47';sc.onerror=fail;
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=3ccf4ba75e';sc.onerror=fail;
   sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }
