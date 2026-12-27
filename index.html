@@ -3009,7 +3009,7 @@ const VIEW={mode:/[?&]classic\b/.test(location.search)?'classic':'load',q:Math.m
 const isMX=()=>VIEW.mode==='mx';
 let r3c=null;const R3={
   render(ctx,w,h,items,sc){if(isMX())return MX.items(ctx,w,h,items,sc);if(VIEW.mode==='load')return()=>[0,0,1,1];return(r3c||(r3c=mkR3())).render(ctx,w,h,items,sc);},
-  shrink(){if(r3c)r3c.shrink();},get ok(){return VIEW.mode!=='classic'||(r3c||(r3c=mkR3())).ok;}
+  shrink(){if(r3c)r3c.shrink();if(isMX())MX.shrink();},get ok(){return VIEW.mode!=='classic'||(r3c||(r3c=mkR3())).ok;}
 };
 /* 组合模型整体变换 */
 function xf(items,R,T,s=1,ex){return items.map(it=>Object.assign({},it,ex,{R:M.mul(R,it.R||M.id()),T:add(T,M.ap(R,mulS(it.T||[0,0,0],s))),s:(it.s||1)*s}));}
@@ -3477,6 +3477,11 @@ function mxWait(ctx,w,h){
   const t=Date.now()/500,r=Math.min(w,h)*.09;ctx.lineWidth=Math.max(3,r*.18);ctx.lineCap='round';ctx.strokeStyle='rgba(120,220,255,.22)';ctx.beginPath();ctx.arc(w/2,h/2,r,0,7);ctx.stroke();ctx.strokeStyle='#5df4ff';ctx.beginPath();ctx.arc(w/2,h/2,r,t,t+1.7);ctx.stroke();
   ctx.fillStyle='#d8f4ff';ctx.textAlign='center';ctx.font='800 14px system-ui,"Microsoft YaHei"';ctx.fillText(tr('mxWait'),w/2,h/2+r+26);
 }
+/* 3D 环境重建的一两秒：旧画面还在就留着，被清掉了就显示载入圈，不会空白 */
+function mxLost(cv){
+  if(!isMX()||!MX.lost){cv.mxHold=0;return false;}
+  if(cv.mxHold||blank(cv)){cv.mxHold=1;const f=fit(cv);if(f)mxWait(f.ctx,f.w,f.h);}return true;
+}
 /* 飘浮的光点 / 雪花 / 雨丝 */
 function mxMotes(ctx,w,h,th,t,n){
   if(th.rain)return drawMotes(ctx,w,h,th,t,n);const u=Math.max(w,h)/100;ctx.save();if(th.id!=='snow')ctx.globalCompositeOperation='lighter';
@@ -3493,7 +3498,7 @@ function mxSafe(w,h){
   return sfV=[.03,a,.97,b];
 }
 function mxCoach(t,dt){
-  if(isMX()&&MX.lost)return;const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);
+  if(mxLost(ccv))return;const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);
   const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
   coach.hop=Math.max(0,coach.hop-dt*1.8);
@@ -3573,14 +3578,14 @@ function drawBattle(t,dt){
 
 /* --- 机甲画面：Boss 对战（扣血、发射、胜利的时机和原本一样） --- */
 function mxBattle(t,dt){
-  if(isMX()&&MX.lost)return;const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);
+  if(mxLost(bcv))return;const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);
   const hp=hpNow();if(battle.disp==null)battle.disp=hp;battle.disp+=(hp-battle.disp)*(1-Math.exp(-dt*3));
   const won=allDone()&&(battle.dead||battle.disp<.03),c=curPh(),working=running&&c&&c.kind==='work',frac=c?1-remainOf(day.cur)/(c.dur*1000):0,fire=battle.beam>0;
   const charge=(working?.5+.6*frac:.45+.12*Math.sin(t*2))+(fire?.7:0);
   battle.nextRoar-=dt;if(battle.nextRoar<0){battle.roar=1;battle.nextRoar=rand(6,11);}battle.roar=Math.max(0,battle.roar-dt*.75);
   if(won&&!battle.dead){battle.dead=true;for(let i=0;i<90;i++)battle.boom.push({p:[(battle.at||2.6)+rand(-1,1),rand(1.4,4),rand(-1,1)],v:[rand(-5,5),rand(2,8),rand(-3,5)],s:rand(.12,.34),r:rand(0,6),c:hex01(pick([...th.orb,'#ffe066','#cfe0f4','#59677f']))});sfx('roar');}
   if(!allDone()){battle.dead=false;battle.boom=[];}
-  const sk=curSkin().id,wings=['mecha','coach'].filter(k=>k!==sk),energy=clamp(1-battle.disp,0,1),V=MX.battle(ctx,w,h,{wings,energy,safe:[.02,30/h,.98,1-32/h],world:bi,t,work:working,charge,fire,kind:battle.kind,win:won,hp:battle.disp,hit:battle.flash,shake:battle.shake,roar:Math.sin(Math.min(1,battle.roar)*Math.PI),dpr:mxDpr(),
+  const sk=curSkin().id,wings=['mecha','coach'].filter(k=>k!==sk),energy=clamp(1-battle.disp,0,1),V=MX.battle(ctx,w,h,{wings,energy,safe:[.015,29/h,.985,w/h>1.7?1.03:1-32/h],world:bi,t,work:working,charge,fire,kind:battle.kind,win:won,hp:battle.disp,hit:battle.flash,shake:battle.shake,roar:Math.sin(Math.min(1,battle.roar)*Math.PI),dpr:mxDpr(),
     debris:won?battle.boom.map(b=>({s:b.s,R:M.mul(M.ry(b.r),M.rx(b.r*1.3)),T:b.p,tint:b.c,em:.15,pat:0,bev:.12})):null});
   battle.at=V.foe[0]-(V.me[0]+V.foe[0])/2;
   battle.boom.forEach(b=>{b.v[1]-=10*dt;b.p=add(b.p,mulS(b.v,dt));b.r+=dt*5;if(b.p[1]<.12&&b.v[1]<0){b.p[1]=.12;b.v[1]*=-.35;b.v[0]*=.6;b.v[2]*=.6;b.s-=dt*.7;}});battle.boom=battle.boom.filter(b=>b.s>.05);
@@ -3614,7 +3619,7 @@ function mxBattle(t,dt){
     ctx.font='900 11px system-ui,"Microsoft YaHei"';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText('⚡'+nm[i],x+10,y+13.5);const tx=x+16+ctx.measureText('⚡'+nm[i]).width,n=10,cw=(x+bw-10-tx)/n;for(let j=0;j<n;j++){const on=clamp(energy*n-j,0,1);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);if(on>0){ctx.fillStyle=cl;ctx.fillRect(tx+j*cw,y+5.5,(cw-2)*on,8);}else if(j===Math.floor(energy*n)&&working){ctx.fillStyle=`rgba(${rg},${.25+.25*Math.sin(t*6)})`;ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);}}});}
   if(th.rain){battle.bolt-=dt;if(battle.bolt<-6-3*hash(Math.floor(t),1,1))battle.bolt=.3;if(battle.bolt>0){ctx.fillStyle=`rgba(220,240,255,${battle.bolt*.7})`;ctx.fillRect(0,0,w,h);}}
   const tag=(txt,x,y)=>{ctx.font='900 12px system-ui,"Microsoft YaHei"';ctx.textAlign='center';const tw=ctx.measureText(txt).width+22;x=clamp(x,tw/2+5,w-tw/2-5);ctx.beginPath();ctx.moveTo(x-tw/2+7,y-15);ctx.lineTo(x+tw/2,y-15);ctx.lineTo(x+tw/2-7,y+6);ctx.lineTo(x-tw/2,y+6);ctx.closePath();ctx.fillStyle='rgba(6,14,38,.74)';ctx.fill();ctx.strokeStyle='rgba(110,220,255,.55)';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(txt,x,y);};
-  tag(tr('heroName'),proj(V.me)[0],h-9);if(!won)tag(tr('bossName'),proj(V.foe)[0],h-9);
+  {let x1=proj(V.me)[0],x2=proj(V.foe)[0];if(!won){ctx.font='900 12px system-ui,"Microsoft YaHei"';const a=ctx.measureText(tr('heroName')).width/2+11,b=ctx.measureText(tr('bossName')).width/2+11,gap=a+b+6-(x2-x1);if(gap>0){x1-=gap/2;x2+=gap/2;}x1=Math.max(x1,a+5);x2=Math.min(Math.max(x2,x1+a+b+6),w-b-5);x1=Math.min(x1,x2-a-b-6);tag(tr('bossName'),x2,h-9);}tag(tr('heroName'),x1,h-9);}
   if(won){
     ctx.save();ctx.textAlign='center';const s=1+.05*Math.sin(t*4);ctx.translate(w*.66,h*.42);ctx.scale(s,s);ctx.lineJoin='round';
     const fs=Math.round(clamp(w/13,20,38));ctx.font=`900 ${fs}px system-ui,"Microsoft YaHei"`;ctx.strokeStyle='rgba(8,16,50,.8)';ctx.lineWidth=7;ctx.strokeText(tr('victoryCanvas'),0,0);ctx.fillStyle='#ffe066';ctx.fillText(tr('victoryCanvas'),0,0);ctx.restore();
@@ -3910,7 +3915,7 @@ const game=(()=>{
     if(tw.fall){const f=tw.fall;f.vy=Math.max(-5,f.vy-14*dt);f.y=Math.max((tw.n+1)*TH,f.y+f.vy*dt);const a=tw.fl[tw.fl.length-1];f.x+=(a.x-f.x)*dt*2.4;f.z+=(a.z-f.z)*dt*2.4;}
   }
   /* 机甲画面：脚下是今天的立体关卡，越盖越高就慢慢沉到下面 */
-  let far=null;
+  let far=null;addEventListener('r3restored',()=>{far=null;});
   function tFar(alt){
     const off=alt*13;if(off>H*1.15)return;const id=bossIdx();
     if(!far||far.id!==id||far.w!==W||far.h!==H){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(MX.lost)return;MX.world(x,W,H,{world:id,at:[MX.SPOT.battle[id]-8,6,-20],eye:[MX.SPOT.battle[id]-8,9,21],dpr:1});far={id,w:W,h:H,c};}
@@ -4377,12 +4382,22 @@ if('IntersectionObserver' in window){
   [ccv,bcv].forEach(c=>{onScreen.set(c,true);io.observe(c);});
 }
 const visible=c=>onScreen.get(c)!==false;
-/* 机甲画面的看门：没画出来、断线太久或出错，就改用原本的方块画面，示范不会变成空白 */
+/* 画面的看门：每秒看一次。空白就重建 3D 环境；重建不了、或一分钟内重建 3 次还是空白，才改用原本的方块画面。整页背景被清掉也会补画 */
 const pb=document.createElement('canvas');pb.width=pb.height=8;const pbx=pb.getContext('2d',{willReadFrequently:true});
 function blank(cv){if(!cv.width||!cv.height)return false;pbx.clearRect(0,0,8,8);pbx.drawImage(cv,0,cv.height*.45,cv.width*.12,cv.height*.4,0,0,8,8);const d=pbx.getImageData(0,0,8,8).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>200)n++;return n<32;}
 function toClassic(why){if(VIEW.mode==='classic')return;console.warn('mecha view off:',why);VIEW.mode='classic';dispatchEvent(new Event('mxready'));}
-let wdT=0,wdN=0;
-function watchMX(t){if(!isMX()||t<wdT)return;wdT=t+1;if(document.hidden){wdN=0;return;}wdN=MX.lost||(visible(ccv)&&blank(ccv))?wdN+1:0;if(wdN>=3)toClassic(MX.lost?'lost':'blank');}
+let wdT=0,wdN=0,wdB=0,wdR=[];
+const lost2=c=>{const x=c.getContext('2d');return!!(x&&x.isContextLost&&x.isContextLost());}; // 平面画布自己也会断线几秒，浏览器会接回来，先等它
+function watchMX(t){
+  if(t<wdT)return;wdT=t+1;if(document.hidden||VIEW.mode==='load'){wdN=0;return;}
+  if(isMX()){
+    if(MX.dead)return toClassic('lost');
+    if(MX.lost||lost2(ccv)){wdN=0;return;}
+    wdN=visible(ccv)&&blank(ccv)?wdN+1:0;
+    if(wdN>=2){wdN=0;wdR=wdR.filter(x=>t-x<60);if(wdR.length>=3)return toClassic('blank');wdR.push(t);console.warn('mecha view blank: rebuild');MX.rebuild();return;}
+  }
+  if(++wdB%3===0&&!lost2($('#world'))&&blank($('#world')))dispatchEvent(new Event('bgredraw'));
+}
 let camSlow=.017,camLv=0,bSkip=0,bAcc=0;
 function frame(ts){
   const t=ts/1000,dt=lastT?Math.min(.1,t-lastT):.016;lastT=t;acc+=dt;
@@ -4691,7 +4706,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
   let lw=0,lh=0,lb=-1,tmr=0;
   function redraw(){const W=innerWidth,H=innerHeight,b=bossIdx();if(W===lw&&Math.abs(H-lh)<120&&b===lb)return;lw=W;lh=H;lb=b;drawWorld();drawClouds();initOrbs();}
   addEventListener('resize',()=>{clearTimeout(tmr);tmr=setTimeout(redraw,200);});
-  addEventListener('newday',redraw);for(const e of['r3restored','mxready'])addEventListener(e,()=>{lw=0;redraw();});
+  addEventListener('newday',redraw);for(const e of['r3restored','mxready','bgredraw'])addEventListener(e,()=>{lw=0;redraw();});wc.addEventListener('contextrestored',()=>{lw=0;redraw();});
   redraw();
   if(!reduceMotion)requestAnimationFrame(stepAmbient);
 })();
@@ -4719,10 +4734,10 @@ requestAnimationFrame(frame);
 /* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
-  const sc=document.createElement('script');sc.src='mecha/engine.js?v=ddc5c9a7ce';sc.onerror=fail;
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=175812f4ce';sc.onerror=fail;
   sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{
-    if(VIEW.mode!=='load')return;MX.prepare(bossIdx());const tc=document.createElement('canvas');tc.width=160;tc.height=110;const tx=tc.getContext('2d');let n=0;
-    const go=()=>{if(VIEW.mode!=='load')return;try{if(!MX.lost){const id=bossIdx();MX.world(tx,160,110,{world:id,at:[MX.SPOT.battle[id]-8,6,-20],eye:[MX.SPOT.battle[id]-8,9,21],dpr:1});}if(!MX.lost&&!blank(tc)){VIEW.mode='mx';wdN=0;dispatchEvent(new Event('mxready'));return;}}catch(e){console.warn(e);return fail();}if(++n>=8)return fail();setTimeout(go,300);};go();
+    if(VIEW.mode!=='load')return;if(!MX.lost)MX.prepare(bossIdx());const tc=document.createElement('canvas');tc.width=160;tc.height=110;const tx=tc.getContext('2d');let n=0;
+    const go=()=>{if(VIEW.mode!=='load')return;try{if(!MX.lost){const id=bossIdx();MX.world(tx,160,110,{world:id,at:[MX.SPOT.battle[id]-8,6,-20],eye:[MX.SPOT.battle[id]-8,9,21],dpr:1});}if(!MX.lost&&!blank(tc)){VIEW.mode='mx';wdN=0;dispatchEvent(new Event('mxready'));return;}}catch(e){console.warn(e);return fail();}if(MX.dead||(!MX.lost&&++n>=8))return fail();setTimeout(go,300);};go();
   }).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }

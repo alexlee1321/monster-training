@@ -16,17 +16,35 @@ const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
   `vec3 CustomToneMapping( vec3 color ) { vec3 q = pow(clamp(ACESFilmicToneMapping(color), 0., 1.), vec3(.4545)); float l = dot(q, vec3(.3, .59, .11)); q = clamp(mix(vec3(l), q, 1.2), 0., 1.); q = mix(q, q * q * (3. - 2. * q), .5); return pow(q, vec3(2.2)); }`);
 
-const cv = document.createElement('canvas');
-let ren, scene, cam, sun, fill, rimL, hemi, sky, pmrem, stage, lost = false, maxW = 0, maxH = 0;
+let cv, ren, scene, cam, sun, fill, rimL, hemi, sky, pmrem, stage, lost = false, dead = false, gen = 0, bad = 0, maxW = 0, maxH = 0;
+// 3D 環境中斷（顯示晶片程式重啟、切到背景被回收）後，原環境就算「恢復」，裡面的繪圖程式也可能全部失效，畫面一片空白。
+// 所以不等它恢復，直接換一張新畫布重建；模型和貼圖都還在記憶體裡，不用重新下載。
+function openGL() {
+  const c = document.createElement('canvas'), id = ++gen;
+  c.addEventListener('webglcontextlost', e => { e.stopImmediatePropagation(); if (id !== gen || lost) return; lost = true; revive(0); });
+  const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false });
+  // 繪圖程式失效時角色會整個消失：馬上重建，三次都不行才交給方塊畫面
+  r.debug.onShaderError = () => { if (id !== gen || lost || dead) return; console.warn('mecha shader failed, view', id); if (++bad > 3) { dead = true; return; } lost = true; revive(0); };
+  if (r.getContext().isContextLost()) throw new Error('3D context lost at start');
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.CustomToneMapping; r.toneMappingExposure = 0.95; r.setPixelRatio(1);
+  cv = c; ren = r; pmrem = new THREE.PMREMGenerator(r); maxW = maxH = 0;
+}
+const WAIT = [200, 500, 1000, 1500, 2000, 3000];
+function revive(n) {
+  if (n >= WAIT.length) { dead = true; return; }
+  setTimeout(() => {
+    try {
+      if (n === 0) { dropWorlds(); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } try { ren.dispose(); } catch (e) { /* 舊環境已經沒了 */ } }
+      openGL(); lost = false; dispatchEvent(new Event('r3restored'));
+    } catch (e) { revive(n + 1); }
+  }, WAIT[n]);
+}
 function init() {
-  ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false });
-  ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFShadowMap; ren.toneMapping = THREE.CustomToneMapping; ren.toneMappingExposure = 0.95; ren.setPixelRatio(1);
+  openGL();
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(34, 1.4, 0.5, 420); scene.environmentIntensity = 0.65; scene.fog = new THREE.Fog('#fff', 40, 190);
   hemi = new THREE.HemisphereLight('#fff', '#888', 0.6); sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.035; fill = new THREE.DirectionalLight('#eaf4ff', 0.9); rimL = new THREE.DirectionalLight('#fff', 0); scene.add(rimL, rimL.target, hemi, sun, sun.target, fill, fill.target); // fill：從鏡頭方向補光，手臂不會埋在陰影裡
   sky = new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), mSky); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
-  stage = new THREE.Group(); scene.add(stage); pmrem = new THREE.PMREMGenerator(ren);
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
-  cv.addEventListener('webglcontextrestored', () => { lost = false; MX.reset && MX.reset(); });
+  stage = new THREE.Group(); scene.add(stage);
 }
 
 // ---------- 場景（鵜鶘的立體場景）：0 熔岩工廠 1 極光基地 2 夕陽戰艦海 3 機甲叢林（雷雨） 4 銀河 ----------
@@ -38,6 +56,7 @@ const WORLD = [
   { w: 4, rim: '#d0a0ff', road: 0, ra: '#1d1740', rb: '#43357a', re: '#5affe8' },
 ];
 const worlds = {}; let curWorld = -1;
+function dropWorlds() { for (const k of Object.keys(worlds)) { scene.remove(worlds[k].g); worlds[k].free(); worlds[k].rt.dispose(); delete worlds[k]; } curWorld = -1; }
 function env(D) {
   const sv = ['a', 'b', 'c'].map(k => skyU[k].value.clone());
   for (const k of ['a', 'b', 'c']) { const c = skyU[k].value, l = c.r * 0.3 + c.g * 0.59 + c.b * 0.11; c.lerp(new THREE.Color(l, l, l * 1.06), 0.5); }
@@ -141,9 +160,9 @@ const MX = {
   },
   // 對戰：地上是今天的夥伴和 Boss，天上是 Robo Spark 和鵜鶘（誰沒在當教練誰就來）
   battle(ctx, w, h, o) {
-    MX.tick(o.t); setWorld(o.world); haze(0.75); const x = SPOT.battle[o.world], asp = w / h, P = partner(o.world), B = boss(o.world), sp = B.spec, list = [P.root], sh = o.shake || 0, PS = 1.62, bx = sp.x || 0, gx = clamp(asp * 1.7, 2.5, 3.3), wm = (o.wings || []).map(wingman);
-    const layP = () => { P.root.scale.setScalar(PS); P.root.rotation.set(0, PI + 0.98, 0); P.root.position.set(x - gx, P.foot * PS, 0.6); }, layB = () => { B.g.position.set(x + gx * 0.78 + bx, sp.y, -0.8); B.g.rotation.set(0, sp.yaw, 0); };
-    const slot = i => { const q = (sp.air || AIR)[(o.wings[i] === 'mecha' || o.wings.length < 2) ? 0 : 1]; return [x + q[0], q[1], q[2]]; };
+    MX.tick(o.t); setWorld(o.world); haze(0.75); const x = SPOT.battle[o.world], asp = w / h, P = partner(o.world), B = boss(o.world), sp = B.spec, list = [P.root], sh = o.shake || 0, PS = 1.62, bx = sp.x || 0, wide = asp > 1.7, gx = wide ? clamp(asp * 1.4, 3, 4) : clamp(asp * 1.7, 2.5, 3.3) /* 畫框扁長時左右站開，角色才大、兩邊不空 */, fk = wide ? 1 : 0.78, wm = (o.wings || []).map(wingman);
+    const layP = () => { P.root.scale.setScalar(PS); P.root.rotation.set(0, PI + 0.98, 0); P.root.position.set(x - gx, P.foot * PS, 0.6); }, layB = () => { B.g.position.set(x + gx * fk + bx, sp.y, -0.8); B.g.rotation.set(0, sp.yaw, 0); };
+    const slot = i => { const n = (o.wings[i] === 'mecha' || o.wings.length < 2) ? 0 : 1, q = wide ? [[-gx - 3.9, 3.5, -0.6], [-gx + 3.6, 4.5, -3.2]][n] : (sp.air || AIR)[n]; return [x + q[0], q[1], q[2]]; };
     wm.forEach((r, i) => { const p = slot(i); poseWing(r, o.t + i * 2, o); r.g.scale.setScalar((sp.airS || 1) * (r.pel ? 1.12 : 0.95)); r.g.position.set(p[0] + Math.sin(o.t * 0.7 + i * 2) * 0.12, p[1] + Math.sin(o.t * 1.3 + i * 1.7) * 0.16 + (o.win ? Math.abs(Math.sin(o.t * 4 + i)) * 0.4 : 0), p[2]); r.g.rotation.set(0, PI + 0.95, 0); list.push(r.g); });
     const s = o.safe || [0.03, 0.05, 0.97, 0.9], view = fitted(['b', o.world, Math.round(w), Math.round(h), wm.length].join(), () => { const pts = []; posePartner(P, 1, { work: 1 }); layP(); gather(P.root, pts); for (const t of [0, 1.1, 2.3]) { B.pose(t, { roar: 0, hp: 1, hit: 0 }); layB(); gather(B.g, pts); } wm.forEach(r => gather(r.g, pts)); return fitCam(pts, s, [0, 0.11, 1], 34, asp); }, 1);
     posePartner(P, o.t, o); layP(); if (o.win) P.root.position.y += Math.abs(Math.sin(o.t * 4)) * 0.6;
@@ -151,7 +170,7 @@ const MX = {
     if (o.debris && o.debris.length) list.push(...fillBoxes(o.debris, 1, x)); if (o.world === 2) { const p = pad(); p.position.set(x - gx, 0.05, 0.6); list.push(p); }
     show(list); const sway = Math.sin(o.t * 0.22) * 0.05, j = sh ? [Math.sin(o.t * 47) * 0.12 * sh, Math.cos(o.t * 39) * 0.1 * sh] : [0, 0], { at: a0, D } = view, at = [a0[0] + j[0], a0[1] + j[1], a0[2]];
     const pr = shoot(ctx, w, h, { dpr: o.dpr, fov: 34, at, eye: [at[0] + Math.sin(sway) * D, at[1] + D * 0.11, at[2] + Math.cos(sway) * D], cen: [x, 0, 0], rad: 9, rim: 2.4 });
-    const c = Math.cos(sp.yaw), sn = Math.sin(sp.yaw), q = sp.hit, a = 0.98, m = [0, 0, 1.75], fx = x + gx * 0.78 + bx;
+    const c = Math.cos(sp.yaw), sn = Math.sin(sp.yaw), q = sp.hit, a = 0.98, m = [0, 0, 1.75], fx = x + gx * fk + bx;
     return { proj: pr, hit: [fx + q[0] * c + q[2] * sn, q[1], -0.8 - q[0] * sn + q[2] * c], core: [x - gx + Math.sin(a) * m[2], P.foot * PS + 0.95, 0.6 + Math.cos(a) * m[2]], foe: [fx, 0, 0], me: [x - gx, 0, 0], wing: wm.map((r, i) => slot(i)) };
   },
   // 選夥伴的小圖
@@ -180,8 +199,11 @@ const MX = {
   // 整頁背景
   world(ctx, w, h, o) { MX.tick(1.3); setWorld(o.world); haze(1); show([]); return shoot(ctx, w, h, Object.assign({ dpr: 1, fov: 42, rad: 9, fill: 0 }, o)); },
   size() { return [maxW, maxH, ren.info.render.triangles, ren.info.render.calls]; },
-  reset() { for (const k of Object.keys(worlds)) { scene.remove(worlds[k].g); worlds[k].free(); delete worlds[k]; } curWorld = -1; dispatchEvent(new Event('r3restored')); },
-  get lost() { return lost; },
+  // 整頁背景畫完後，共用畫布縮回小圖需要的大小，省下平板的顯示記憶體
+  shrink() { maxW = maxH = 0; },
+  // 有在畫卻是空白時，由網頁要求重建
+  rebuild() { if (!lost) { lost = true; revive(0); } },
+  get lost() { return lost; }, get dead() { return dead; },
   _: { stage, THREE, trainer, partner, boss, show, shoot, setWorld, poseTrainer, posePartner },
 };
 window.MX = MX;
