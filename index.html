@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14133d">
+<meta name="theme-color" content="#0a1430">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="方块训练营">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
-<title>方块勇士训练营 · Block Hero Camp</title>
+<meta name="apple-mobile-web-app-title" content="机甲训练营">
+<link rel="apple-touch-icon" href="icon-mecha.png">
+<link rel="icon" href="icon-mecha.png">
+<title>机甲勇士训练营 · Mecha Hero Camp</title>
 <style>
 :root{
   --sub:rgba(255,255,255,.78);
@@ -613,6 +613,80 @@ button.coach-name:active{transform:translateX(-50%) scale(.95)}
 @media (orientation:landscape) and (min-width:901px) and (max-width:1060px) and (min-height:540px){.badges{gap:4px}.badge{padding:5px 1px;gap:2px}.badge span{font-size:13px}.badge b{font-size:9.5px;letter-spacing:-.35px}}
 @media(max-width:400px){.logo{display:none}}
 .stage.cam-on button.coach-name{font-size:9.5px;padding:5px 6px;bottom:5px;letter-spacing:-.2px;max-width:98%}
+/* ================= 机甲界面：驾驶舱面板、能量格、警示条（只改外观） ================= */
+:root{
+  --hud:#5fdcff;--hud2:rgba(95,220,255,.42);--amber:#ffb62e;
+  --card-border:rgba(120,200,255,.26);
+  --corner:
+    linear-gradient(var(--hud),var(--hud)) 0 0/26px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) 0 0/2px 26px no-repeat,
+    linear-gradient(var(--hud),var(--hud)) 100% 0/26px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) 100% 0/2px 26px no-repeat,
+    linear-gradient(var(--hud),var(--hud)) 0 100%/26px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) 0 100%/2px 26px no-repeat,
+    linear-gradient(var(--hud),var(--hud)) 100% 100%/26px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) 100% 100%/2px 26px no-repeat;
+  --plate:repeating-linear-gradient(0deg,rgba(150,210,255,.028) 0 1px,transparent 1px 4px),linear-gradient(160deg,rgba(38,60,104,.62),rgba(9,16,38,.72) 46%,rgba(7,12,30,.78));
+}
+body{background:#070d20}
+.glass{background:var(--corner),var(--plate);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.42),inset 0 0 0 1px rgba(5,10,26,.55),inset 0 1px 0 2px rgba(190,230,255,.1)}
+.topbar.glass{background:var(--corner),repeating-linear-gradient(0deg,rgba(150,210,255,.03) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(40,62,110,.94),rgba(9,17,42,.95));border-radius:12px}
+.bg .blob,.bg .aurora{opacity:.1}
+.logo{width:42px;height:42px}.logo svg{width:100%;height:100%;filter:drop-shadow(0 0 7px rgba(95,220,255,.55))}
+.trophy{width:112px;height:112px}.trophy svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(95,220,255,.7));animation:coreUp 1.8s ease-in-out infinite alternate}
+@keyframes coreUp{from{transform:translateY(3px) scale(.98)}to{transform:translateY(-4px) scale(1.04)}}
+.brand h1{background:linear-gradient(180deg,#ffffff 20%,#9fe6ff 62%,#ffd27a);-webkit-background-clip:text;background-clip:text;letter-spacing:1.4px}
+.chip,.icon-btn,.stat,.cal-hint,.reward,.tips,.btn,.x,.skin,.badge,.day,.tab,.toast,.bubble,.gp-tabs,.gp-tab,.gp-head .gp-btns button,fieldset,.form input[type=text],.form input[type=number],.form input[type=date],.form select{border-radius:8px}
+.chip,.stat{background:rgba(8,18,44,.62);border-color:rgba(120,200,255,.24)}
+.icon-btn{background:linear-gradient(180deg,rgba(96,134,196,.4),rgba(24,40,84,.66));border-color:rgba(140,205,255,.4)}
+.icon-btn.lang-btn{background:linear-gradient(180deg,rgba(124,116,240,.5),rgba(50,44,130,.6));border-color:rgba(176,170,255,.55)}
+.tab{background:linear-gradient(180deg,rgba(80,118,180,.2),rgba(10,20,48,.5));border-color:rgba(130,200,255,.22);position:relative}
+.tab.active{background:linear-gradient(180deg,rgba(86,196,255,.34),rgba(20,58,124,.62));border-color:var(--hud);box-shadow:0 0 0 1px rgba(95,220,255,.45),0 0 18px rgba(70,190,255,.32)}
+.tab.active::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.tab-bar,.bar{border-radius:3px;background:rgba(4,10,28,.62);box-shadow:inset 0 0 0 1px rgba(130,200,255,.18)}.tab-bar i,.bar i{border-radius:3px}
+.bar i,.hp-bar i{position:relative}
+.bar i::after,.hp-bar i::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(4,10,28,.34) 9px 11px)}
+.coach,.battle canvas,.cam-box,#gameCanvas,.skin canvas{border-radius:10px}
+.coach,.battle canvas{background:#0c1a3a;border:1px solid rgba(130,205,255,.45);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 3px rgba(8,16,38,.55)}
+.bubble{background:rgba(244,250,255,.96);color:#0b1c46;border-left:4px solid var(--amber)}
+button.coach-name{border-radius:8px;background:rgba(6,14,38,.82);border-color:rgba(120,215,255,.6)}
+.ring-wrap::before{content:'';position:absolute;inset:-1.5%;border-radius:50%;background:repeating-conic-gradient(from -.5deg,rgba(125,215,255,.62) 0 1deg,transparent 1deg 6deg);-webkit-mask:radial-gradient(closest-side,transparent 94.5%,#000 95%,#000 99%,transparent 99.5%);mask:radial-gradient(closest-side,transparent 94.5%,#000 95%,#000 99%,transparent 99.5%);pointer-events:none}
+.ring-center{background:radial-gradient(closest-side,rgba(5,12,32,.62) 70%,rgba(5,12,32,.28) 79%,transparent 80%)}
+.ring-track{stroke:rgba(130,200,255,.16)}.ring-prog{stroke-linecap:butt}
+.blk{border-radius:3px;transform:skewX(-14deg);background:rgba(6,14,36,.66);box-shadow:inset 0 0 0 1px rgba(130,205,255,.32)}
+.blk.done{background:linear-gradient(180deg,#d6fbff,#45dcff 45%,#1488ff);box-shadow:0 0 8px rgba(70,205,255,.75)}
+.blk.cur{outline:2px solid var(--amber);outline-offset:1px;animation:cell 1s ease-in-out infinite}
+@keyframes cell{50%{background:rgba(255,182,46,.55)}}
+.btn{background:linear-gradient(180deg,rgba(98,136,198,.42),rgba(20,36,78,.72));border-color:rgba(140,205,255,.42)}
+.btn.primary{background:linear-gradient(180deg,#5fd0ff,#1f6cf0)}.btn.emerald{background:linear-gradient(180deg,#5cf29a,#17b87a)}
+.btn-go{border-radius:10px;background:repeating-linear-gradient(120deg,rgba(40,16,4,.6) 0 7px,transparent 7px 14px) 0 0/22px 100% no-repeat,repeating-linear-gradient(120deg,rgba(40,16,4,.6) 0 7px,transparent 7px 14px) 100% 0/22px 100% no-repeat,linear-gradient(180deg,#ffc64a,#ff7a1e);box-shadow:0 6px 0 #a8480e,0 12px 26px rgba(255,130,40,.42),inset 0 2px 0 rgba(255,255,255,.55);text-shadow:0 2px 3px rgba(110,40,0,.45)}
+.btn-go:hover{background:repeating-linear-gradient(120deg,rgba(40,16,4,.6) 0 7px,transparent 7px 14px) 0 0/22px 100% no-repeat,repeating-linear-gradient(120deg,rgba(40,16,4,.6) 0 7px,transparent 7px 14px) 100% 0/22px 100% no-repeat,linear-gradient(180deg,#ffd06a,#ff8a34)}
+.btn-go.pause,.btn-go.pause:hover{background:linear-gradient(180deg,#62d2ff,#1f6cf0);box-shadow:0 6px 0 #14439c,0 12px 26px rgba(58,139,255,.42),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 3px rgba(0,30,90,.45)}
+.hp-bar{border-radius:4px;background:rgba(4,8,24,.72);border-color:rgba(255,150,120,.4)}
+.hp-bar i{background:linear-gradient(90deg,#ff2f5e,#ff7a2e,#ffc83a);box-shadow:0 0 12px rgba(255,100,50,.7)}
+.day{background:rgba(10,22,52,.62);border-color:rgba(120,195,255,.22)}
+.day.today{background:rgba(255,182,46,.2);border-color:var(--amber)}
+.day.done{background:linear-gradient(160deg,rgba(60,210,255,.5),rgba(20,90,220,.45));border-color:rgba(140,235,255,.85)}
+.badge{background:rgba(10,22,52,.62)}
+.badge.on{background:linear-gradient(160deg,rgba(255,196,70,.42),rgba(255,120,30,.24));border-color:rgba(255,200,90,.8)}
+.cal-hint{background:rgba(8,18,44,.6);border:1px solid rgba(120,200,255,.18)}
+.reward{background:linear-gradient(90deg,rgba(255,150,40,.34),rgba(255,196,70,.24));border:1px solid rgba(255,196,90,.35)}
+.modal-card{background:var(--corner),linear-gradient(150deg,rgba(34,56,104,.97),rgba(8,15,38,.98))}
+.modal-card.wide .mh{background:rgba(24,42,86,.98);border-radius:12px 12px 0 0}.modal-card.wide .mf{background:rgba(12,22,54,.98);border-radius:0 0 12px 12px}
+.game-panel{background:var(--corner),linear-gradient(145deg,rgba(28,46,90,.97),rgba(7,13,34,.98))}
+.gp-tab.active{background:linear-gradient(180deg,#5fd0ff,#1f6cf0)}
+.toast{background:rgba(8,18,46,.96);border-color:var(--hud)}
+.skin{background:rgba(12,26,60,.7);border-color:rgba(120,200,255,.3)}.skin.on{border-color:var(--amber);background:rgba(255,182,46,.18)}
+.skin canvas{background:#0c1a3a}
+.form select option{background:#14244e}
+@media(max-width:640px){.coach canvas{background:#0c1a3a}.coach{border:0;box-shadow:none;background:none}.logo{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.trophy svg{animation:none}}
+@media (min-width:901px) and (max-width:1100px){.stat{padding:4px 2px;gap:2px;overflow:hidden}.stat b{font-size:12.5px;white-space:nowrap}.stat span{font-size:8.6px;letter-spacing:-.25px}.checkin .card-h{font-size:14px}}
+html[lang^=en] .ph-label{font-size:clamp(12px,8.3cqw,30px)}
+.card.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.glass.train{background:var(--corner),linear-gradient(180deg,rgba(9,18,46,.84),rgba(9,18,46,.5) 20%,rgba(9,18,46,.14) 27%,rgba(9,18,46,.14) 66%,rgba(9,18,46,.72) 80%,rgba(9,18,46,.86))}
+.card.glass.battle{background:var(--corner),linear-gradient(180deg,rgba(12,22,54,.8),rgba(9,16,42,.72))}
+.card.glass.checkin{background:var(--corner),linear-gradient(180deg,rgba(12,22,54,.8),rgba(9,16,42,.64) 45%,rgba(9,16,42,.76))}
+.ring-center{background:radial-gradient(closest-side,rgba(5,12,34,.92) 76%,rgba(5,12,34,.55) 82%,transparent 82%)}
+.ring-wrap::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(5,12,34,.55) 88%,transparent 100%)}
+.next,.proj-info,.card-h small{color:#e3edff;text-shadow:0 1px 3px rgba(4,8,26,.95),0 0 8px rgba(4,8,26,.8)}
+.day:not(.today):not(.done){background:rgba(12,26,62,.74)}
 </style>
 </head>
 <body>
@@ -627,9 +701,9 @@ button.coach-name:active{transform:translateX(-50%) scale(.95)}
 
 <header class="topbar glass">
   <div class="brand">
-    <div class="logo"><div class="cube grass"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fd0ff"/><stop offset="1" stop-color="#1c56d8"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b9c8e4"/></linearGradient></defs><path d="M32 2 58 17v30L32 62 6 47V17z" fill="#0a1636" stroke="#5df4ff" stroke-width="2.4"/><path d="M13 25 32 13l19 12-3 17-16 11-16-11z" fill="url(#lg1)"/><path d="m18 28 14-8 14 8-2 13-12 8-12-8z" fill="url(#lg2)"/><path d="m19 30 11 3v5l-9-3zM45 30l-11 3v5l9-3z" fill="#06122c"/><path d="m21 31.5 8 2.4v2.4l-6.6-2.2zM43 31.5l-8 2.4v2.4l6.6-2.2z" fill="#5df4ff"/><path d="M32 7 36 21h-8zM10 14l13 11-4 3zM54 14 41 25l4 3z" fill="#ffb62e"/><path d="M28 42h8l-2 5h-4z" fill="#ff8a1e"/></svg></div>
     <div style="min-width:0">
-      <h1 id="brandTitle">方块勇士训练营</h1>
+      <h1 id="brandTitle">机甲勇士训练营</h1>
       <small id="brandSub"></small>
     </div>
   </div>
@@ -710,7 +784,7 @@ button.coach-name:active{transform:translateX(-50%) scale(.95)}
 
   <!-- 战斗卡（每日 Boss） -->
   <section class="card glass battle tilt">
-    <div class="card-h"><span id="battleTitle">⚔️ 今日 Boss 战</span><small id="battleSub">训练就是充能攻击！</small></div>
+    <div class="card-h"><span id="battleTitle">⚔️ 今日 Boss 战</span><small id="battleSub">训练就是给两台机甲充能！</small></div>
     <canvas id="battleCanvas"></canvas>
     <div class="hp">
       <div class="hp-row"><span id="bossHpName"></span><span id="hpTxt">100%</span></div>
@@ -775,7 +849,7 @@ button.coach-name:active{transform:translateX(-50%) scale(.95)}
 <!-- 完成弹窗（原生 <dialog>） -->
 <dialog id="doneModal" closedby="any" aria-labelledby="doneTitle">
   <div class="modal-card glass center">
-    <div class="trophy"><div class="cube gold"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="trophy"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tp1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fd0ff"/><stop offset="1" stop-color="#1c56d8"/></linearGradient><linearGradient id="tp2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b9c8e4"/></linearGradient></defs><path d="M32 2 58 17v30L32 62 6 47V17z" fill="#0a1636" stroke="#5df4ff" stroke-width="2.4"/><path d="M13 25 32 13l19 12-3 17-16 11-16-11z" fill="url(#tp1)"/><path d="m18 28 14-8 14 8-2 13-12 8-12-8z" fill="url(#tp2)"/><path d="m19 30 11 3v5l-9-3zM45 30l-11 3v5l9-3z" fill="#06122c"/><path d="m21 31.5 8 2.4v2.4l-6.6-2.2zM43 31.5l-8 2.4v2.4l6.6-2.2z" fill="#5df4ff"/><path d="M32 7 36 21h-8zM10 14l13 11-4 3zM54 14 41 25l4 3z" fill="#ffb62e"/><path d="M28 42h8l-2 5h-4z" fill="#ff8a1e"/></svg></div>
     <h1 class="done-title" id="doneTitle"></h1>
     <div class="done-text" id="doneText"></div>
     <div class="mbtns" id="doneBtns">
@@ -926,25 +1000,25 @@ const I18N={
   zh:{
     heroes:['石甲卫士','烈焰狮王','激浪鲨侠','疾风飞鹰','钻地机甲'],
     bosses:['熔岩魔龙','冰原雪怪','深海巨章','雷霆暴龙','水晶蝎王'],
-    skins:{coach:'方块教练',ninja:'影子忍者',astro:'星际宇航员',mecha:'机甲阿力',dino:'恐龙小子'},
+    skins:{coach:'火花教练',ninja:'影子忍者',astro:'星际宇航员',mecha:'鹈鹕机甲',dino:'恐龙小子'},
     skinTitle:'选一个训练伙伴',skinUsing:'✓ 正在陪你',skinPick:'选这个',skinLock:'🔒 再打卡 {n} 天',skinTitleBtn:'换一个训练伙伴',
     tomorrowBoss:'明天：{next}',
-    gpTabTower:'🏗️ 云端塔',twTip:'点一下放方块，对得越准塔越高！每 7 层有一块金砖，放准加一颗心',
-    twBest:'最高 {n} 层',twNoBest:'能盖到太空吗？',twMenuT:'云端方块塔',twMenuS:'点一下放下方块，一路盖到太空！',
-    twPerfect:'完美',twMiss:'没放到，再来！',twGold:'金砖！+1 ♥',twFloor:'{n} 层',twOver:'盖了 {n} 层！',twRec:'🏆 新纪录：{n} 层！',twOverS:'最高 {n} 层 · 点一下再盖一次',
-    zones:['小镇上空','云海','晚霞天际','平流层','太空站','银河深处'],
-    appTitle:'方块勇士训练营',
+    gpTabTower:'🏗️ 云端塔',twTip:'点一下放装甲箱，对得越准塔越高！每 7 层有一个金箱，放准加一颗心',
+    twBest:'最高 {n} 层',twNoBest:'能盖到太空吗？',twMenuT:'云端机甲塔',twMenuS:'点一下放下装甲箱，一路盖到太空！',
+    twPerfect:'完美',twMiss:'没放到，再来！',twGold:'金箱！+1 ♥',twFloor:'{n} 层',twOver:'盖了 {n} 层！',twRec:'🏆 新纪录：{n} 层！',twOverS:'最高 {n} 层 · 点一下再盖一次',
+    zones:['基地上空','云海','晚霞天际','平流层','太空站','银河深处'],
+    appTitle:'机甲勇士训练营',mxWait:'机甲启动中…',
     brandSub:'{coach} × {hero} 陪你打败{boss}',
     langToggle:'EN',langTitle:'切换为英文 / Switch to English',
     camBtn:'监测',camBtnOn:'监测中',camTitle:'开启或关闭 iPad 摄像头动作监测',
-    gameBtn:'小游戏',gameTitle:'小游戏：云端方块塔 / 弹弓攻城',
+    gameBtn:'小游戏',gameTitle:'小游戏：云端机甲塔 / 弹弓攻城',
     soundTitle:'声音开关',fullTitle:'全屏',settingsTitle:'家长设置（长按 1 秒）',
     coachName:'{coachIc} {coach} · 换装',
     projPrefix:'项目',
-    blocksTitle:'每完成一组，就放上一块草方块',
+    blocksTitle:'每完成一组，就充满一格能量',
     btnReset:'↺ 重来',btnStart:'▶ 开始',btnResume:'▶ 继续',btnPause:'⏸ 暂停',btnAgain:'🔁 再练一次',btnMore:'➕ 接着练',btnSkip:'⏭ 长按跳过',
     skipTitle:'长按跳过这一段',
-    battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是充能攻击！',
+    battleTitle:'⚔️ 今日 Boss 战',battleSub:'训练就是给两台机甲充能！',mxE:['Robo Spark','鹈鹕机甲'],
     bossHpName:'{bossIc} {boss} HP',
     battleTipWork:'每坚持完一段，{hero}就攻击一次！做完今天 3 个项目就能打败{boss}。',
     battleTipDone:'🏆 今天的{boss}被打败啦！明天来的是「{nextBoss}」，准备好哦～',
@@ -1001,7 +1075,7 @@ const I18N={
     badgeUnlockVoice:'打卡成功！解锁新勋章，{nm}！',badgeUnlockToast:'🏅 解锁勋章：{ic} {nm}',
     checkSuccessVoice:'打卡成功！{kid}真棒！',checkSuccessToast:'✅ 打卡成功！',
     daysUnit:'{n} 天',
-    badges:['木剑新手','铁镐勇士','钻石骑士','石甲守卫','屠龙大师'],
+    badges:['新手机师','机甲技师','能量骑士','钢铁守卫','传说机师'],
     defaultReward:'坚持到底就有奖励！',
     // 摄像头监测
     camInit:'📷 正在启动摄像头与骨骼识别…',
@@ -1035,7 +1109,7 @@ const I18N={
     camWarnOfflineStill:'⚠️ 记得跟着节奏动起来哦',
     camGoodOffline:'✅ 监测到稳定动作，继续加油！',
     camVoiceStr:['左胳膊再伸直一点哦，像{hero}一样直直的！','加油，把左臂尽量伸直，坚持住！'],
-    camVoiceHang:['左胳膊不要垂在身侧哦，往前伸直或轻轻抬起来！','把左臂往前伸直，像举着钻石剑一样哦！'],
+    camVoiceHang:['左胳膊不要垂在身侧哦，往前伸直或轻轻抬起来！','把左臂往前伸直，像举着光剑一样哦！'],
     camVoiceBent:['左胳膊再弯起来一点哦，慢慢弯过来！','加油，左手往肩膀方向再弯一点！'],
     camVoiceClasp:['双手要握在一起哦，右手帮左手一起做！','两只手握紧在一起再做哦！'],
     camVoiceOtherHand:['右手也要抬起来和左手握在一起哦！','两只手合在一起放在镜头前哦！'],
@@ -1064,11 +1138,11 @@ const I18N={
     camCalBadRange:'伸直和弯曲角度差距太小，请重新伸直或弯曲后再校',
     // 游戏
     gpTabSmash:'💥 弹弓攻城',
-    smTip:'按住往后拉，瞄准，放手！打掉所有小怪就过关，剩的弹药越多星星越多',
-    smBest:'⭐ {s}',smNoBest:'轰倒小怪的城堡！',
+    smTip:'按住往后拉，瞄准，放手！打掉所有机兵就过关，剩的弹药越多星星越多',
+    smBest:'⭐ {s}',smNoBest:'轰倒机兵的城堡！',
     smMenuT:'弹弓攻城',smMenuS:'按住往后拉，瞄准城堡，放手！',smPull:'按住，往后拉，放手！',smSplit:'点一下，一颗变三颗！',
     smWinT:'第 {n} 关 过关！',smWinS:'点一下去下一关',smOverT:'差一点点！',smOverS:'点一下再试一次',smHelp:'送你一颗炸弹！',smKing:'怪兽王倒下！',
-    smPops:['打中！','漂亮！','轰！','太准了！'],smWorlds:['雷雨丛林','阳光海滩','极光雪原','水晶峡谷','熔岩火山'],
+    smPops:['打中！','漂亮！','轰！','太准了！'],smWorlds:['机甲丛林','夕阳战舰海','极光基地','银河水晶','熔岩工厂'],
     gpRestOnly:'休息时间才能玩哦～先把这一段做完 💪',
     gpRestEnd:'休息结束，继续训练！💪',
     
@@ -1110,26 +1184,26 @@ const I18N={
     clearAsk1:'要清除全部数据吗？\n包括打卡、记录和设置，无法恢复！',clearOk1:'全部清除',
     clearAsk2:'真的确定吗？最后确认一次。',clearOk2:'确定清除',clearNo2:'不要了',
     lines:{
-      ready:['准备好了吗？{coach}陪你开练！','深呼吸，放松肩膀，对着屏幕坐正～','打开钻石能量，出发！'],
-      straight:['左臂伸直，像{hero}一样强壮！','伸直伸直，正在给信标充能！','坚持住，你是最棒的方块勇士！','手臂直直的，像一把钻石剑 ⚔️'],
-      bent:['弯起来～练出方块小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！举起能量钻石 💎'],
-      flex:['双手握紧，跟着我一起数！','慢慢弯，慢慢伸直～','{hero}正在充能 ⚡','{boss}快顶不住啦！'],
-      rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','转得像红石风车一样 🌀','信标光波准备发射 ⚡'],
-      rest:['休息一下，喝口水 💧','甩甩手，放松一下～','太厉害了！给你点个大大的赞 👍'],
-      done:['你是真正的怪兽克星！','今天又变强了一级 💪','教练和{hero}为你骄傲！']
+      ready:['准备好了吗？{coach}陪你开练！','深呼吸，放松肩膀，对着屏幕坐正～','机甲能量启动，出发！'],
+      straight:['左臂伸直，像{hero}一样强壮！','伸直伸直，正在给 Robo Spark 充能！','坚持住，你是最棒的机甲勇士！','手臂直直的，像一把光剑 ⚔️'],
+      bent:['弯起来～练出机甲小肌肉！','慢慢弯，不着急，稳稳的～','弯曲！鹈鹕机甲的能量上来啦 ⚡'],
+      flex:['双手握紧，一起给鹈鹕机甲充能！','慢慢弯，慢慢伸直～','{hero}正在充能 ⚡','{boss}快顶不住啦！'],
+      rotate:['双手握紧，左边一下，右边一下！','慢慢转，不着急～','像转动机甲方向盘一样 🌀','转一下，两台机甲都多一格电 ⚡'],
+      rest:['休息一下，喝口水 💧','甩甩手，Robo Spark 和鹈鹕也歇一下～','太厉害了！给你点个大大的赞 👍'],
+      done:['你是真正的怪兽克星！','Robo Spark 和鹈鹕机甲都充到电啦 💪','教练和{hero}为你骄傲！']
     }
   },
   en:{
     heroes:['Stone Guardian','Blaze Lion','Wave Shark','Storm Hawk','Drill Bot'],
     bosses:['Lava Dragon','Frost Yeti','Deep Kraken','Thunder Rex','Crystal Scorpion'],
-    skins:{coach:'Coach Cube',ninja:'Shadow Ninja',astro:'Star Astronaut',mecha:'Mecha Bolt',dino:'Dino Buddy'},
+    skins:{coach:'Coach Spark',ninja:'Shadow Ninja',astro:'Star Astronaut',mecha:'Pelican Mecha',dino:'Dino Buddy'},
     skinTitle:'Pick your training buddy',skinUsing:'✓ With you',skinPick:'Choose',skinLock:'🔒 Check in {n}× more',skinTitleBtn:'Change training buddy',
     tomorrowBoss:'Tomorrow: {next}',
-    gpTabTower:'🏗️ Sky Tower',twTip:'Tap to drop. Line it up to build higher! Every 7th block is gold: a perfect drop adds a ♥',
-    twBest:'Best: {n} floors',twNoBest:'Can you reach space?',twMenuT:'SKY TOWER',twMenuS:'Tap to drop each block and build all the way to space!',
+    gpTabTower:'🏗️ Sky Tower',twTip:'Tap to drop. Line it up to build higher! Every 7th crate is gold: a perfect drop adds a ♥',
+    twBest:'Best: {n} floors',twNoBest:'Can you reach space?',twMenuT:'SKY TOWER',twMenuS:'Tap to drop each armor crate and build all the way to space!',
     twPerfect:'PERFECT',twMiss:'Missed! Try again',twGold:'GOLD! +1 ♥',twFloor:'Floor {n}',twOver:'{n} floors!',twRec:'🏆 New record: {n} floors!',twOverS:'Best: {n} floors · Tap to build again',
-    zones:['Above the Town','Sea of Clouds','Sunset Sky','Stratosphere','Space Station','Deep Galaxy'],
-    appTitle:'Block Hero Rehab Camp',
+    zones:['Above the Base','Sea of Clouds','Sunset Sky','Stratosphere','Space Station','Deep Galaxy'],
+    appTitle:'Mecha Hero Rehab Camp',mxWait:'Powering up the mecha…',
     brandSub:'{coach} × {hero} vs. {boss}',
     langToggle:'中文',langTitle:'切换为简体中文',
     camBtn:'Cam',camBtnOn:'Live',camTitle:'Toggle iPad Camera Posture Coach',
@@ -1137,10 +1211,10 @@ const I18N={
     soundTitle:'Toggle Sound',fullTitle:'Fullscreen',settingsTitle:'Parent Settings (Hold 1s)',
     coachName:'{coachIc} {coach} · Change',
     projPrefix:'Task',
-    blocksTitle:'Each completed set places a grass block',
+    blocksTitle:'Each completed set fills one energy cell',
     btnReset:'↺ Reset',btnStart:'▶ Start',btnResume:'▶ Resume',btnPause:'⏸ Pause',btnAgain:'🔁 Practice Again',btnMore:'➕ Keep Going',btnSkip:'⏭ Hold Skip',
     skipTitle:'Hold to skip this step',
-    battleTitle:'⚔️ Boss of the Day',battleSub:'Training powers the beam!',
+    battleTitle:'⚔️ Boss of the Day',battleSub:'Training charges both mechas!',mxE:['Robo Spark','Pelican Mecha'],
     bossHpName:'{bossIc} {boss} HP',
     battleTipWork:'Every finished set is an attack! Finish all 3 tasks to defeat the {boss}.',
     battleTipDone:'🏆 {boss} defeated! Tomorrow: {nextBoss}. Get ready!',
@@ -1197,7 +1271,7 @@ const I18N={
     badgeUnlockVoice:'Checked in! New badge unlocked: {nm}!',badgeUnlockToast:'🏅 Badge Unlocked: {ic} {nm}',
     checkSuccessVoice:'Checked in! Awesome work, {kid}!',checkSuccessToast:'✅ Checked In!',
     daysUnit:'{n}d',
-    badges:['Wood','Iron','Diamond','Guardian','Slayer'],
+    badges:['Rookie','Engineer','Power Ace','Guardian','Legend'],
     defaultReward:'Keep going for a special reward!',
     // Camera
     camInit:'📷 Starting camera & pose tracker…',
@@ -1231,7 +1305,7 @@ const I18N={
     camWarnOfflineStill:'⚠️ Keep moving with {coach}!',
     camGoodOffline:'✅ Active motion detected—keep it up!',
     camVoiceStr:['Straighten your left arm a bit more, like {hero}!','Nice effort! Stretch your left arm straighter!'],
-    camVoiceHang:['Lift your left arm or reach it straight forward instead of hanging down!','Stretch your left arm forward like holding a diamond sword!'],
+    camVoiceHang:['Lift your left arm or reach it straight forward instead of hanging down!','Stretch your left arm forward like holding a beam sword!'],
     camVoiceBent:['Bend your left arm a bit more, nice and slow!','Bring your left hand closer toward your shoulder!'],
     camVoiceClasp:['Keep both hands clasped together to help your left arm!','Hold both hands together while moving!'],
     camVoiceOtherHand:['Bring your other hand up and clasp both hands together!','Keep both hands together in front of the camera!'],
@@ -1264,7 +1338,7 @@ const I18N={
     smBest:'⭐ {s}',smNoBest:'Knock it all down!',
     smMenuT:'CASTLE SMASH',smMenuS:'Pull back, aim at the castle, let go!',smPull:'Hold, pull back, let go!',smSplit:'Tap! One ball becomes three!',
     smWinT:'LEVEL {n} CLEAR!',smWinS:'Tap for the next level',smOverT:'So close!',smOverS:'Tap to try again',smHelp:'Bonus bomb for you!',smKing:'KING DOWN!',
-    smPops:['BAM!','NICE!','GOT IT!','GREAT SHOT!'],smWorlds:['Storm Jungle','Sunny Beach','Aurora Snow','Crystal Canyon','Lava Volcano'],
+    smPops:['BAM!','NICE!','GOT IT!','GREAT SHOT!'],smWorlds:['Mecha Jungle','Sunset Fleet','Aurora Base','Galaxy Crystals','Lava Factory'],
     gpRestOnly:'Game time is during rest breaks — finish this part first! 💪',
     gpRestEnd:'Break over — back to training! 💪',
     
@@ -1306,13 +1380,13 @@ const I18N={
     clearAsk1:'Erase ALL data including check-ins, logs, and settings?',clearOk1:'Erase All',
     clearAsk2:'Are you sure? This cannot be undone.',clearOk2:'Yes, Erase',clearNo2:'Keep Data',
     lines:{
-      ready:['Ready? {coach} is with you!','Deep breath, relax shoulders, face the screen!','Power up your Diamond energy!'],
-      straight:['Straighten your left arm like {hero}!','Nice and straight—charging the Beacon!','Hold strong, Block Hero!','Straight as a Diamond Sword ⚔️'],
-      bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up like lifting a Diamond 💎'],
-      flex:['Clasp both hands and count with me!','Slow bend, slow stretch!','{hero} is charging ⚡','{boss} can\'t stop you!'],
-      rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Spin like a Redstone windmill 🌀','Beacon beam charging ⚡'],
-      rest:['Take a breather & sip some water 💧','Shake your arm loose and relax!','Awesome work! Big thumbs up 👍'],
-      done:['You are a true Monster Buster!','Level up! Stronger every day 💪','{coach} & {hero} are proud of you!']
+      ready:['Ready? {coach} is with you!','Deep breath, relax shoulders, face the screen!','Power up your mecha!'],
+      straight:['Straighten your left arm like {hero}!','Nice and straight, charging Robo Spark!','Hold strong, Mecha Hero!','Straight as a beam sword ⚔️'],
+      bent:['Bend it up—build those hero muscles!','Nice and slow, steady bend!','Bend up! Pelican Mecha is charging ⚡'],
+      flex:['Clasp both hands, charge Pelican Mecha!','Slow bend, slow stretch!','{hero} is charging ⚡','{boss} can\'t stop you!'],
+      rotate:['Clasp hands: one turn left, one turn right!','Smooth and steady turns!','Steer it like a mecha wheel 🌀','Every turn charges both mechas ⚡'],
+      rest:['Take a breather & sip some water 💧','Shake it loose, both mechas rest too!','Awesome work! Big thumbs up 👍'],
+      done:['You are a true Monster Buster!','Robo Spark and Pelican Mecha are charged 💪','{coach} & {hero} are proud of you!']
     }
   }
 };
@@ -2811,7 +2885,7 @@ class Part{
 }
 const UNIT=new Part().set(0,0,0,'#ffffff',{flat:true}).bake();
 
-const R3=(()=>{
+const mkR3=()=>{
   const cv=document.createElement('canvas'),glow=document.createElement('canvas'),gctx=glow.getContext('2d');
   let gl=null,P=null,D=null,fb=null,sTex=null,gen=0,lost=false;
   const SZ=1024;
@@ -2929,7 +3003,14 @@ c=mix(c,uFog*uFog,smoothstep(uFr.x,uFr.y,distance(uEye,vW)));gl_FragColor=vec4(s
     return project;
   }
   return{render,shrink(){cv.width=cv.height=8;},get ok(){return !!gl;}};
-})();
+};
+/* 机甲画面（mecha/engine.js）：'load' 载入中、'mx' 使用中、'classic' 载不起来或网址加 ?classic 时用原本的方块画面 */
+const VIEW={mode:/[?&]classic\b/.test(location.search)?'classic':'load',q:Math.min(2,window.devicePixelRatio||1)};
+const isMX=()=>VIEW.mode==='mx';
+let r3c=null;const R3={
+  render(ctx,w,h,items,sc){if(isMX())return MX.items(ctx,w,h,items,sc);if(VIEW.mode==='load')return()=>[0,0,1,1];return(r3c||(r3c=mkR3())).render(ctx,w,h,items,sc);},
+  shrink(){if(r3c)r3c.shrink();},get ok(){return VIEW.mode!=='classic'||(r3c||(r3c=mkR3())).ok;}
+};
 /* 组合模型整体变换 */
 function xf(items,R,T,s=1,ex){return items.map(it=>Object.assign({},it,ex,{R:M.mul(R,it.R||M.id()),T:add(T,M.ap(R,mulS(it.T||[0,0,0],s))),s:(it.s||1)*s}));}
 /* 连续关节（尾巴 / 触手）：ang(i) 返回 [上下,左右] */
@@ -2993,7 +3074,7 @@ const SKINS=[
     b.box(-3,3,12,17,4,4,'#3d4d74').box(-2,-1,15,16,5,5,'#5cf29a',{glow:1}).box(1,2,15,16,5,5,'#ff5d7c',{glow:1}).box(-2,2,13,13,5,5,'#5df4ff',{glow:.8});
     b.tint((x,y)=>y===5||y===6?'#ff8a2b':null);up.tint((x,y)=>y===-4||y===-5?'#ff8a2b':null);
   }})},
-  {id:'mecha',ic:'🤖',need:7,mk:()=>mkKid({face:false,jet:true,shoe:'#23303a',sole:'#5cf29a',pants:'#3c4d59',shirt:'#1fae86',sleeve:'#1fae86',sleeve2:'#3c4d59',fore:'#c8d5dc',hand:'#23303a',belt:'#ffcf4a',head:'#1fae86',deco({b,h,up}){
+  {id:'mecha',ic:'🐦',need:7,mk:()=>mkKid({face:false,jet:true,shoe:'#23303a',sole:'#5cf29a',pants:'#3c4d59',shirt:'#1fae86',sleeve:'#1fae86',sleeve2:'#3c4d59',fore:'#c8d5dc',hand:'#23303a',belt:'#ffcf4a',head:'#1fae86',deco({b,h,up}){
     h.box(-6,6,4,8,6,6,'#0d1a20',{flat:true});for(const s of[-1,1])h.box(Math.min(2*s,4*s),Math.max(2*s,4*s),5,7,7,7,'#7dffe0',{glow:1,flat:true});
     h.box(-4,4,1,2,6,7,'#c8d5dc').box(-3,3,1,1,7,7,'#23303a').box(-7,7,10,11,-6,7,'#ffcf4a').box(-1,1,12,15,-2,3,'#ffcf4a');
     h.rbox(-9,-8,3,9,-3,3,1,'#3c4d59').rbox(8,9,3,9,-3,3,1,'#3c4d59').box(9,9,10,15,0,0,'#c8d5dc').set(9,16,0,'#7dffe0',{glow:1});
@@ -3012,7 +3093,7 @@ const SKINS=[
   }})}
 ];
 const skinCache={};
-const skinParts=id=>skinCache[id]||(skinCache[id]=(SKINS.find(s=>s.id===id)||SKINS[0]).mk());
+const skinParts=id=>VIEW.mode!=='classic'?{mx:id}:skinCache[id]||(skinCache[id]=(SKINS.find(s=>s.id===id)||SKINS[0]).mk());
 const checkTotal=()=>Object.keys(checks).length;
 const skinOpen=s=>checkTotal()>=s.need;
 const curSkin=()=>{const s=SKINS.find(s=>s.id===S.skin);return s&&skinOpen(s)?s:SKINS[0];};
@@ -3037,6 +3118,7 @@ function kidPose(pose,t,f,g=1){
   }
 }
 function kidItems(sk,st,t,bob=0){
+  if(sk.mx)return{items:[{part:{mx:'rig',skin:sk.mx,st:{l:[...st.l],r:[...st.r],p:[...st.p]},t},T:[0,bob,0],s:1}],mid:[0,0,0],ang:0};
   const it=[],o=[0,bob,0],aL=armIK([SH_X,SH_Y,0],st.l,st.p),aR=armIK([-SH_X,SH_Y,0],st.r,[-st.p[0],st.p[1],st.p[2]]);
   const nod=M.mul(M.ry(.1*Math.sin(t*.9)),M.rx(.05*Math.sin(t*1.7)));
   const q=(part,T,R,ex)=>it.push(Object.assign({part,R:R||M.id(),T:add(T,o),s:K_S,bev:.05},ex));
@@ -3311,6 +3393,7 @@ const THEMES=[
 const pal=(a,x,y,z)=>a[Math.floor(hash(x,y+77,z)*a.length)];
 const themeCache={};
 function themeParts(i){
+  if(VIEW.mode!=='classic')return{arena:{mx:'none'},isle:{mx:'isle'}};
   if(themeCache[i])return themeCache[i];
   const th=THEMES[i],p=new Part(),X=46,Z0=-34,Z1=13,sd=i*13+3;
   const H=(x,z)=>{const s=th.h&&th.h(x,z);if(s!=null&&(th.water!=null||s>0))return s;const back=Math.max(0,-z-8)*.42,side=Math.max(0,Math.abs(x)-22)*.14,front=Math.max(0,z-10)*-.7;return Math.round(Math.max(-3,(back+side)*(.35+vn(x*.11,z*.11,sd)*1.3)+front));};
@@ -3371,6 +3454,7 @@ function coachPose(){
   return[pose,rs?rs.f:0,rs?-turnSide(rs.n):1];
 }
 function drawCoach(t,dt){
+  if(VIEW.mode!=='classic')return mxCoach(t,dt);
   const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];
   const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
@@ -3385,6 +3469,41 @@ function drawCoach(t,dt){
   if(pose==='rotate'){const q=prj(add(K.mid,[0,0,1.6])),a=-K.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*4,{a,T:45,hit:[a<=-45,a>=45],half:rs?(rs.half?1:0):null,go:rs?turnSide(rs.n):0});}
 }
 
+/* --- 机甲画面：教练示范（姿势、节奏、转动仪表和原本完全一样，只换画法） --- */
+const camOn=()=>$('#stage').classList.contains('cam-on');
+const mxDpr=()=>Math.min(VIEW.q,camOn()?(camLv>1?1:1.25):2);
+function mxWait(ctx,w,h){
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1838');g.addColorStop(1,'#1b3a68');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const t=Date.now()/500,r=Math.min(w,h)*.09;ctx.lineWidth=Math.max(3,r*.18);ctx.lineCap='round';ctx.strokeStyle='rgba(120,220,255,.22)';ctx.beginPath();ctx.arc(w/2,h/2,r,0,7);ctx.stroke();ctx.strokeStyle='#5df4ff';ctx.beginPath();ctx.arc(w/2,h/2,r,t,t+1.7);ctx.stroke();
+  ctx.fillStyle='#d8f4ff';ctx.textAlign='center';ctx.font='800 14px system-ui,"Microsoft YaHei"';ctx.fillText(tr('mxWait'),w/2,h/2+r+26);
+}
+/* 飘浮的光点 / 雪花 / 雨丝 */
+function mxMotes(ctx,w,h,th,t,n){
+  if(th.rain)return drawMotes(ctx,w,h,th,t,n);const u=Math.max(w,h)/100;ctx.save();if(th.id!=='snow')ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const sp=.05+hash(i,1,3)*.09;let y=(hash(i,3,1)+t*sp)%1;if(th.vy<0)y=1-y;const x=(hash(i,2,1)+Math.sin(t*.6+i)*.018)*w,s=u*(.18+hash(i,6,2)*.3);ctx.globalAlpha=(.3+.5*Math.abs(Math.sin(t*1.4+i)))*Math.min(1,(1-Math.abs(y*2-1))*3);ctx.fillStyle=th.orb[i%th.orb.length];ctx.beginPath();ctx.arc(x,y*h,s,0,7);ctx.fill();ctx.globalAlpha*=.28;ctx.beginPath();ctx.arc(x,y*h,s*2.6,0,7);ctx.fill();}
+  ctx.restore();
+}
+/* 对话框和名字按钮以外、可以放教练的范围（按两行对话框预留，换句子时画面不跳） */
+let sfK='',sfV=null,sfT=0;
+function mxSafe(w,h){
+  const k=[w,h,S.lang,camOn()].join(),n=Date.now();if(k===sfK&&n-sfT<3000)return sfV;sfK=k;sfT=n;
+  const c=ccv.getBoundingClientRect(),q=$('#bubble').getBoundingClientRect(),m=$('#coachName').getBoundingClientRect(),z=c.height/h||1;let a=.05,b=.95;
+  if(q.height&&q.top>c.top-4&&q.top<c.top+c.height*.4)a=Math.min(.32,((q.top-c.top)/z+(parseFloat(getComputedStyle($('#bubble')).fontSize)||13)*2.7+22)/h);
+  if(m.height&&m.bottom<c.bottom+4&&m.top>c.top+c.height*.6)b=Math.max(.7,((m.top-c.top)/z-3)/h);
+  return sfV=[.03,a,.97,b];
+}
+function mxCoach(t,dt){
+  const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
+  const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
+  for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
+  coach.hop=Math.max(0,coach.hop-dt*1.8);
+  const bob=Math.sin(t*2.2)*.12+(pose==='cheer'?Math.abs(Math.sin(t*7))*1:0)+Math.sin((1-coach.hop)*Math.PI)*(coach.hop>0?2.4:0),work=pose==='straight'||pose==='bent'||pose==='flex'||pose==='rotate';
+  const g=1-Math.exp(-dt*4),tz=work?1:0,ty=work?(pose==='rotate'?.42:pose==='flex'?1.25:.82):.42;coach.zoom=(coach.zoom||0)+(tz-(coach.zoom||0))*g;coach.yaw=(coach.yaw==null?ty:coach.yaw)+(ty-(coach.yaw==null?ty:coach.yaw))*g;
+  const M1=MX.coach(ctx,w,h,{world:ti,skin:curSkin().id,l:coach.l,r:coach.r,p:coach.p,pose,t,bob,yaw:coach.yaw+.1*Math.sin(t*.42),zoom:coach.zoom,dpr:mxDpr(),lod:camOn()||VIEW.q<1.25,safe:mxSafe(w,h),ext:[kidPose(pose,0,0,1),kidPose(pose,0,.5,1),kidPose(pose,0,.5,-1)]});
+  mxMotes(ctx,w,h,th,t,14);
+  if(pose==='rotate'){const q=M1.proj(M1.mid),a=-M1.ang*57.3,rs=curPh().reps&&running?repState(curPh(),remainOf(day.cur)):null;drawTurnGauge(ctx,q[0],q[1],q[3]*M1.k*4.4,{a,T:45,hit:[a<=-45,a>=45],half:rs?(rs.half?1:0):null,go:rs?turnSide(rs.n):0});}
+}
+
 /* --- 每日 Boss 战斗画面 --- */
 const bcv=$('#battleCanvas');
 const battle={beam:0,kind:0,hitDone:true,flash:0,shake:0,disp:null,dead:false,sparks:[],boom:[],roar:0,nextRoar:4,bolt:0,fire(){this.beam=1.25;this.kind=(this.kind+1)%2;this.hitDone=false;}};
@@ -3397,6 +3516,7 @@ function renderHP(){
   const el=$('#battleTip');if(el.textContent!==tip)el.textContent=tip;
 }
 function drawBattle(t,dt){
+  if(VIEW.mode!=='classic')return mxBattle(t,dt);
   const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],B=BOSS[bi],BP=bossParts(bi);
   const hp=hpNow();if(battle.disp==null)battle.disp=hp;battle.disp+=(hp-battle.disp)*(1-Math.exp(-dt*3));
   const won=allDone()&&(battle.dead||battle.disp<.03),asp=w/h,gap=clamp(asp*4.6,8.4,13.5),sh=battle.shake,j=sh>0?[Math.sin(t*47)*.35*sh,Math.cos(t*39)*.3*sh,0]:[0,0,0];
@@ -3451,9 +3571,61 @@ function drawBattle(t,dt){
   }
 }
 
+/* --- 机甲画面：Boss 对战（扣血、发射、胜利的时机和原本一样） --- */
+function mxBattle(t,dt){
+  const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
+  const hp=hpNow();if(battle.disp==null)battle.disp=hp;battle.disp+=(hp-battle.disp)*(1-Math.exp(-dt*3));
+  const won=allDone()&&(battle.dead||battle.disp<.03),c=curPh(),working=running&&c&&c.kind==='work',frac=c?1-remainOf(day.cur)/(c.dur*1000):0,fire=battle.beam>0;
+  const charge=(working?.5+.6*frac:.45+.12*Math.sin(t*2))+(fire?.7:0);
+  battle.nextRoar-=dt;if(battle.nextRoar<0){battle.roar=1;battle.nextRoar=rand(6,11);}battle.roar=Math.max(0,battle.roar-dt*.75);
+  if(won&&!battle.dead){battle.dead=true;for(let i=0;i<90;i++)battle.boom.push({p:[(battle.at||2.6)+rand(-1,1),rand(1.4,4),rand(-1,1)],v:[rand(-5,5),rand(2,8),rand(-3,5)],s:rand(.12,.34),r:rand(0,6),c:hex01(pick([...th.orb,'#ffe066','#cfe0f4','#59677f']))});sfx('roar');}
+  if(!allDone()){battle.dead=false;battle.boom=[];}
+  const sk=curSkin().id,wings=['mecha','coach'].filter(k=>k!==sk),energy=clamp(1-battle.disp,0,1),V=MX.battle(ctx,w,h,{wings,energy,safe:[.02,30/h,.98,1-32/h],world:bi,t,work:working,charge,fire,kind:battle.kind,win:won,hp:battle.disp,hit:battle.flash,shake:battle.shake,roar:Math.sin(Math.min(1,battle.roar)*Math.PI),dpr:mxDpr(),
+    debris:won?battle.boom.map(b=>({s:b.s,R:M.mul(M.ry(b.r),M.rx(b.r*1.3)),T:b.p,tint:b.c,em:.15,pat:0,bev:.12})):null});
+  battle.at=V.foe[0]-(V.me[0]+V.foe[0])/2;
+  battle.boom.forEach(b=>{b.v[1]-=10*dt;b.p=add(b.p,mulS(b.v,dt));b.r+=dt*5;if(b.p[1]<.12&&b.v[1]<0){b.p[1]=.12;b.v[1]*=-.35;b.v[0]*=.6;b.v[2]*=.6;b.s-=dt*.7;}});battle.boom=battle.boom.filter(b=>b.s>.05);
+  const proj=V.proj,glowAt=(x,y,r,a,b)=>{const g=ctx.createRadialGradient(x,y,0,x,y,Math.max(1,r));g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,Math.max(1,r),0,7);ctx.fill();};
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const m=proj(V.core),tg=proj(V.hit),px=m[3]/52;
+  if(!fire&&working)glowAt(m[0],m[1],m[3]*(.25+.4*frac)*(1+.12*Math.sin(t*9)),'rgba(255,255,255,.85)',`rgba(${C[1]},.5)`);
+  if(fire){
+    if(battle.kind===0){
+      const pr=Math.min(1,(1.25-battle.beam)/.22),a=Math.min(1,battle.beam/.3),ex=m[0]+(tg[0]-m[0])*pr,ey=m[1]+(tg[1]-m[1])*pr;ctx.lineCap='round';
+      [[30,.26],[15,.6],[6,.96]].forEach(([lw,o],i)=>{ctx.lineWidth=lw*(.82+.18*Math.sin(t*42))*Math.max(.2,a)*px;ctx.strokeStyle=`rgba(${C[i]},${o})`;ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(ex,ey);ctx.stroke();});
+      glowAt(m[0],m[1],m[3]*.7*a,'rgba(255,255,255,.95)',`rgba(${C[1]},.6)`);
+    }else for(let i=0;i<7;i++){const q=clamp((1.25-battle.beam)*1.9-i*.13,0,1);if(q>0&&q<1)for(let j=0;j<4;j++){const v=Math.max(0,q-j*.035),P=add(V.core,mulS(sub3(V.hit,V.core),v));P[1]+=Math.sin(v*Math.PI)*(1.1+i%3*.5);P[2]+=Math.sin(v*Math.PI)*(i%2?1:-.6);const s=proj(P);glowAt(s[0],s[1],s[3]*(.34-j*.06),`rgba(255,255,255,${.95-j*.25})`,`rgba(${C[1]},${.6-j*.14})`);}}
+    if((1.25-battle.beam)>(battle.kind?.55:.22)&&!won){
+      if(!battle.hitDone){battle.hitDone=true;battle.flash=1;battle.shake=1;battle.roar=1;}
+      const q=Math.min(1,battle.beam/.3);glowAt(tg[0],tg[1],tg[3]*1.5*q,'rgba(255,255,255,.95)',`rgba(${C[1]},.6)`);ctx.strokeStyle=`rgba(${C[2]},${q*.8})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(tg[0],tg[1],tg[3]*(1.9-1.2*battle.beam),0,7);ctx.stroke();
+    }
+    battle.beam-=dt;
+  }
+  battle.flash=Math.max(0,battle.flash-dt*3);battle.shake=Math.max(0,battle.shake-dt*2);
+  if(working&&Math.random()<.6){const s=proj([V.me[0]+rand(-1,1),rand(.3,3.4),1.4]);battle.sparks.push({x:s[0],y:s[1],vy:-rand(22,54),life:1});}
+  battle.sparks.forEach(s=>{s.y+=s.vy*dt;s.life-=dt*1.25;ctx.fillStyle=`rgba(${C[1]},${Math.max(0,s.life)})`;ctx.beginPath();ctx.arc(s.x,s.y,1.9,0,7);ctx.fill();});
+  ctx.restore();battle.sparks=battle.sparks.filter(s=>s.life>0);
+  // 训练时能量从孩子这边流向 Robo Spark 和鹈鹕机甲
+  if(working&&!won){ctx.save();ctx.globalCompositeOperation='lighter';wings.forEach((k,i)=>{const e=proj(V.wing[i]),col=k==='mecha'?'255,190,60':'90,225,255',sx=-12,sy=h*.86,mx=e[0]*.2-10,my=e[1]+(sy-e[1])*.35;
+    for(let n=0;n<12;n++){const v=(t*.42+n/12+i*.04)%1,u=1-v,X=u*u*sx+2*u*v*mx+v*v*e[0],Y=u*u*sy+2*u*v*my+v*v*e[1];glowAt(X,Y,3+4*Math.sin(v*Math.PI),'rgba(255,255,255,.9)',`rgba(${col},.55)`);}
+    glowAt(e[0],e[1],e[3]*(.7+.08*Math.sin(t*6+i)),`rgba(${col},.22)`,`rgba(${col},.12)`);});ctx.restore();}
+  mxMotes(ctx,w,h,th,t,20);
+  // 两台机甲的充能条＝今天训练完成多少
+  {const bw=(w-24)/2,nm=tr('mxE');[['90,225,255','#5df4ff'],['255,190,60','#ffb62e']].forEach(([rg,cl],i)=>{const x=8+i*(bw+8),y=7,hh=19;ctx.fillStyle='rgba(6,14,38,.78)';ctx.strokeStyle=`rgba(${rg},.7)`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+6,y);ctx.lineTo(x+bw,y);ctx.lineTo(x+bw-6,y+hh);ctx.lineTo(x,y+hh);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.font='900 11px system-ui,"Microsoft YaHei"';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText('⚡'+nm[i],x+10,y+13.5);const tx=x+16+ctx.measureText('⚡'+nm[i]).width,n=10,cw=(x+bw-10-tx)/n;for(let j=0;j<n;j++){const on=clamp(energy*n-j,0,1);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);if(on>0){ctx.fillStyle=cl;ctx.fillRect(tx+j*cw,y+5.5,(cw-2)*on,8);}else if(j===Math.floor(energy*n)&&working){ctx.fillStyle=`rgba(${rg},${.25+.25*Math.sin(t*6)})`;ctx.fillRect(tx+j*cw,y+5.5,cw-2,8);}}});}
+  if(th.rain){battle.bolt-=dt;if(battle.bolt<-6-3*hash(Math.floor(t),1,1))battle.bolt=.3;if(battle.bolt>0){ctx.fillStyle=`rgba(220,240,255,${battle.bolt*.7})`;ctx.fillRect(0,0,w,h);}}
+  const tag=(txt,x,y)=>{ctx.font='900 12px system-ui,"Microsoft YaHei"';ctx.textAlign='center';const tw=ctx.measureText(txt).width+22;x=clamp(x,tw/2+5,w-tw/2-5);ctx.beginPath();ctx.moveTo(x-tw/2+7,y-15);ctx.lineTo(x+tw/2,y-15);ctx.lineTo(x+tw/2-7,y+6);ctx.lineTo(x-tw/2,y+6);ctx.closePath();ctx.fillStyle='rgba(6,14,38,.74)';ctx.fill();ctx.strokeStyle='rgba(110,220,255,.55)';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(txt,x,y);};
+  tag(tr('heroName'),proj(V.me)[0],h-9);if(!won)tag(tr('bossName'),proj(V.foe)[0],h-9);
+  if(won){
+    ctx.save();ctx.textAlign='center';const s=1+.05*Math.sin(t*4);ctx.translate(w*.66,h*.42);ctx.scale(s,s);ctx.lineJoin='round';
+    const fs=Math.round(clamp(w/13,20,38));ctx.font=`900 ${fs}px system-ui,"Microsoft YaHei"`;ctx.strokeStyle='rgba(8,16,50,.8)';ctx.lineWidth=7;ctx.strokeText(tr('victoryCanvas'),0,0);ctx.fillStyle='#ffe066';ctx.fillText(tr('victoryCanvas'),0,0);ctx.restore();
+    tag(tr('tomorrowBoss',{next:L().bosses[nextBossIdx()]}),w*.66,h*.42+fs);
+  }
+}
+
 /* --- 换教练弹窗（打卡解锁） --- */
 function thumbSkin(cv,s,t){
   const f=fit(cv);if(!f)return;const{ctx,w,h}=f,th=THEMES[bossIdx()],[l,r,p]=kidPose('default',0,0);
+  if(VIEW.mode!=='classic'){if(isMX())MX.thumb(ctx,w,h,{world:bossIdx(),skin:s.id,l,r,p,t:(t||0)+1,yaw:.42+.3*Math.sin(t||0),dpr:Math.min(1.5,VIEW.q)});else mxWait(ctx,w,h);return;}
   const at=[0,9.3,0],a=.45+.25*Math.sin(t||0);
   R3.render(ctx,w,h,kidItems(skinParts(s.id),{l,r,p},1,0).items,litOf(th,{at,eye:[Math.sin(a)*46,14,Math.cos(a)*46],fov:.5,minAsp:.8,cen:at,rad:13,bloom:.5}));
 }
@@ -3607,11 +3779,11 @@ function rangeDays(){
   return out;
 }
 const inRange=k=>k>=S.start&&k<=S.end;
-const STAMPS=['⛏️','💎','⚔️','🛡️','🔥','⭐','🐉','🏆'];
+const STAMPS=['🔧','⚡','⚔️','🛡️','🔥','⭐','🤖','🏆'];
 function streak(){let s=0;const d=new Date();if(!checks[dkey(d)])d.setDate(d.getDate()-1);while(checks[dkey(d)]){s++;d.setDate(d.getDate()-1);}return s;}
 function badgeList(total){
   const nms=L().badges;
-  return[{n:1,ic:'🪓',nm:nms[0]},{n:3,ic:'⛏️',nm:nms[1]},{n:7,ic:'💎',nm:nms[2]},{n:14,ic:'🛡️',nm:nms[3]},{n:total,ic:'🐉',nm:nms[4]}]
+  return[{n:1,ic:'🔩',nm:nms[0]},{n:3,ic:'⚙️',nm:nms[1]},{n:7,ic:'⚡',nm:nms[2]},{n:14,ic:'🛡️',nm:nms[3]},{n:total,ic:'👑',nm:nms[4]}]
     .filter((b,i,a)=>b.n<=total&&(i===a.length-1||b.n<total));
 }
 let freshDay='';
@@ -3737,6 +3909,13 @@ const game=(()=>{
     }
     if(tw.fall){const f=tw.fall;f.vy=Math.max(-5,f.vy-14*dt);f.y=Math.max((tw.n+1)*TH,f.y+f.vy*dt);const a=tw.fl[tw.fl.length-1];f.x+=(a.x-f.x)*dt*2.4;f.z+=(a.z-f.z)*dt*2.4;}
   }
+  /* 机甲画面：脚下是今天的立体关卡，越盖越高就慢慢沉到下面 */
+  let far=null;
+  function tFar(alt){
+    const off=alt*13;if(off>H*1.15)return;const id=bossIdx();
+    if(!far||far.id!==id||far.w!==W||far.h!==H){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(MX.lost)return;MX.world(x,W,H,{world:id,at:[MX.SPOT.battle[id]-8,6,-20],eye:[MX.SPOT.battle[id]-8,9,21],dpr:1});far={id,w:W,h:H,c};}
+    ctx.save();ctx.globalAlpha=clamp(1.3-off/(H*.9),0,1);ctx.drawImage(far.c,0,off,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,20,54,.05)');g.addColorStop(1,'rgba(10,20,54,.5)');ctx.fillStyle=g;ctx.fillRect(0,off,W,H);ctx.restore();
+  }
   function tSky(alt){
     const zi=Math.min(ZONES.length-1,alt/FL),a=ZONES[Math.floor(zi)],b=ZONES[Math.min(ZONES.length-1,Math.floor(zi)+1)],k=clamp((zi%1-.6)/.4,0,1),mix=(p,q)=>p.map((v,i)=>v+(q[i]-v)*k);
     const g=ctx.createLinearGradient(0,0,0,H);[0,.55,1].forEach((s,i)=>{const c=mix(hx(a.sky[i]),hx(b.sky[i]));g.addColorStop(s,`rgb(${c.map(v=>v|0).join()})`);});ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -3744,6 +3923,7 @@ const game=(()=>{
     if(star>0)for(let i=0;i<60;i++){ctx.fillStyle=`rgba(255,255,255,${star*(.3+.7*Math.abs(Math.sin(tw.t*1.3+i)))})`;const s=hash(i,3,3)<.2?3:1.8;ctx.fillRect(hash(i,1,2)*W,(hash(i,2,2)*H*1.2+y0*1.4)%(H*1.1),s,s);}
     const planet=(x,base,r,c,ring)=>{const y=H*.3+(alt-base)*13;if(y<-r*2||y>H+r*2)return;ctx.save();ctx.translate(x,y);const q=ctx.createRadialGradient(-r*.4,-r*.4,r*.1,0,0,r);q.addColorStop(0,c[0]);q.addColorStop(1,c[1]);ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();if(ring){ctx.strokeStyle=ring;ctx.lineWidth=r*.16;ctx.beginPath();ctx.ellipse(0,0,r*1.75,r*.42,-.35,0,7);ctx.stroke();}ctx.restore();};
     planet(W*.84,4,30,['#fffbe0','#ffd45c']);planet(W*.14,26,34,['#fff6ec','#ff9d5c']);planet(W*.85,41,42,['#f4f4ff','#8d93b8']);planet(W*.15,48,34,['#ffd9a0','#c8623a'],'rgba(255,226,170,.8)');planet(W*.84,60,48,['#9ff6ff','#3553c9'],'rgba(190,240,255,.7)');planet(W*.14,72,38,['#ffb8ea','#8a2fb8']);
+    if(isMX()){tFar(alt);for(let i=0;i<9;i++){const wy=10+i*8+hash(i,4,1)*5,y=H*.55-(wy-y0)*9;if(y<-70||y>H+70)continue;const al=clamp(1-wy/80,0,1)*.55;if(al<=0)continue;const cw=80+hash(i,5,1)*80,x=((hash(i,6,1)*(W+300)+tw.t*(6+hash(i,7,1)*10))%(W+300))-150;for(let q=0;q<4;q++){const r=cw*(.34-.05*q),X=x+(q%2?1:-1)*q*cw*.24,Y=y+hash(i,q,8)*10,g2=ctx.createRadialGradient(X,Y,0,X,Y,r);g2.addColorStop(0,`rgba(255,255,255,${al})`);g2.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g2;ctx.fillRect(X-r,Y-r,r*2,r*2);}}return;}
     // 云层：越高越少
     for(let i=0;i<16;i++){const wy=-4+i*4.6+hash(i,4,1)*4,y=H*.62-(wy-y0)*9;if(y<-40||y>H+40)continue;const al=clamp(1-wy/68,.0,1)*.8;if(al<=0)continue;const cw=70+hash(i,5,1)*90,x=((hash(i,6,1)*(W+260)+tw.t*(6+hash(i,7,1)*12))%(W+260))-180;ctx.fillStyle=`rgba(255,255,255,${al})`;ctx.fillRect(x,y,cw,14);ctx.fillRect(x+16,y-13,cw-44,13);}
   }
@@ -3760,7 +3940,7 @@ const game=(()=>{
     const pos=tw.fall?[tw.fall.x,tw.fall.y,tw.fall.z]:[tw.rider.x,tw.rider.y,tw.rider.z],K=kidItems(skinParts(curSkin().id),{l,r,p},tw.t,0);
     items.push(...xf(K.items,M.ry(.72+(tw.mv&&!jump?.14*Math.sin(tw.t*3):0)),pos,.27));
     const at=[0,y0+(over?1:4.2),0],D=zoom*1.02,mid=0;
-    R3.render(ctx,W,H,items,{at:[j,at[1]+mid,0],eye:[24*D+j,at[1]+19*D,27*D],fov:.56,dir:norm3([-.25,.85,.55]),sun:z.sun,sky:z.amb,gnd:[.42,.36,.42],fog:[1,1,1],cen:[0,over?y0:y0-3,0],rad:over?18*zoom:17,bloom:.65});
+    R3.render(ctx,W,H,items,{at:[j,at[1]+mid,0],eye:[24*D+j,at[1]+19*D,27*D],fov:.56,dir:norm3([-.25,.85,.55]),sun:z.sun,sky:z.amb,gnd:[.42,.36,.42],fog:[1,1,1],cen:[0,over?y0:y0-3,0],rad:over?18*zoom:17,bloom:.65,mxW:-1,t:tw.t});
     // 抬头信息
     ctx.textAlign='left';ctx.lineJoin='round';ctx.strokeStyle='rgba(12,14,50,.6)';ctx.fillStyle='#fff';
     ctx.font='900 62px system-ui,"Microsoft YaHei"';ctx.lineWidth=8;ctx.strokeText(tw.n,20,70);ctx.fillText(tw.n,20,70);
@@ -3940,6 +4120,7 @@ const game=(()=>{
   const smMini=[],smBallPart={};
   /* 每个场景的小怪长得不一样，全部原创 */
   function smMob(i){
+    if(VIEW.mode!=='classic')return{mx:'mob',k:i};
     if(smMini[i])return smMini[i];
     const c=[['#ff6a4a','#ffc06a','#fff0c8'],['#6fb4ff','#eef8ff','#9ff6ff'],['#b06cf0','#e8b8ff','#ff8ad0'],['#ff5c9e','#ffd3e6','#ffe14a'],['#ff9d4d','#ffe0a0','#c77dff']][i],p=new Part();
     p.rbox(-5,5,0,9,-4,4,2,c[0]).tint((x,y,z)=>z===4&&Math.abs(x)<=3&&y<=3?c[1]:null);
@@ -3959,13 +4140,14 @@ const game=(()=>{
     return smMini[i]=p.bake(0,4.4,0);
   }
   function smBall(k){
+    if(VIEW.mode!=='classic')return{mx:'ball',k};
     if(smBallPart[k])return smBallPart[k];const p=new Part();
     if(k==='r')p.ell(0,0,0,4.4,4.4,4.4,(x,y,z)=>hash(x,y,z)<.3?'#7f8aa3':hash(x>>1,y>>1,z>>1)<.16?'#6fbf73':'#a4aec4');
     if(k==='m')p.ell(0,0,0,4.4,4.4,4.4,(x,y,z)=>(x+y+z+30)%5===0?'#ffffff':'#39c6ff',{glow:.45});
     if(k==='b')p.ell(0,0,0,4.4,4.4,4.4,(x,y,z)=>x<-1&&y>1&&z>1?'#7a7f9c':'#2d2f45').box(0,0,5,6,0,0,'#d8b98a').box(-1,1,7,7,0,0,'#ffb13c',{glow:1}).set(0,8,0,'#fff0a0',{glow:1});
     return smBallPart[k]=p.bake();
   }
-  const smCrown=()=>smBallPart.crown||(smBallPart.crown=new Part().box(-3,3,0,1,-3,3,'#ffcf3a').box(-3,-3,2,3,-3,-3,'#ffcf3a').box(3,3,2,3,-3,-3,'#ffcf3a').box(-3,-3,2,3,3,3,'#ffcf3a').box(3,3,2,3,3,3,'#ffcf3a').box(0,0,2,4,3,3,'#ffe27a').set(0,1,4,'#ff4d7a',{glow:1}).bake(0,0,0));
+  const smCrown=()=>VIEW.mode!=='classic'?{mx:'crown'}:smBallPart.crown||(smBallPart.crown=new Part().box(-3,3,0,1,-3,3,'#ffcf3a').box(-3,-3,2,3,-3,-3,'#ffcf3a').box(3,3,2,3,-3,-3,'#ffcf3a').box(-3,-3,2,3,3,3,'#ffcf3a').box(3,3,2,3,3,3,'#ffcf3a').box(0,0,2,4,3,3,'#ffe27a').set(0,1,4,'#ff4d7a',{glow:1}).bake(0,0,0));
   function smLoad(n,st){
     const f=sm&&sm.n===n?sm.fail:0,L0=smBuild(n);
     sm={n,st,q:L0.q,ammo:L0.ammo,ball:null,drag:null,cool:0,acc:0,t:sm?sm.t:0,slow:0,shake:0,pts:[],rings:[],trail:[],old:[],pop:{t:0,txt:'',c:'#fff'},end:0,stars:0,fail:f,shots:0,snd:0,recoil:0,foes:L0.q.foes(),camY:0};
@@ -4044,9 +4226,10 @@ const game=(()=>{
   function smDraw(){
     const ti=SM_TH[smWorldOf(sm.n)],th=THEMES[ti],t=sm.t,q=sm.q,items=[],fast=R3.ok;
     drawSky(ctx,W,H,th,t,.8);
-    const j=sm.shake>0?Math.sin(t*58)*sm.shake*.35:0,cy=sm.camY,at=[2.5+j,7+cy*.55,0],sc=litOf(th,{at,eye:[-1.5+j,15+cy*.7,50+cy*1.7],fov:.425,fr:[60,115],cen:[4,4,0],rad:23,bloom:.7});
-    if(fast)items.push({part:themeParts(ti).arena,bev:.16});else items.push({part:UNIT,S:[60,1,16],T:[4,-.5,-1],tint:hex01(th.top[0])});
-    if(ti===2){items.push({part:UNIT,S:[27,.8,8],T:[13,-.4,-.3],tint:[.82,.6,.4],pat:2,bev:.3});for(const x of[4,13,22])items.push({part:UNIT,S:[1.2,4,1.2],T:[x,-2.6,3],tint:[.6,.42,.28],bev:.3});}
+    const j=sm.shake>0?Math.sin(t*58)*sm.shake*.35:0,cy=sm.camY,at=[2.5+j,7+cy*.55,0],sc=litOf(th,{at,eye:[-1.5+j,15+cy*.7,50+cy*1.7],fov:.425,fr:[60,115],cen:[4,4,0],rad:23,bloom:.7,mxW:ti,t});
+    if(isMX());else if(fast)items.push({part:themeParts(ti).arena,bev:.16});else items.push({part:UNIT,S:[60,1,16],T:[4,-.5,-1],tint:hex01(th.top[0])});
+    if(ti===2&&isMX())items.push({part:UNIT,S:[42,1,10],T:[4,-.5,-.3],tint:[.42,.48,.58],pat:1,bev:.3});
+    else if(ti===2){items.push({part:UNIT,S:[27,.8,8],T:[13,-.4,-.3],tint:[.82,.6,.4],pat:2,bev:.3});for(const x of[4,13,22])items.push({part:UNIT,S:[1.2,4,1.2],T:[x,-2.6,3],tint:[.6,.42,.28],bev:.3});}
     // 城堡与小怪
     for(const b of q.bs){
       if(b.floor)continue;const R=smZ(b.a),T=[b.x,b.y,0];
@@ -4063,7 +4246,7 @@ const game=(()=>{
       else if(b.hp<b.max*.72)for(const[u,v,r,l]of[[-.2,.15,.6,.7],[.22,-.18,-.75,.55]])items.push({part:UNIT,S:[Math.min(b.hw,b.hh)*1.7*l,.13,.06],T:add(T,M.ap(R,[u*b.hw*2,v*b.hh*2,dz/2+.02])),R:M.mul(R,M.rz(r)),tint:[.12,.08,.12],bev:0,noShadow:true});
     }
     // 弹弓、皮筋、待发的弹药
-    const wood=[.62,.4,.24],O=SM_O,ready=smReady(),pull=sm.drag?sm.drag.p:[0,0],rc=sm.recoil>0?Math.sin(sm.recoil*22)*sm.recoil*.5:0,pos=[O[0]+pull[0]-rc,O[1]+pull[1],0];
+    const wood=isMX()?[.5,.58,.7]:[.62,.4,.24],O=SM_O,ready=smReady(),pull=sm.drag?sm.drag.p:[0,0],rc=sm.recoil>0?Math.sin(sm.recoil*22)*sm.recoil*.5:0,pos=[O[0]+pull[0]-rc,O[1]+pull[1],0];
     items.push({part:UNIT,S:[.9,2.6,.9],T:[O[0],1.3,0],tint:wood,pat:2,bev:.3});
     for(const z of[-1,1]){smRope(items,[O[0],2.4,z*.3],[O[0],4.9,z*1.5],.62,wood);items.push({part:UNIT,s:.8,T:[O[0],5,z*1.5],tint:[1,.78,.3],bev:.3});smRope(items,[O[0],4.8,z*1.5],[pos[0]-.4,pos[1],z*.5],.2,[.95,.3,.3]);}
     items.push({part:UNIT,S:[.3,1.1,1.3],T:[pos[0]-.8,pos[1],0],R:M.rz(Math.atan2(-pull[1],-pull[0]||1)),tint:[.5,.24,.2],bev:.2});
@@ -4077,7 +4260,7 @@ const game=(()=>{
     for(const p of sm.pts)items.push({part:UNIT,s:p.s*Math.min(1,p.life*2),T:p.p,R:M.mul(M.ry(p.life*7),M.rx(p.life*5)),tint:p.c,em:.55,noShadow:true});
     const pr=R3.render(ctx,W,H,items,sc);
     for(const r of sm.rings){const c=pr([r.x,r.y,0]);ctx.strokeStyle=`rgba(255,235,170,${1-r.t})`;ctx.lineWidth=10*(1-r.t)+1;ctx.beginPath();ctx.arc(c[0],c[1],r.t*5.4*c[3],0,7);ctx.stroke();}
-    drawMotes(ctx,W,H,th,t,10);
+    (isMX()?mxMotes:drawMotes)(ctx,W,H,th,t,10);
     smHud(pr);
   }
   function smIcon(k,x,y,r){
@@ -4187,16 +4370,25 @@ const game=(()=>{
 })();
 
 /* ================= 主动画循环 + 彩带特效 ================= */
-let lastT=0,acc=0;const onScreen=new Map();
+let lastT=0,acc=0,slow=.017,slowT=0; // 平均每格太慢时自动降低画面细致度，动作和倒数不受影响
+const onScreen=new Map();
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>onScreen.set(e.target,e.isIntersecting)));
   [ccv,bcv].forEach(c=>{onScreen.set(c,true);io.observe(c);});
 }
 const visible=c=>onScreen.get(c)!==false;
+let camSlow=.017,camLv=0,bSkip=0,bAcc=0;
 function frame(ts){
   const t=ts/1000,dt=lastT?Math.min(.1,t-lastT):.016;lastT=t;acc+=dt;
-  const step=!R3.ok?1/5:$('#stage').classList.contains('cam-on')?1/20:1/30;
-  if(acc>=step-.004){if(visible(ccv))drawCoach(t,acc);if(visible(bcv)&&!game.isOpen)drawBattle(t,acc);acc=0;}
+  const step=VIEW.mode==='load'?1/10:!R3.ok?1/5:$('#stage').classList.contains('cam-on')?1/20:1/30;
+  if(isMX()&&!camOn()&&!document.hidden){slow=slow*.98+dt*.02;if(slow>.03&&t>slowT){VIEW.q=Math.max(1,VIEW.q-.25);slow=.017;slowT=t+4;}}
+  // 开镜头时先让位给动作监测：教练照常 20 格，Boss 画面减半；还是吃力就再减
+  if(isMX()&&camOn()&&!document.hidden){camSlow=camSlow*.98+dt*.02;if(camSlow>.045&&t>slowT){camLv=Math.min(2,camLv+1);camSlow=.02;slowT=t+4;}}
+  if(acc>=step-.004){
+    if(visible(ccv))drawCoach(t,acc);bAcc+=acc;
+    if(!(isMX()&&camOn())||++bSkip%(2<<camLv)===0){if(visible(bcv)&&!game.isOpen)drawBattle(t,Math.min(.4,bAcc));bAcc=0;}
+    acc=0;
+  }
   requestAnimationFrame(frame);
 }
 
@@ -4435,6 +4627,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
 
 /* 背景漂浮 3D 方块（草块、钻石、绿宝石、金块、紫水晶） */
 (()=>{
+  if(VIEW.mode!=='classic')return; // 机甲画面有自己的立体背景，不放浮动方块
   const sc=$('#scene3d');
   const list=[
     ['grass',58,'1.2%','21%',20,7],
@@ -4453,16 +4646,18 @@ document.querySelectorAll('.tilt').forEach(el=>{
   function drawWorld(){
     const d=Math.min(1.5,window.devicePixelRatio||1),W=innerWidth,H=innerHeight,th=theme();
     wc.width=Math.round(W*d);wc.height=Math.round(H*d);const ctx=wc.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
-    drawSky(ctx,W,H,Object.assign({},th,{cloud:'rgba(0,0,0,0)'}),3,.8);
+    if(isMX()){const v=[[10,8,-20,0,6,24],[10,8,-20,0,6,24],[-40,6,-14,-46,5,18],[10,8,-20,0,6,24],[-40,6,-14,-46,5,18]][bossIdx()];MX.world(ctx,W,H,{world:bossIdx(),at:v.slice(0,3),eye:v.slice(3),dpr:d});}
+    else drawSky(ctx,W,H,Object.assign({},th,{cloud:'rgba(0,0,0,0)'}),3,.8);
     const at=[0,9,-6];
-    R3.render(ctx,W,H,[{part:themeParts(bossIdx()).arena,bev:.18}],litOf(th,{at,eye:[-6,15,38],fov:.74,fr:[54,100],cen:[0,3,-6],rad:36,bloom:.9}));
+    if(VIEW.mode==='classic')    R3.render(ctx,W,H,[{part:themeParts(bossIdx()).arena,bev:.18}],litOf(th,{at,eye:[-6,15,38],fov:.74,fr:[54,100],cen:[0,3,-6],rad:36,bloom:.9}));
     R3.shrink();
-    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,12,52,.42)');g.addColorStop(1,'rgba(14,12,52,.24)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,0,H);if(isMX()){g.addColorStop(0,'rgba(10,14,48,.2)');g.addColorStop(.3,'rgba(10,14,48,.02)');g.addColorStop(1,'rgba(10,14,48,.16)');}else{g.addColorStop(0,'rgba(14,12,52,.42)');g.addColorStop(1,'rgba(14,12,52,.24)');}ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     document.documentElement.style.setProperty('--th1',th.sky[1]);document.documentElement.style.setProperty('--th2',th.sky[2]);
   }
   function drawClouds(){
     const d=Math.min(1.5,window.devicePixelRatio||1),W=innerWidth,H=Math.round(innerHeight*.46),C=Math.max(12,W/90);
     cc.width=Math.round(W*2*d);cc.height=Math.round(H*d);const ctx=cc.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+    if(VIEW.mode!=='classic')return;
     const n=Math.max(4,Math.round(W/260));ctx.fillStyle=theme().cloud;ctx.globalAlpha=.5;
     for(let c=0;c<n;c++){
       const x=Math.round((c+hash(c,1,88)*.5)*W/n),y=Math.round(H*(.1+hash(c,2,88)*.65)),w=5+Math.floor(hash(c,3,88)*5);
@@ -4482,14 +4677,14 @@ document.querySelectorAll('.tilt').forEach(el=>{
     orbs.forEach(o=>{
       o.y+=o.vy;o.ph+=.05;o.x+=Math.sin(o.ph)*.35;
       if(o.y<-10){o.y=H+9;o.x=rand(0,W);}else if(o.y>H+10){o.y=-9;o.x=rand(0,W);}
-      ctx.globalAlpha=.35+.4*Math.abs(Math.sin(o.ph));ctx.fillStyle=o.c;ctx.fillRect(o.x,o.y,o.s,o.s);
+      ctx.globalAlpha=.35+.4*Math.abs(Math.sin(o.ph));ctx.fillStyle=o.c;if(VIEW.mode==='classic')ctx.fillRect(o.x,o.y,o.s,o.s);else{ctx.beginPath();ctx.arc(o.x,o.y,o.s*.5,0,7);ctx.fill();}
     });
     ctx.globalAlpha=1;
   }
   let lw=0,lh=0,lb=-1,tmr=0;
   function redraw(){const W=innerWidth,H=innerHeight,b=bossIdx();if(W===lw&&Math.abs(H-lh)<120&&b===lb)return;lw=W;lh=H;lb=b;drawWorld();drawClouds();initOrbs();}
   addEventListener('resize',()=>{clearTimeout(tmr);tmr=setTimeout(redraw,200);});
-  addEventListener('newday',redraw);addEventListener('r3restored',()=>{lw=0;redraw();});
+  addEventListener('newday',redraw);for(const e of['r3restored','mxready'])addEventListener(e,()=>{lw=0;redraw();});
   redraw();
   if(!reduceMotion)requestAnimationFrame(stepAmbient);
 })();
@@ -4514,6 +4709,13 @@ if(day.prog.some(p=>p.idx>0||p.remain!=null)&&!allDone()){const n=day.cur===0&&c
 drawCoach(1,.016);drawBattle(1,.016); // 先画一帧，避免打开时空白
 setInterval(tick,100);
 requestAnimationFrame(frame);
+/* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
+if(VIEW.mode==='load'){
+  const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=ddc5c9a7ce';sc.onerror=fail;
+  sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
+  document.head.appendChild(sc);setTimeout(fail,45000);
+}
 })();
 </script>
 </body>
