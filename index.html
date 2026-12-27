@@ -677,6 +677,8 @@ button.coach-name{border-radius:8px;background:rgba(6,14,38,.82);border-color:rg
 .form select option{background:#14244e}
 @media(max-width:640px){.coach canvas{background:#0c1a3a}.coach{border:0;box-shadow:none;background:none}.logo{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.trophy svg{animation:none}}
+@media (min-width:901px) and (max-width:1100px){.stat{padding:4px 2px;gap:2px;overflow:hidden}.stat b{font-size:12.5px;white-space:nowrap}.stat span{font-size:8.6px;letter-spacing:-.25px}.checkin .card-h{font-size:14px}}
+html[lang^=en] .ph-label{font-size:clamp(12px,8.3cqw,30px)}
 </style>
 </head>
 <body>
@@ -3461,7 +3463,7 @@ function drawCoach(t,dt){
 
 /* --- 机甲画面：教练示范（姿势、节奏、转动仪表和原本完全一样，只换画法） --- */
 const camOn=()=>$('#stage').classList.contains('cam-on');
-const mxDpr=()=>Math.min(VIEW.q,camOn()?1.25:2);
+const mxDpr=()=>Math.min(VIEW.q,camOn()?(camLv>1?1:1.25):2);
 function mxWait(ctx,w,h){
   const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1838');g.addColorStop(1,'#1b3a68');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   const t=Date.now()/500,r=Math.min(w,h)*.09;ctx.lineWidth=Math.max(3,r*.18);ctx.lineCap='round';ctx.strokeStyle='rgba(120,220,255,.22)';ctx.beginPath();ctx.arc(w/2,h/2,r,0,7);ctx.stroke();ctx.strokeStyle='#5df4ff';ctx.beginPath();ctx.arc(w/2,h/2,r,t,t+1.7);ctx.stroke();
@@ -3474,7 +3476,7 @@ function mxMotes(ctx,w,h,th,t,n){
   ctx.restore();
 }
 function mxCoach(t,dt){
-  const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);
+  const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
   const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
   coach.hop=Math.max(0,coach.hop-dt*1.8);
@@ -3554,7 +3556,7 @@ function drawBattle(t,dt){
 
 /* --- 机甲画面：Boss 对战（扣血、发射、胜利的时机和原本一样） --- */
 function mxBattle(t,dt){
-  const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);
+  const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
   const hp=hpNow();if(battle.disp==null)battle.disp=hp;battle.disp+=(hp-battle.disp)*(1-Math.exp(-dt*3));
   const won=allDone()&&(battle.dead||battle.disp<.03),c=curPh(),working=running&&c&&c.kind==='work',frac=c?1-remainOf(day.cur)/(c.dur*1000):0,fire=battle.beam>0;
   const charge=(working?.5+.6*frac:.45+.12*Math.sin(t*2))+(fire?.7:0);
@@ -4351,11 +4353,18 @@ if('IntersectionObserver' in window){
   [ccv,bcv].forEach(c=>{onScreen.set(c,true);io.observe(c);});
 }
 const visible=c=>onScreen.get(c)!==false;
+let camSlow=.017,camLv=0,bSkip=0,bAcc=0;
 function frame(ts){
   const t=ts/1000,dt=lastT?Math.min(.1,t-lastT):.016;lastT=t;acc+=dt;
   const step=VIEW.mode==='load'?1/10:!R3.ok?1/5:$('#stage').classList.contains('cam-on')?1/20:1/30;
   if(isMX()&&!camOn()&&!document.hidden){slow=slow*.98+dt*.02;if(slow>.03&&t>slowT){VIEW.q=Math.max(1,VIEW.q-.25);slow=.017;slowT=t+4;}}
-  if(acc>=step-.004){if(visible(ccv))drawCoach(t,acc);if(visible(bcv)&&!game.isOpen)drawBattle(t,acc);acc=0;}
+  // 开镜头时先让位给动作监测：教练照常 20 格，Boss 画面减半；还是吃力就再减
+  if(isMX()&&camOn()&&!document.hidden){camSlow=camSlow*.98+dt*.02;if(camSlow>.045&&t>slowT){camLv=Math.min(2,camLv+1);camSlow=.02;slowT=t+4;}}
+  if(acc>=step-.004){
+    if(visible(ccv))drawCoach(t,acc);bAcc+=acc;
+    if(!(isMX()&&camOn())||++bSkip%(2<<camLv)===0){if(visible(bcv)&&!game.isOpen)drawBattle(t,Math.min(.4,bAcc));bAcc=0;}
+    acc=0;
+  }
   requestAnimationFrame(frame);
 }
 
@@ -4679,7 +4688,7 @@ requestAnimationFrame(frame);
 /* 机甲画面另外载入：还没好之前计时、语音、记录都照常；载不起来就用原本的画面 */
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
-  const sc=document.createElement('script');sc.src='mecha/engine.js?v=9d9b44f9c1';sc.onerror=fail;
+  const sc=document.createElement('script');sc.src='mecha/engine.js?v=cac547ab47';sc.onerror=fail;
   sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }

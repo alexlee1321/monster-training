@@ -99,7 +99,7 @@ const haze = k => { const D = worlds[curWorld].look; scene.fog.near = 6 + (D.fd[
 const show = list => { for (const o of [...stage.children]) if (!list.includes(o)) stage.remove(o); for (const o of list) if (o.parent !== stage) stage.add(o); };
 
 // 每個場景裡教練站的位置、對戰的位置（x）
-const SPOT = { coach: [88, -46, -46, -46, -46], battle: [46, 46, 46, 0, 46], game: [0, 0, 0, 46, 0] };
+const SPOT = { coach: [88, -54, -46, -46, -46], battle: [46, 46, 46, 0, 46], game: [0, 0, 0, 46, 0] };
 const MX = {
   ok: false, WORLD, SPOT,
   async load(base) { init(); await loadFrame(base); MX.ok = true; return MX; },
