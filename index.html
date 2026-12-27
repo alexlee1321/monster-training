@@ -3493,7 +3493,7 @@ function mxSafe(w,h){
   return sfV=[.03,a,.97,b];
 }
 function mxCoach(t,dt){
-  const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
+  if(isMX()&&MX.lost)return;const f=fit(ccv);if(!f)return;const{ctx,w,h}=f,ti=bossIdx(),th=THEMES[ti];if(!isMX())return mxWait(ctx,w,h);
   const[pose,fr,sg]=coachPose(),[l,r,p]=kidPose(pose,t,fr,sg),k=1-Math.exp(-dt*(pose==='flex'||pose==='rotate'?16:7));
   for(const[a,b]of[['l',l],['r',r],['p',p]])for(let i=0;i<3;i++)coach[a][i]+=(b[i]-coach[a][i])*k;
   coach.hop=Math.max(0,coach.hop-dt*1.8);
@@ -3573,7 +3573,7 @@ function drawBattle(t,dt){
 
 /* --- 机甲画面：Boss 对战（扣血、发射、胜利的时机和原本一样） --- */
 function mxBattle(t,dt){
-  const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);if(MX.lost)return;
+  if(isMX()&&MX.lost)return;const f=fit(bcv);if(!f)return;const{ctx,w,h}=f,bi=bossIdx(),th=THEMES[bi],C=HERO[bi].ray;if(!isMX())return mxWait(ctx,w,h);
   const hp=hpNow();if(battle.disp==null)battle.disp=hp;battle.disp+=(hp-battle.disp)*(1-Math.exp(-dt*3));
   const won=allDone()&&(battle.dead||battle.disp<.03),c=curPh(),working=running&&c&&c.kind==='work',frac=c?1-remainOf(day.cur)/(c.dur*1000):0,fire=battle.beam>0;
   const charge=(working?.5+.6*frac:.45+.12*Math.sin(t*2))+(fire?.7:0);
@@ -4377,6 +4377,12 @@ if('IntersectionObserver' in window){
   [ccv,bcv].forEach(c=>{onScreen.set(c,true);io.observe(c);});
 }
 const visible=c=>onScreen.get(c)!==false;
+/* 机甲画面的看门：没画出来、断线太久或出错，就改用原本的方块画面，示范不会变成空白 */
+const pb=document.createElement('canvas');pb.width=pb.height=8;const pbx=pb.getContext('2d',{willReadFrequently:true});
+function blank(cv){if(!cv.width||!cv.height)return false;pbx.clearRect(0,0,8,8);pbx.drawImage(cv,0,cv.height*.45,cv.width*.12,cv.height*.4,0,0,8,8);const d=pbx.getImageData(0,0,8,8).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>200)n++;return n<32;}
+function toClassic(why){if(VIEW.mode==='classic')return;console.warn('mecha view off:',why);VIEW.mode='classic';dispatchEvent(new Event('mxready'));}
+let wdT=0,wdN=0;
+function watchMX(t){if(!isMX()||t<wdT)return;wdT=t+1;if(document.hidden){wdN=0;return;}wdN=MX.lost||(visible(ccv)&&blank(ccv))?wdN+1:0;if(wdN>=3)toClassic(MX.lost?'lost':'blank');}
 let camSlow=.017,camLv=0,bSkip=0,bAcc=0;
 function frame(ts){
   const t=ts/1000,dt=lastT?Math.min(.1,t-lastT):.016;lastT=t;acc+=dt;
@@ -4385,8 +4391,9 @@ function frame(ts){
   // 开镜头时先让位给动作监测：教练照常 20 格，Boss 画面减半；还是吃力就再减
   if(isMX()&&camOn()&&!document.hidden){camSlow=camSlow*.98+dt*.02;if(camSlow>.045&&t>slowT){camLv=Math.min(2,camLv+1);camSlow=.02;slowT=t+4;}}
   if(acc>=step-.004){
-    if(visible(ccv))drawCoach(t,acc);bAcc+=acc;
-    if(!(isMX()&&camOn())||++bSkip%(2<<camLv)===0){if(visible(bcv)&&!game.isOpen)drawBattle(t,Math.min(.4,bAcc));bAcc=0;}
+    try{if(visible(ccv))drawCoach(t,acc);watchMX(t);}catch(e){if(!isMX())throw e;toClassic(e);}
+    bAcc+=acc;
+    if(!(isMX()&&camOn())||++bSkip%(2<<camLv)===0){try{if(visible(bcv)&&!game.isOpen)drawBattle(t,Math.min(.4,bAcc));}catch(e){if(!isMX())throw e;toClassic(e);}bAcc=0;}
     acc=0;
   }
   requestAnimationFrame(frame);
@@ -4713,7 +4720,10 @@ requestAnimationFrame(frame);
 if(VIEW.mode==='load'){
   const fail=()=>{if(VIEW.mode!=='load')return;VIEW.mode='classic';dispatchEvent(new Event('mxready'));};
   const sc=document.createElement('script');sc.src='mecha/engine.js?v=ddc5c9a7ce';sc.onerror=fail;
-  sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{if(VIEW.mode!=='load')return;MX.prepare(bossIdx());VIEW.mode='mx';dispatchEvent(new Event('mxready'));}).catch(e=>{console.warn(e);fail();});
+  sc.onload=()=>MX.load('mecha/').then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{
+    if(VIEW.mode!=='load')return;MX.prepare(bossIdx());const tc=document.createElement('canvas');tc.width=160;tc.height=110;const tx=tc.getContext('2d');let n=0;
+    const go=()=>{if(VIEW.mode!=='load')return;try{if(!MX.lost){const id=bossIdx();MX.world(tx,160,110,{world:id,at:[MX.SPOT.battle[id]-8,6,-20],eye:[MX.SPOT.battle[id]-8,9,21],dpr:1});}if(!MX.lost&&!blank(tc)){VIEW.mode='mx';wdN=0;dispatchEvent(new Event('mxready'));return;}}catch(e){console.warn(e);return fail();}if(++n>=8)return fail();setTimeout(go,300);};go();
+  }).catch(e=>{console.warn(e);fail();});
   document.head.appendChild(sc);setTimeout(fail,45000);
 }
 })();
