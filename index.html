@@ -574,6 +574,10 @@ legend{padding:0 6px;font-weight:900;font-size:14px}
   .badge{padding:5px 2px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:11px}
   .badge span{display:inline;font-size:17px}.badge b{font-size:10.5px;margin:0}.badge small{display:none}
   .reward{grid-column:1/-1;margin-top:7px;padding:6px;font-size:12.5px}
+  /* 整个月有 5～6 排：日历排紧一点，把高度还给 Boss 画面 */
+  .checkin.dense .cal{gap:3px 5px;margin-top:4px}.checkin.dense .day{height:clamp(25px,3.8vh,46px)}
+  .checkin.dense .cal-hint,.checkin.dense .reward{margin-top:4px;padding-top:4px;padding-bottom:4px}
+  .checkin.dense .badges{margin-top:4px}.checkin.dense .badge{padding:3px 1px;gap:2px}.checkin.dense .badge span{font-size:15px}
   .game-panel{top:calc(max(8px,env(safe-area-inset-top)) + 58px)}
 }
 
@@ -1399,7 +1403,7 @@ const DEF={
   p3:{name:DEF_TEXT.zh.p3,reps:20,sets:5,rest:15,pace:4},
   ready:5,voice:true,sound:true,showSkip:true,gameRestOnly:true,
   camArm:'left',camSens:'standard',camCool:18,camVoice:true,camGuide:true,camCal:{sRef:null,bRef:null},
-  start:'2026-12-13',end:'2026-12-31',
+  start:'2027-01-01',end:'2027-01-31',
   reward:DEF_TEXT.zh.reward,skin:'coach',ver:3
 };
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -3784,6 +3788,11 @@ function rangeDays(){
   return out;
 }
 const inRange=k=>k>=S.start&&k<=S.end;
+// 打卡期间过完了，就自动换成当月（1 号到月底）；以前的打卡都留着，训练记录里看得到，伙伴解锁也照算
+function rollRange(){
+  if(TODAY<=S.end)return;const d=pkey(TODAY),y=d.getFullYear(),m=d.getMonth();
+  S.start=dkey(new Date(y,m,1));S.end=dkey(new Date(y,m+1,0));store.set('settings',S);
+}
 const STAMPS=['🔧','⚡','⚔️','🛡️','🔥','⭐','🤖','🏆'];
 function streak(){let s=0;const d=new Date();if(!checks[dkey(d)])d.setDate(d.getDate()-1);while(checks[dkey(d)]){s++;d.setDate(d.getDate()-1);}return s;}
 function badgeList(total){
@@ -3801,6 +3810,7 @@ function renderCal(){
     html+=`<button type="button" class="day ${st}${k===freshDay?' fresh':''}" data-k="${k}"><span class="dn">${pkey(k).getDate()}</span><span class="st">${checks[k]?STAMPS[idx%STAMPS.length]:st==='today'?'👆':st==='missed'?'·':'🔒'}</span></button>`;
   });
   grid.innerHTML=html;freshDay='';
+  grid.closest('.checkin').classList.toggle('dense',days.length>0&&pkey(days[0]).getDay()+days.length>28);
   grid.querySelectorAll('.day').forEach(b=>b.onclick=()=>onDay(b.dataset.k,b));
   const n=days.filter(k=>checks[k]).length;
   $('#calCount').textContent=`${n}/${days.length}`;
@@ -4715,7 +4725,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
 // 到了新的一天：所有项目从头开始（组数只在当天累计）。亮屏、按「开始」和每 30 秒都会检查
 function rollDay(){
   const k=dkey(new Date());if(k===TODAY||running)return false;
-  TODAY=k;day=newDay();saveDay();autoPaused=false;battle.dead=false;battle.disp=null;blocksKey='';applyLang();dispatchEvent(new Event('newday'));
+  TODAY=k;rollRange();day=newDay();saveDay();autoPaused=false;battle.dead=false;battle.disp=null;blocksKey='';applyLang();dispatchEvent(new Event('newday'));
   return true;
 }
 setInterval(()=>{if(!rollDay()&&p1SkipOldRest())render();},30000);
@@ -4724,6 +4734,7 @@ document.addEventListener('pointerdown',()=>{
   unlockAudio();if('speechSynthesis' in window&&(!zhVoice||!enVoice))pickVoices();
 },{once:true,capture:true});
 
+rollRange();
 p1SkipOldRest();
 buildTabs();
 applyLang();
